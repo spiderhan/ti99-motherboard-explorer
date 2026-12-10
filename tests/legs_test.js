@@ -49,7 +49,7 @@ t(S.open===false&&S.chosen===false&&pn.hidden===true,"first load: the pop-up is 
 t(PARTS.every(p=>!document.getElementById("c-"+p.id).classList.contains("sel")),"first load: no part carries the selected ring");
 t(document.getElementById("pinreadout").classList.contains("hint"),"first load: the readout shows its hint");
 t(/id="pinreadout"[^>]*aria-live="polite"/.test(fs_html),"#pinreadout is aria-live polite in the markup");
-t(/id="scopecard"/.test(fs_html)&&!/Coming next: pick a leg to see its signal here\./.test(fs_html)&&/<h2>Scope<\/h2>/.test(fs_html)&&document.getElementById("scopecanvas").tag==="canvas","a titled Scope card exists, the 'coming next' placeholder is gone and the card now holds a canvas");
+t(/id="scopecard"/.test(fs_html)&&!/Coming next: pick a leg to see its signal here\./.test(fs_html)&&/id="tab-scope"[^>]*>Scope/.test(fs_html)&&document.getElementById("scopecanvas").tag==="canvas","a Scope tab and panel exist, the 'coming next' placeholder is gone and the card now holds a canvas");
 t(/id="infopanel"[^>]*aria-modal="false"/.test(fs_html)&&/<div id="info"/.test(fs_html)&&fs_html.indexOf('id="infopanel"')<fs_html.indexOf('id="info"'),"#info sits inside #infopanel and the panel is not a modal");
 
 // ---- leg geometry
@@ -314,6 +314,7 @@ t(legsG().length===all.length&&legsG()[0]===all[0],"the pads are built once and 
 `;
 const scopeMain=String.raw`
 const $e=id=>document.getElementById(id);const near=(a,b,e)=>Math.abs(a-b)<(e||0.001);
+setRightTab("scope");   // the Scope is on its own tab now; it only draws while that tab is showing
 {const ids=["scopecanvas","scope-tdiv","scope-hold","scope-trig","scope-send-a","scope-send-b","scope-clear-a","scope-clear-b","scope-status","scope-honesty","scope-read-a","scope-read-b","scope-chan-a","scope-chan-b"];
  console.log("     missing: "+ids.filter(id=>document.getElementById("scopecard").find(e=>e.id===id).length!==1).join()+" labels: "+document.getElementById("scopecard").find(e=>e.tag==="label").map(e=>e.attrs["for"]).join());}
 const leg=(id,r,n)=>document.getElementById("leg-"+id+"-"+r+"-"+n);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TI-99/4A Motherboard Explorer</title>
-<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Click a chip for a draggable notes pop-up with its pinout and probe points; trace pins, see live leg colours and a scope view while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
+<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,19 +28,36 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bench);color:var(--ink);font:400 15px/1.5 var(--f-body);padding:20px 16px 40px}
-.wrap{max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:2px solid var(--alu);padding-bottom:10px}
-h1{font:600 30px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;margin:0}
-header p{margin:0;color:var(--dim);max-width:75ch}
+body{background:var(--bench);color:var(--ink);font:400 15px/1.5 var(--f-body);padding:10px 16px 40px}
+.wrap{max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;border-bottom:2px solid var(--alu);padding-bottom:6px}
+h1{font:600 26px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;margin:0}
+header p{margin:0;color:var(--dim);max-width:90ch;font-size:14px}
 h2{font:600 17px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--alu);margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .boardcol{position:relative;min-width:0}
 .rightcol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .boardcard{padding:10px}
-.nets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
-.nets span.lbl{font:500 12px var(--f-mono);color:var(--dim);margin-right:4px}
+.nets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
+/* Toolbar above the board: the everyday controls stay in view; the rest sit behind menu buttons that open a small panel. */
+.toolbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 8px;position:relative}
+.tb-group{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tb-menus{margin-left:auto}
+.toolbar button{padding:4px 9px}
+.toolbar .lbl{font:500 12px var(--f-mono);color:var(--dim)}
+.menuwrap{position:relative;display:inline-block}
+.menubtn::after{content:"\25BE";margin-left:6px;font-size:11px;color:var(--dim)}
+.menubtn[aria-expanded="true"]{background:#3a3220;border-color:var(--amber);color:#ffe2ab}
+.menupanel{position:absolute;top:calc(100% + 6px);left:0;z-index:7;width:max-content;max-width:min(440px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:var(--panel);border:1px solid var(--alu);border-radius:6px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.menupanel.wide{width:min(620px,calc(100vw - 24px));max-width:none}
+.menupanel[hidden]{display:none}
+.menupanel .legend{margin:0 0 8px}
+.menupanel .note{margin:0 0 8px}
+.menupanel #legnote{margin:0 0 8px}
+.menuhead{font:600 14px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--alu);margin:0 0 6px}
+.menuhead:not(:first-child){margin-top:10px}
+.menupanel.right{left:auto;right:0}
 button,select{font:500 13px var(--f-body);color:var(--ink);background:#2c3138;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
 button:hover,select:hover{border-color:var(--alu)}
 button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -71,7 +88,7 @@ svg#board:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #info td.tool{color:var(--dim);white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim);margin:8px 2px 0}
 .legend[hidden]{display:none}
-.legbar button[hidden]{display:none}
+.toolbar button[hidden]{display:none}
 .note[hidden]{display:none}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .comp .socket{fill:none;stroke:var(--bad);stroke-width:1.6px;stroke-dasharray:6 4;opacity:0}
@@ -81,7 +98,7 @@ svg#board:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.wire{animation:none}}
 .note{font-size:13px;color:var(--dim);margin:8px 2px 0}
 /* Board photo controls, and what the photo does to the drawing */
-.photobar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}
+.photobar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0}
 .photobar label{font:500 13px var(--f-body);color:var(--dim)}
 .photobar input[type="range"]{width:190px;accent-color:var(--amber);margin:0;cursor:pointer}
 .photobar input[type="range"]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
@@ -106,7 +123,7 @@ svg#board.under g.leg .pad{rx:2.2px;fill-opacity:.8}
 #sidebar button:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
 #sidebar button:last-child{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}
 #sidebar button[aria-pressed="true"]{background:var(--amber);color:#17191c;border-color:var(--amber)}
-#undernote{max-width:90ch;margin:0 2px 10px}
+#undernote{max-width:90ch}
 svg#board.photo .comp text,svg#board.photo #flip>text{fill:#f6f3ea;stroke:#0b0c0d;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke}
 #info .ref{font:500 12px var(--f-mono);color:var(--amber)}
 #info h3{font:600 24px/1.1 var(--f-display);margin:2px 0 2px;letter-spacing:.02em}
@@ -129,6 +146,17 @@ dt{color:var(--dim)} dd{margin:0}
 .pill.ok b{color:var(--good)} .pill.no b{color:var(--bad)}
 #why{font-size:13.5px;margin:0 0 10px;min-height:1.5em}
 /* Scope card */
+/* Test TV and Scope share one card with two tabs. The TV keeps running (and drawing) while its tab is hidden. */
+.tabcard{padding:10px 14px 14px}
+.tabs{display:flex;gap:4px;margin:0 0 10px;border-bottom:1px solid var(--line)}
+.tabs button[role="tab"]{font:600 15px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;padding:6px 14px;margin-bottom:-1px}
+.tabs button[role="tab"]:hover{color:var(--ink);border-color:var(--line);background:none}
+.tabs button[role="tab"][aria-selected="true"]{color:var(--alu);background:var(--panel);border-color:var(--line);border-bottom:1px solid var(--panel)}
+#scopemark{color:var(--amber)}
+[role="tabpanel"][hidden]{display:none}
+#scopecard details{margin:6px 0 0}
+#scopecard summary{cursor:pointer;font-size:13px;padding:4px 0}
+#scopecard summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #scopecard .sc-chan{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px}
 #scopecard .sc-tag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:3px;font:600 14px var(--f-mono);color:#14161a;flex:none}
 #scopecard .sc-tag.a{background:var(--amber)} #scopecard .sc-tag.b{background:#5ec8ff}
@@ -146,10 +174,14 @@ dt{color:var(--dim)} dd{margin:0}
 #scopecard .sc-health:empty{display:none}
 #scopecard .note{font-size:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-#stepbox{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0;min-height:92px;background:#1c1f23}
+.lower{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+/* Walkthrough step: a strip straight above the board, so the board and the step are seen together. */
+.walkstrip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;padding:6px 10px;margin:0 0 8px}
+.walkstrip[hidden]{display:none}
+#stepbox{flex:1 1 380px;min-width:0;min-height:3.9em}
 #stepbox .n{font:500 12px var(--f-mono);color:var(--amber)}
-#stepbox p{margin:2px 0 0;max-width:68ch}
+#stepbox p{margin:2px 0 0;max-width:90ch;font-size:14px;line-height:1.4}
+.walkbtns{display:flex;flex-wrap:wrap;gap:6px;flex:none}
 .map{display:flex;height:54px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .map button{border:0;border-right:1px solid var(--bench);border-radius:0;padding:2px;font:500 10.5px/1.15 var(--f-mono);min-width:0;overflow:hidden;background:#2c3138}
 .map button:last-child{border-right:0}
@@ -220,10 +252,21 @@ button.linkish:hover{background:none;color:#ffd07a}
 /* "To confirm on a real board" card */
 #checkcard .intro{max-width:80ch;margin:0 0 10px}
 #chk-progress{font:500 13px var(--f-mono);color:var(--amber);margin:0 0 10px}
-.chk{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 10px;background:#1c1f23}
+.chk{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:4px 12px;margin:0 0 6px;background:#1c1f23}
 .chk.ok{border-left-color:var(--good)}
 .chk.diff{border-left-color:var(--bad)}
-.chk-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px}
+.chk-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;min-height:34px;cursor:pointer}
+.chk.open .chk-head{margin-bottom:6px}
+.chk-body{padding:4px 0 8px;cursor:default}
+.chk-body[hidden]{display:none}
+.chk-head .chk-title{flex:0 1 auto;min-width:0;max-width:100%;text-align:left}
+.chk-head .chk-meta{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chk-state{margin-left:auto;font:500 12px var(--f-mono);color:var(--dim);white-space:nowrap}
+.chk-state.ok{color:var(--good)}
+.chk-state.diff{color:var(--bad)}
+button.chk-more{padding:3px 10px}
+button.chk-more::after{content:"\25BE";margin-left:6px;font-size:11px;color:var(--dim)}
+button.chk-more[aria-expanded="true"]::after{content:"\25B4"}
 button.chk-title{background:none;border:0;padding:2px 0;font:600 15px var(--f-body);color:var(--ink);text-align:left;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
 button.chk-title:hover{background:none;color:var(--amber)}
 .chk-tag{font:500 12px var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--dim)}
@@ -253,13 +296,11 @@ textarea.chk-out[hidden]{display:none}
 .infobar button{cursor:pointer}
 #info{position:relative;overflow:auto;padding:12px 14px 14px;flex:1;min-height:0}
 /* Leg colour and zoom controls, the readout under the board */
-.legbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
-.legbar .lbl{font:500 12px var(--f-mono);color:var(--dim)}
-.legbar .gap{width:14px}
-.legbar button.zb{min-width:34px;font-weight:600}
+.toolbar button.zb{min-width:34px;font-weight:600}
 #zoomread{font:500 12px var(--f-mono);color:var(--amber);min-width:5ch}
 #legnote{font-size:13px;color:var(--dim);margin:6px 2px 0;max-width:90ch}
-#pinreadout{font:500 12.5px/1.45 var(--f-mono);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;padding:6px 10px;margin:8px 0 0;min-height:3em;overflow-wrap:anywhere}
+.toolbar .legend{margin:0}
+#pinreadout{font:500 12.5px/1.45 var(--f-mono);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;padding:5px 10px;margin:8px 0 0;min-height:3em;overflow-wrap:anywhere}
 #pinreadout.hint{color:var(--dim);border-left-color:var(--line)}
 /* Legs. Colour comes from one custom property, --lc, set by a class: t-* is the signal type, s-* is a live state or a supply. */
 .t-gnd{--lc:#8a929b}.t-clock{--lc:#ffffff}.t-addr{--lc:#6fdc6f}.t-data{--lc:#b38cff}.t-ctrl{--lc:#ff8fb8}.t-io{--lc:#ffa94d}.t-nc{--lc:#3a4047}.t-sup{--lc:#e8c07a}.t-p5{--lc:#ff5a4f}.t-p12{--lc:#ffe45e}.t-m5{--lc:#5ec8ff}.t-none{--lc:#6b727a}
@@ -304,6 +345,10 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
 @media (prefers-reduced-motion:reduce){g.leg,g.leg .pad{transition:none}}
 @media (max-width:900px){
   .stage,.lower{grid-template-columns:1fr}
+  .tb-menus{margin-left:0}
+  .chk-head .chk-meta{white-space:normal}
+  .menuwrap{position:static}
+  .menupanel,.menupanel.wide{left:0;right:0;width:auto;max-width:none}
   #infopanel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:60vh}
   .infobox{position:static;margin:0;height:100%;max-height:none;border-radius:10px 10px 0 0}
   .infobar{cursor:default;touch-action:auto}
@@ -314,44 +359,88 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
 <div class="wrap">
 <header>
   <h1>TI-99/4A Motherboard Explorer</h1>
-  <p>A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails to see which supply each chip needs and where to probe. Chips glow when the processor uses them.</p>
+  <p>A working console on the bench: click a chip, trace its legs, pull parts out and watch the TV. The full guide is under Key.</p>
 </header>
 
 <div class="stage">
   <div class="boardcol">
   <section class="card boardcard" id="boardcard" aria-label="Motherboard">
-    <div class="nets" id="nets"><span class="lbl">Show wires:</span></div>
-    <div class="photobar" id="photobar">
-      <button id="photobtn" aria-pressed="true">Board photo</button>
-      <span class="row" id="sidebar" role="group" aria-label="Which side of the board to show">
-        <button id="sidetop" aria-pressed="true">Top side</button>
-        <button id="sideunder" aria-pressed="false">Underside</button>
-      </span>
-      <label for="seethru">See-through chips</label>
-      <input type="range" id="seethru" min="0" max="100" step="1" value="60" aria-valuetext="60 percent">
-      <output id="seethruval" for="seethru">60%</output>
-      <span id="photonote" role="status"></span>
+    <div class="toolbar" id="toolbar">
+      <div class="tb-group" id="photobar">
+        <button id="photobtn" aria-pressed="true">Board photo</button>
+        <span class="row" id="sidebar" role="group" aria-label="Which side of the board to show">
+          <button id="sidetop" aria-pressed="true">Top side</button>
+          <button id="sideunder" aria-pressed="false">Underside</button>
+        </span>
+        <span id="photonote" role="status"></span>
+      </div>
+      <div class="tb-group" id="legbar">
+        <span class="lbl" id="leglbl">Leg colours:</span>
+        <span class="row" role="group" aria-labelledby="leglbl">
+          <button id="legmode-type" aria-pressed="true">Signal type</button>
+          <button id="legmode-live" aria-pressed="false">Live</button>
+          <button id="legmode-check" aria-pressed="false" hidden>Drawings compared</button>
+        </span>
+      </div>
+      <div class="tb-group" id="zoombar">
+        <span class="row" role="group" aria-label="Zoom">
+          <button id="zoomout" class="zb" aria-label="Zoom out">-</button>
+          <button id="zoomin" class="zb" aria-label="Zoom in">+</button>
+          <button id="zoomfit">Fit board</button>
+          <button id="zoomchip" disabled>Zoom to chip</button>
+        </span>
+        <output id="zoomread" aria-label="Zoom level">1x</output>
+      </div>
+      <div class="tb-group tb-menus" id="menubar">
+        <span class="menuwrap">
+          <button class="menubtn" id="menu-walk" aria-expanded="false" aria-controls="panel-walk">Walkthroughs</button>
+          <div class="menupanel" id="panel-walk" role="group" aria-label="Walkthroughs" hidden>
+            <p class="menuhead">Step through what the board does</p>
+            <div class="row" id="scens"></div>
+          </div>
+        </span>
+        <span class="menuwrap">
+          <button class="menubtn" id="menu-wires" aria-expanded="false" aria-controls="panel-wires">Wires (0)</button>
+          <div class="menupanel" id="panel-wires" role="group" aria-label="Show wires" hidden>
+            <p class="menuhead">Show wires</p>
+            <div class="nets" id="nets"></div>
+            <p class="note" id="wirenote"></p>
+          </div>
+        </span>
+        <span class="menuwrap">
+          <button class="menubtn" id="menu-photo" aria-expanded="false" aria-controls="panel-photo" title="How see-through the chips are over the photo">Photo</button>
+          <div class="menupanel" id="panel-photo" role="group" aria-label="Photo settings" hidden>
+            <div class="photobar">
+              <label for="seethru">See-through chips</label>
+              <input type="range" id="seethru" min="0" max="100" step="1" value="60" aria-valuetext="60 percent">
+              <output id="seethruval" for="seethru">60%</output>
+            </div>
+          </div>
+        </span>
+        <span class="menuwrap">
+          <button class="menubtn" id="menu-key" aria-expanded="false" aria-controls="panel-key">Key</button>
+          <div class="menupanel wide" id="panel-key" role="group" aria-label="Key and notes" hidden>
+            <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them.</p>
+            <p class="menuhead">Leg colours</p>
+            <div class="legend" id="leglegend"></div>
+            <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
+            <p id="legnote">Grey legs are not worked out by the simulation yet. Live colours follow the processor's own pins and everything wired straight to them.</p>
+            <p class="note" id="undernote" hidden></p>
+            <p class="note" id="legsnote">Every leg is drawn at the standard 0.1 inch spacing, with the rows of legs the standard distance apart for the chip size, so pads usually sit just outside the drawn body. Which end of each chip is pin 1 was read by eye from the photo. Four chips could not be read (the TMS9901, the cassette amplifier and the two cassette motor switches), so their legs have dashed outlines and a "?".</p>
+            <p class="note" id="xcnote" hidden></p>
+            <p class="note">The photo underneath is the owner's own board, number 1039026-5, a UK (PAL) console. The photo has been straightened (corrected for the angle it was taken at) so the chips sit square, and the outlines were lined up with it by measuring against the chip edges, so a chip can still sit a unit or so off. That board has no printed part numbers, so the U numbers come from the schematic redraw, and where several chips of one type share a number range the card says so. The small logic chips are drawn for reference and cannot be pulled. The thin grey strips are bus bars. Which ROM is U610, and which video RAM chip holds which bit, come from two drawings that agree with each other; neither has been checked on this board.</p>
+          </div>
+        </span>
+      </div>
     </div>
-    <p class="note" id="undernote" hidden></p>
-    <div class="legbar" id="legbar">
-      <span class="lbl" id="leglbl">Leg colours:</span>
-      <span class="row" role="group" aria-labelledby="leglbl">
-        <button id="legmode-type" aria-pressed="true">Signal type</button>
-        <button id="legmode-live" aria-pressed="false">Live</button>
-        <button id="legmode-check" aria-pressed="false" hidden>Drawings compared</button>
-      </span>
-      <span class="gap"></span>
-      <span class="lbl" id="zoomlbl">Zoom:</span>
-      <span class="row" role="group" aria-labelledby="zoomlbl">
-        <button id="zoomout" class="zb" aria-label="Zoom out">-</button>
-        <button id="zoomin" class="zb" aria-label="Zoom in">+</button>
-        <button id="zoomfit">Fit board</button>
-        <button id="zoomchip" disabled>Zoom to chip</button>
-      </span>
-      <output id="zoomread" aria-label="Zoom level">1x</output>
+    <div class="walkstrip" id="walkstrip" role="region" aria-label="Walkthrough step" hidden>
+      <div id="stepbox" aria-live="polite"></div>
+      <div class="walkbtns">
+        <button id="prev">Back</button>
+        <button id="next" class="primary">Next step</button>
+        <button id="stop">Close walkthrough</button>
+      </div>
     </div>
-    <div class="legend" id="leglegend"></div>
-    <p id="legnote">Grey legs are not worked out by the simulation yet. Live colours follow the processor's own pins and everything wired straight to them.</p>
     <div class="boardarea" id="boardarea">
       <div class="boardscroll"><svg id="board" viewBox="0 0 1000 410" role="group" tabindex="0" aria-label="Diagram of the TI-99/4A motherboard. Plus and minus zoom, the arrow keys move the view, 0 fits the whole board."></svg></div>
       <div id="infopanel" role="dialog" aria-modal="false" aria-labelledby="infotitle" hidden>
@@ -365,15 +454,15 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
       </div>
     </div>
     <div id="pinreadout" class="hint" aria-live="polite">Hover over a leg on the board, or pick one, to see what it is joined to.</div>
-    <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
-    <p class="note" id="legsnote">Every leg is drawn at the standard 0.1 inch spacing, with the rows of legs the standard distance apart for the chip size, so pads usually sit just outside the drawn body. Which end of each chip is pin 1 was read by eye from the photo. Four chips could not be read (the TMS9901, the cassette amplifier and the two cassette motor switches), so their legs have dashed outlines and a "?".</p>
-    <p class="note" id="xcnote" hidden></p>
-    <p class="note">The photo underneath is the owner's own board, number 1039026-5, a UK (PAL) console. The photo has been straightened (corrected for the angle it was taken at) so the chips sit square, and the outlines were lined up with it by measuring against the chip edges, so a chip can still sit a unit or so off. That board has no printed part numbers, so the U numbers come from the schematic redraw, and where several chips of one type share a number range the card says so. The small logic chips are drawn for reference and cannot be pulled. The thin grey strips are bus bars. Which ROM is U610, and which video RAM chip holds which bit, come from two drawings that agree with each other; neither has been checked on this board.</p>
   </section>
   </div>
   <div class="rightcol">
-    <section class="card" id="tvcard">
-      <h2>Test TV</h2>
+    <section class="card tabcard" id="rightcard" aria-label="Test TV and Scope">
+    <div class="tabs" role="tablist" aria-label="Test TV or Scope">
+      <button role="tab" id="tab-tv" aria-selected="true" aria-controls="tvcard" tabindex="0">Test TV</button>
+      <button role="tab" id="tab-scope" aria-selected="false" aria-controls="scopecard" tabindex="-1">Scope<span id="scopemark" hidden> &#8226;</span></button>
+    </div>
+    <div id="tvcard" role="tabpanel" aria-labelledby="tab-tv">
       <div class="tv" id="tvbox" tabindex="0" aria-label="TV screen. Click here, then type on your keyboard.">
         <canvas id="tv" width="320" height="240"></canvas>
         <div class="msg" id="tvmsg">
@@ -393,24 +482,13 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
         <button id="fixall">Mend everything</button>
       </div>
       <p class="note">Click the screen, then type. Alt is FCTN. Backspace and the arrow keys work.</p>
-    </section>
-    <section class="card" id="scopecard" aria-label="Scope">
-      <h2>Scope</h2>
+    </div>
+    <div id="scopecard" role="tabpanel" aria-labelledby="tab-scope" hidden></div>
     </section>
   </div>
 </div>
 
 <div class="lower">
-  <section class="card">
-    <h2>Walkthroughs</h2>
-    <div class="row" id="scens"></div>
-    <div id="stepbox"></div>
-    <div class="row">
-      <button id="prev">Back</button>
-      <button id="next" class="primary">Next step</button>
-      <button id="stop">Close walkthrough</button>
-    </div>
-  </section>
   <section class="card">
     <h2>Memory map</h2>
     <div class="map" id="map"></div>
@@ -813,7 +891,7 @@ function goTo(id){                                   // scroll to a card and mov
 /* ---------- State ---------- */
 // sel is always a real part (the code below relies on that), but nothing counts as chosen, and the pop-up stays shut, until the first click (chosen, open).
 // rect is which of a part'"'"'s chips is picked (the part has several rects when it stands for several chips). legmode is "type" or "live".
-const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false}};
+const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false},slid:false,slideFrom:null,glide:null,tab:"tv"};
 const svg=$("board");
 const pulled=id=>ti.sock[id]===false;
 // The scope. A and B are the two channels: null, or {rec:the leg, sig:signal name or null, chip:"cpu"|"clk", label, health}. tdiv is an index into SC_TDIV.
@@ -1424,6 +1502,7 @@ function gotoJoin(ref,pin){
   render();
   const at=S.pin!=null?padPos(id,S.rect,S.pin):null, b=box(P[id]);
   showOnBoard(at?at.x:b.x+b.w/2,at?at.y:b.y+b.h/2);
+  keepPartClear();
   if(S.pin!=null){focusEl("pinjoins");scrollPanelTo("pinjoins");}else focusEl("info");
 }
 // A pin as a button when the chip is drawn on the board, otherwise as plain text with its value
@@ -1804,17 +1883,20 @@ function pickLeg(rec,byKey){
   else if(k==="several")S.wref=wrefsOf(p)[rec.rect];  // a part drawn as two chips: the leg says which of the two
   S.chosen=true;S.open=true;S.opener=rec.g.id;
   render();
+  keepPartClear();
   if(byKey)focusEl("infobox");
 }
 function openPart(id,opener,byKey){
   if(!byKey&&dragEnded())return;                     // the end of a drag on the board is not a click
   S.sel=id;S.chosen=true;S.open=true;S.opener=opener||"c-"+id;
   render();
+  keepPartClear();
   if(byKey)focusEl("infobox");
 }
 function closePanel(){
   if(!S.open)return;
   S.open=false;applyPanel();
+  releaseSlide();
   const o=$(S.opener)||$("c-"+S.sel);if(o&&o.focus)o.focus();   // back to where the reader came from
 }
 function applyPanel(){
@@ -1905,10 +1987,18 @@ function scrollToBoard(){const b=$("boardcard");if(b&&b.scrollIntoView)b.scrollI
 /* ---------- Zoom and pan. The view is the SVG's viewBox, always the board's own shape, so the photo, wires, rails, trace and legs move together. ---------- */
 const VB={w:1000,h:410,margin:20,maxZoom:12}, V={x:0,y:0,w:1000};
 const viewH=()=>V.w*VB.h/VB.w;
-function setView(x,y,w){                             // the one place the viewBox is set: clamps the zoom and keeps the view on the board (a small margin when zoomed in)
+function setView(x,y,w,slide){                       // the one place the viewBox is set: clamps the zoom and keeps the view on the board (a small margin when zoomed in)
   w=Math.max(VB.w/VB.maxZoom,Math.min(VB.w,w));
-  const h=w*VB.h/VB.w, z=VB.w/w, m=VB.margin*(1-1/z);
-  V.x=Math.max(-m,Math.min(VB.w-w+m,x));V.y=Math.max(-m,Math.min(VB.h-h+m,y));V.w=w;
+  const h=w*VB.h/VB.w, z=VB.w/w;
+  if(slide===true){                                  // only for keeping a part clear of the pop-up: the drawing may slide until empty space shows at an edge (most of the view may be empty, never all of it)
+    const sx=w*.8, sy=h*.8;
+    V.x=Math.max(-sx,Math.min(VB.w-w+sx,x));V.y=Math.max(-sy,Math.min(VB.h-h+sy,y));S.slid=true;
+  }else{                                             // every other change (Fit board, zoom, drag, arrow keys, side switch) clears any slide and stops one in flight
+    const m=VB.margin*(1-1/z);
+    V.x=Math.max(-m,Math.min(VB.w-w+m,x));V.y=Math.max(-m,Math.min(VB.h-h+m,y));
+    S.slid=false;S.slideFrom=null;S.glide=null;
+  }
+  V.w=w;
   svg.setAttribute("viewBox",V.x+" "+V.y+" "+w+" "+h);
   const lvl=z>=5?"z3":z>=2.5?"z2":"z1";              // detail by zoom, see the z2 and z3 CSS
   ["z1","z2","z3"].forEach(c=>svg.classList.toggle(c,c===lvl));
@@ -1933,6 +2023,63 @@ function showOnBoard(x,y){                           // bring a point (in drawin
   if(z>=3&&x>V.x+mx&&x<V.x+V.w-mx&&y>V.y+my&&y<V.y+viewH()-my)return;
   const w=VB.w/Math.max(z,4);
   setView(x-w/2,y-w*VB.h/VB.w/2,w);
+}
+/* ---------- Keeping the opened part clear of the pop-up ----------
+   After a part is opened (a click, the keyboard, the checklist, the memory map or a "Joined to" jump) the pop-up can sit on top of it. If it does, the board view
+   slides (same zoom) until the whole outline of the part is clear of the pop-up and inside the visible board. Nothing moves when the part is not covered, or when
+   the part is too big to fit in the free space. The slide is undone when the pop-up closes; Fit board, zooming and dragging also clear it (see setView). */
+function slideNeeded(R,A,Pp,m){                      // pure sums, all in screen pixels: R part outline, A visible board, Pp pop-up. Returns {dx,dy} to move the part by, null when it is not covered, or false when there is no room to clear it
+  const hit=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
+  const Q={l:Pp.l-m,r:Pp.r+m,t:Pp.t-m,b:Pp.b+m};     // the pop-up plus a small gap
+  if(!hit(R,Q))return null;
+  const w=R.r-R.l, h=R.b-R.t;
+  const free=[{l:A.l,r:Q.l,t:A.t,b:A.b},{l:Q.r,r:A.r,t:A.t,b:A.b},{l:A.l,r:A.r,t:A.t,b:Q.t},{l:A.l,r:A.r,t:Q.b,b:A.b}];   // left of, right of, above and below the pop-up
+  let best=null;
+  free.forEach(g=>{
+    const l=g.l+m, r=g.r-m, t=g.t+m, b=g.b-m;
+    if(r-l<w||b-t<h)return;                          // the part does not fit in this space
+    const dx=R.l<l?l-R.l:R.r>r?r-R.r:0, dy=R.t<t?t-R.t:R.b>b?b-R.b:0, cost=Math.abs(dx)+Math.abs(dy);
+    if(!best||cost<best.cost)best={dx:dx,dy:dy,cost:cost};
+  });
+  return best?{dx:best.dx,dy:best.dy}:false;
+}
+function partScreenRect(id){                         // where the part's outline is on screen, now
+  const b=box(P[id]), r=svg.getBoundingClientRect(), kx=r.width/V.w, ky=r.height/viewH();
+  const y0=vy(b.y), y1=vy(b.y+b.h), ya=Math.min(y0,y1), yb=Math.max(y0,y1);   // the underside view is upside down
+  return {l:r.left+(b.x-V.x)*kx,r:r.left+(b.x+b.w-V.x)*kx,t:r.top+(ya-V.y)*ky,b:r.top+(yb-V.y)*ky};
+}
+function glide(x,y,done){                            // move the view to x,y at the same zoom: a short smooth slide, or at once when the reader wants less motion
+  const fx=V.x, fy=V.y, w=V.w;
+  S.glide=null;
+  if(still||typeof requestAnimationFrame!=="function"){setView(x,y,w,true);if(done)done();return;}
+  const g={t0:null};S.glide=g;
+  const step=ts=>{
+    if(S.glide!==g)return;                           // a click, zoom or drag took over
+    if(g.t0==null)g.t0=ts;
+    const k=Math.min(1,(ts-g.t0)/220), e=1-Math.pow(1-k,3);
+    setView(fx+(x-fx)*e,fy+(y-fy)*e,w,true);
+    if(k<1)requestAnimationFrame(step);else{S.glide=null;if(done)done();}
+  };
+  requestAnimationFrame(step);
+}
+function keepPartClear(again){
+  const id=S.sel;
+  if(!S.open||!P[id]||$("infopanel").hidden||!svg.getBoundingClientRect||!$("infobox").getBoundingClientRect)return;
+  const r=svg.getBoundingClientRect(), pr=$("infobox").getBoundingClientRect(), w=winSize();
+  const A={l:Math.max(0,r.left),r:Math.min(w.w,r.left+r.width),t:Math.max(0,r.top),b:Math.min(w.h,r.top+r.height)};   // the part of the board that is on screen
+  const d=slideNeeded(partScreenRect(id),A,{l:pr.left,r:pr.right,t:pr.top,b:pr.bottom},8);
+  if(d===false&&!again&&!popupWide()&&window.scrollBy&&r.top>16&&r.height<=pr.top-16){   // phone: the bottom sheet hides the board, so bring the board to the top of the screen, above the sheet
+    window.scrollBy(0,r.top-8);keepPartClear(true);return;
+  }
+  if(!d||(!d.dx&&!d.dy))return;
+  if(!S.slid)S.slideFrom={x:V.x,y:V.y,w:V.w};        // where the view was before the first slide, to go back to
+  S.slid=true;
+  glide(V.x-d.dx*V.w/r.width,V.y-d.dy*viewH()/r.height);
+}
+function releaseSlide(){                             // the pop-up closed: the view goes back to where it was (at 1x zoom: fitting the board)
+  if(!S.slid||!S.slideFrom)return;
+  const f=S.slideFrom;
+  glide(f.x,f.y,()=>setView(f.x,f.y,f.w));
 }
 const dragEnded=()=>!!S.dragAt&&Date.now()-S.dragAt<350;
 function wireBoard(){
@@ -2029,14 +2176,14 @@ function render(){
   drawRails();
   document.querySelectorAll("button.net").forEach(b=>{b.setAttribute("aria-pressed",S.scen==null&&S.nets.has(b.dataset.n)?"true":"false");b.disabled=S.scen!=null;});
   document.querySelectorAll("#scens button").forEach((b,i)=>b.setAttribute("aria-pressed",S.scen===i?"true":"false"));
+  const wn=[...S.nets];
+  $("wirenote").textContent=S.scen==null&&wn.length?NETS[wn[wn.length-1]].label+": "+NETS[wn[wn.length-1]].note:(S.scen!=null?"A walkthrough is running, so it picks the wires. Close it to choose your own.":"");
+  updateWireCount();
   const sb=$("stepbox");sb.textContent="";
-  if(S.scen==null){
-    const n=[...S.nets], pEl=document.createElement("p");
-    pEl.textContent=n.length?NETS[n[n.length-1]].label+": "+NETS[n[n.length-1]].note:"Pick a walkthrough above to step through what the board does, one stage at a time.";
-    sb.appendChild(pEl);
-  }else{
+  $("walkstrip").hidden=S.scen==null;                 // the strip above the board shows only while a walkthrough runs
+  if(S.scen!=null){
     const sc=SCENS[S.scen];
-    const nn=document.createElement("div");nn.className="n";nn.textContent=sc.name.toUpperCase()+"  STEP "+(S.step+1)+" OF "+sc.steps.length;
+    const nn=document.createElement("div");nn.className="n";nn.textContent=sc.name+", step "+(S.step+1)+" of "+sc.steps.length;
     const pEl=document.createElement("p");pEl.textContent=sc.steps[S.step].t;sb.append(nn,pEl);
   }
   $("prev").disabled=S.scen==null||S.step===0;
@@ -2125,7 +2272,12 @@ function scopeSet(ch,rec){
   if(!rec)return;
   const s=scopeSignalOf(rec);
   SC[ch]={rec:rec,sig:s?s.sig:null,chip:s?s.chip:null,label:scopeLabel(rec,s),health:s?scopeHealthy(rec):""};
+  if(ch==="A"&&S.tab!=="scope")scopeMark(true);       // channel A was set while the TV tab is showing: tell the reader a signal is waiting
   scopeChanged();
+}
+function scopeMark(on){                              // the small dot on the Scope tab
+  $("scopemark").hidden=!on;
+  $("tab-scope").setAttribute("aria-label",on?"Scope, a signal is waiting":"Scope");
 }
 function scopeClear(ch){SC[ch]=null;scopeChanged();}
 function scopeWant(){return !!((SC.A&&SC.A.sig)||(SC.B&&SC.B.sig))&&!SC.hold;}
@@ -2305,7 +2457,7 @@ function scopeDraw(){
   SC.cv.setAttribute("aria-label","Scope screen, "+scopeMs(SC_TDIV[SC.tdiv])+" per division. "+info.join(" "));
 }
 function scopeFrame(){                               // called once per animation frame
-  if(!SC.cv)return;
+  if(!SC.cv||SC.shown===false)return;                // the Scope tab is hidden: nothing to draw (it redraws when the tab is opened)
   if(!SC.A&&!SC.B){if(SC.idle){SC.idle=false;SC.dirty=false;scopeDrawIdle();}return;}
   const stamp=[ti.powered?1:0,ti.traceRange().newest,ti.sock.cpu?1:0,ti.P.clk?1:0,ti.P.x12?1:0,ti.P.s9901?1:0,SC.tdiv,SC.trig,SC.hold?1:0,SC.cv.clientWidth||0].join("|");
   if(!SC.dirty&&stamp===SC.stamp)return;               // nothing new to show (held, or the machine is off)
@@ -2320,7 +2472,7 @@ function buildScope(){
     const g=localStorage.getItem("ti99-scope-trig");if(g==="off"||g==="rise"||g==="fall")SC.trig=g;
   }catch(e){}
   const E=SC.els;
-  mk("p","note","Pick a leg on the board, or in a pinout, and it goes on channel A. Pick another and press Send to channel B to see the two together.").id="scope-help";
+  mk("p","note","Pick a leg on the board and it goes on channel A.").id="scope-help";
   ["A","B"].forEach(ch=>{
     const row=mk("div","sc-chan"), k=ch.toLowerCase();
     const tag=mk("span","sc-tag "+k,ch,row);tag.setAttribute("aria-hidden","true");
@@ -2352,7 +2504,10 @@ function buildScope(){
   E.trig=tg;
   ["A","B"].forEach(ch=>{const r=mk("p","sc-read","");r.id="scope-read-"+ch.toLowerCase();E["read"+ch]=r;});
   ["A","B"].forEach(ch=>{const r=mk("p","sc-health","");r.id="scope-health-"+ch.toLowerCase();E["health"+ch]=r;});
-  const n=mk("p","note","About these shapes. The edges are drawn as perfect squares, and a real scope shows rounded edges, some ringing and the real voltages. Timing comes from the simulation's simplified clock counting, so the order of events and the rough gaps between them are right, but the exact widths are not. Accesses that follow straight on from each other are drawn as one long stretch. The simulated console draws 60 frames a second and a UK console draws 50, so signals that happen once a frame, such as the interrupt line, repeat a little faster here. Data pins are drawn holding their last value between accesses, where the real pins are not driven then. Levels are drawn as plain high and low (about 5 V for most signals; the processor's four clock inputs swing to about 12 V, from the SAMS guide).");
+const det=mk("details","");det.id="scope-about";                   // the long notes are folded away so the screen and its controls fit
+  mk("summary","","About these shapes",det);
+  mk("p","note","Pick a leg on the board, or in a pinout, and it goes on channel A. Pick another and press Send to channel B to see the two together.",det);
+  const n=mk("p","note","The edges are drawn as perfect squares, and a real scope shows rounded edges, some ringing and the real voltages. Timing comes from the simulation's simplified clock counting, so the order of events and the rough gaps between them are right, but the exact widths are not. Accesses that follow straight on from each other are drawn as one long stretch. The simulated console draws 60 frames a second and a UK console draws 50, so signals that happen once a frame, such as the interrupt line, repeat a little faster here. Data pins are drawn holding their last value between accesses, where the real pins are not driven then. Levels are drawn as plain high and low (about 5 V for most signals; the processor's four clock inputs swing to about 12 V, from the SAMS guide).",det);
   n.id="scope-honesty";
   if(window.addEventListener)window.addEventListener("resize",scopeDirty);
   scopeTexts();
@@ -2484,7 +2639,9 @@ function buildChecklist(){
   mk("p","intro","Some facts in this tool are not confirmed, so check them on your own console and record what you find here (it is saved in this browser only). Do continuity and resistance checks only with the console unplugged; for voltage checks keep the black lead on ground and take care not to touch two pins at once.");
   const prog=mk("p","");prog.id="chk-progress";prog.setAttribute("aria-live","polite");
   const rows={};
-  const paintRow=id=>{const r=rows[id], s=chkStatus(id);r.row.className="chk"+(s==="ok"?" ok":s==="diff"?" diff":"");CHECK_STATUS.forEach(x=>{r.radios[x[0]].checked=x[0]===s;});};
+  const paintRow=id=>{const r=rows[id], s=chkStatus(id);r.row.className="chk"+(s==="ok"?" ok":s==="diff"?" diff":"")+(r.open?" open":"");CHECK_STATUS.forEach(x=>{r.radios[x[0]].checked=x[0]===s;});
+    r.state.textContent=STATUS_NAME[s];r.state.className="chk-state "+s;};   // the one-line result at the end of the line
+  const setOpen=(id,on)=>{const r=rows[id];r.open=on;r.body.hidden=!on;r.more.setAttribute("aria-expanded",on?"true":"false");paintRow(id);};   // opens or folds one item (what is shown only; nothing saved changes)
   const paintProgress=()=>{prog.textContent=checkedCount()+" of "+CHECKS.length+" checked";};
   const summary=()=>{
     const lines=["TI-99/4A Motherboard Explorer: my checks ("+checkedCount()+" of "+CHECKS.length+" checked)"];
@@ -2501,9 +2658,18 @@ function buildChecklist(){
     tb.addEventListener("click",()=>{openPart(c.part,"c-"+c.part,true);scrollToBoard();});
     mk("span","chk-tag",CHECK_KINDS[c.kind],head);
     mk("span","chk-meta",P[c.part].title+" ("+P[c.part].ref+")"+(c.pins?", pin"+(c.pins.length>1?"s ":" ")+c.pins.join(", "):""),head);
-    const dl=mk("dl","",null,row);
+    const state=mk("span","chk-state none","Not checked",head);state.id="chk-state-"+c.id;
+    const more=mk("button","chk-more","Details",head);more.id="chk-more-"+c.id;more.setAttribute("aria-expanded","false");more.setAttribute("aria-controls","chk-body-"+c.id);
+    more.setAttribute("aria-label","Details for "+c.title);
+    more.addEventListener("click",()=>setOpen(c.id,!rows[c.id].open));
+    head.addEventListener("click",e=>{                // a click on the line itself (not on one of its buttons or boxes) opens or folds it
+      for(let n=e.target;n&&n!==head;n=n.parentNode)if(n.tagName==="BUTTON"||n.tagName==="INPUT"||(n.tag&&(n.tag==="button"||n.tag==="input")))return;
+      setOpen(c.id,!rows[c.id].open);
+    });
+    const body=mk("div","chk-body",null,row);body.id="chk-body-"+c.id;body.hidden=true;   // Why / How / Expect, the choices and the note: folded until asked for
+    const dl=mk("dl","",null,body);
     [["Why",c.why],["How",c.how],["Expect",c.expect]].forEach(x=>{mk("dt","",x[0],dl);mk("dd","",x[1],dl);});
-    const grp=mk("div","chk-opts",null,row);grp.setAttribute("role","radiogroup");grp.setAttribute("aria-label","Result for "+c.title);
+    const grp=mk("div","chk-opts",null,body);grp.setAttribute("role","radiogroup");grp.setAttribute("aria-label","Result for "+c.title);
     const radios={};
     CHECK_STATUS.forEach(s=>{
       const lab=mk("label","opt",null,grp), rid="chk-"+c.id+"-"+s[0];lab.setAttribute("for",rid);
@@ -2512,11 +2678,11 @@ function buildChecklist(){
       r.addEventListener("change",()=>{if(r.checked)setStatus(c.id,s[0]);});
       radios[s[0]]=r;
     });
-    const nl=mk("label","chk-note-label","What you found",row);nl.setAttribute("for","chk-"+c.id+"-note");
-    const ni=mk("input","",null,row);ni.type="text";ni.id="chk-"+c.id+"-note";ni.setAttribute("maxlength",String(NOTE_MAX));ni.setAttribute("autocomplete","off");
+    const nl=mk("label","chk-note-label","What you found",body);nl.setAttribute("for","chk-"+c.id+"-note");
+    const ni=mk("input","",null,body);ni.type="text";ni.id="chk-"+c.id+"-note";ni.setAttribute("maxlength",String(NOTE_MAX));ni.setAttribute("autocomplete","off");
     ni.value=CHK[c.id]?CHK[c.id].n:"";
     ni.addEventListener("input",()=>{chkRec(c.id).n=ni.value.slice(0,NOTE_MAX);saveChecks();syncOut();});   // storage only: no redraw while typing
-    rows[c.id]={row:row,radios:radios,note:ni};
+    rows[c.id]={row:row,radios:radios,note:ni,body:body,more:more,state:state,open:false};
     paintRow(c.id);
   });
   paintProgress();
@@ -2589,6 +2755,78 @@ function setUnder(on){
   if(was!==on)setView(V.x,VB.h-V.y-h,V.w);          // the same part of the board stays on screen
 }
 
+/* ---------- Test TV and Scope tabs ----------
+   One card, two tabs (the usual tab pattern: Left and Right arrows, Home and End move between the tabs, and only the chosen tab is in the Tab order).
+   The hidden panel is only display:none: the console keeps running, drawing into its canvas and playing sound, and the Scope keeps recording. The choice is remembered. */
+const TAB_KEY="ti99-right-tab";
+const TABS=[["tv","tab-tv","tvcard"],["scope","tab-scope","scopecard"]];
+function setRightTab(name,focus){
+  if(name!=="tv"&&name!=="scope")name="tv";
+  S.tab=name;
+  TABS.forEach(t=>{const on=t[0]===name, b=$(t[1]);b.setAttribute("aria-selected",on?"true":"false");b.setAttribute("tabindex",on?"0":"-1");$(t[2]).hidden=!on;});
+  SC.shown=name==="scope";
+  if(name==="scope"){scopeMark(false);scopeDirty();}   // opening the Scope clears the marker and redraws at its new size
+  try{localStorage.setItem(TAB_KEY,name);}catch(e){}
+  if(focus)$("tab-"+name).focus();
+}
+function wireTabs(){
+  TABS.forEach((t,i)=>{
+    const b=$(t[1]);
+    b.addEventListener("click",()=>setRightTab(t[0],false));
+    b.addEventListener("keydown",e=>{
+      const k=e.key, n=k==="ArrowRight"?(i+1)%TABS.length:k==="ArrowLeft"?(i+TABS.length-1)%TABS.length:k==="Home"?0:k==="End"?TABS.length-1:-1;
+      if(n<0)return;
+      e.preventDefault();setRightTab(TABS[n][0],true);
+    });
+  });
+  let saved="tv";try{saved=localStorage.getItem(TAB_KEY)||"tv";}catch(e){}
+  setRightTab(saved,false);
+}
+
+/* ---------- Toolbar menus ----------
+   Each menu button opens a small panel next to it (a "disclosure": the button carries aria-expanded and aria-controls). Only one is open at a time.
+   A menu closes on Escape (focus goes back to its button), when the reader clicks or tabs outside it, and when its button is pressed again. */
+const MENUS=[];
+const insideNode=(root,n)=>{for(;n;n=n.parentNode)if(n===root)return true;return false;};
+function menuIsOpen(m){return !m.panel.hidden;}
+function fitMenu(m){                                  // keep the panel inside the window: slide it left if it would run off the right edge
+  const st=m.panel.style;st.left="";
+  if(!window.matchMedia||!window.matchMedia("(min-width:901px)").matches)return;
+  const r=m.panel.getBoundingClientRect(), w=winSize().w;
+  if(r.right>w-8)st.left=Math.min(0,w-8-r.right)+"px";
+}
+function closeMenu(m,giveFocus){
+  if(!menuIsOpen(m))return false;
+  m.panel.hidden=true;m.btn.setAttribute("aria-expanded","false");
+  if(giveFocus&&m.btn.focus)m.btn.focus();
+  return true;
+}
+function closeMenus(giveFocus,except){let any=false;MENUS.forEach(m=>{if(m!==except&&closeMenu(m,giveFocus))any=true;});return any;}
+function openMenu(m){
+  closeMenus(false,m);
+  m.panel.hidden=false;m.btn.setAttribute("aria-expanded","true");fitMenu(m);
+}
+function wireMenu(btnId,panelId){
+  const m={btn:$(btnId),panel:$(panelId)};MENUS.push(m);
+  m.panel.hidden=true;                                // every menu starts shut
+  m.btn.addEventListener("click",()=>{if(menuIsOpen(m))closeMenu(m,false);else openMenu(m);});
+  m.panel.addEventListener("focusout",e=>{            // tabbing out of the panel (not onto its own button) closes it
+    const to=e.relatedTarget;
+    if(to&&!insideNode(m.panel,to)&&to!==m.btn)closeMenu(m,false);
+  });
+  return m;
+}
+function wireMenus(){
+  wireMenu("menu-walk","panel-walk");wireMenu("menu-wires","panel-wires");wireMenu("menu-photo","panel-photo");wireMenu("menu-key","panel-key");
+  const outside=e=>{MENUS.forEach(m=>{if(menuIsOpen(m)&&!insideNode(m.panel,e.target)&&!insideNode(m.btn,e.target))closeMenu(m,false);});};
+  document.addEventListener("pointerdown",outside);
+  document.addEventListener("click",outside);
+}
+function updateWireCount(){                           // the Wires button says how many wire groups (and the power rails) are showing
+  const n=(S.scen==null?S.nets.size:0)+(S.rails?1:0);
+  $("menu-wires").textContent="Wires ("+n+")";
+}
+
 /* ---------- Controls ---------- */
 function build(){
   drawBoard();
@@ -2610,10 +2848,13 @@ function build(){
   const rb=document.createElement("button");rb.id="railbtn";rb.textContent="Power rails";rb.style.marginLeft="10px";rb.setAttribute("aria-pressed","false");
   rb.onclick=()=>{S.rails=!S.rails;rb.setAttribute("aria-pressed",S.rails?"true":"false");render();};nb.appendChild(rb);
   const sc=$("scens");
-  SCENS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.id="scen-"+i;b.onclick=()=>{S.scen=i;S.step=0;render();};sc.appendChild(b);});
-  $("prev").onclick=()=>{if(S.step>0){S.step--;render();}};
-  $("next").onclick=()=>{if(S.scen!=null&&S.step<SCENS[S.scen].steps.length-1){S.step++;render();}};
-  $("stop").onclick=()=>{S.scen=null;render();};
+  SCENS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.id="scen-"+i;
+    b.onclick=()=>{S.scen=i;S.step=0;render();closeMenus(false);focusEl("next");};   // the menu shuts and keyboard focus lands on Next step
+    sc.appendChild(b);});
+  const stepFocus=()=>{if($("next").disabled)focusEl($("prev").disabled?"stop":"prev");else if($("prev").disabled)focusEl("next");};   // keep keyboard focus on a button that still works
+  $("prev").onclick=()=>{if(S.step>0){S.step--;render();stepFocus();}};
+  $("next").onclick=()=>{if(S.scen!=null&&S.step<SCENS[S.scen].steps.length-1){S.step++;render();stepFocus();}};
+  $("stop").onclick=()=>{S.scen=null;render();const m=$("menu-walk");if(m&&m.focus)m.focus();};   // the strip goes, so focus goes back to the Walkthroughs button
   $("fixall").onclick=()=>{TI99.PARTS.forEach(id=>ti.setPresent(id,true));["p5","p12","m5"].forEach(k=>ti.setRail(k,true));render();};
   $("power").onclick=()=>setPower(!ti.powered);
   $("speed").onchange=e=>{speed=parseFloat(e.target.value)||1;};
@@ -2633,12 +2874,17 @@ function build(){
   $("xcnote").hidden=!XC;
   if(XC){const c=XC.count||{};$("xcnote").textContent="Wiring compared with TI's own drawing: "+c.a+" pins agree, "+c.d+" differ, "+c.u+" could not be read.";}
   wireBoard();
+  wireMenus();
   $("infoclose").addEventListener("click",closePanel);
   wirePopupMove();
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.open&&!(e.target&&e.target.id==="tvbox"))closePanel();});   // Escape belongs to the TV when it has focus
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&closeMenus(true))return;     // an open menu takes the Escape first
+    if(e.key==="Escape"&&S.open&&!(e.target&&e.target.id==="tvbox"))closePanel();
+  });   // Escape belongs to the TV when it has focus
   wireKeys();
   buildChecklist();
   buildScope();
+  wireTabs();
   restoreRoms();
   px.fill(0xFF060505);ctx.putImageData(img,0,0);
   showMsg();
