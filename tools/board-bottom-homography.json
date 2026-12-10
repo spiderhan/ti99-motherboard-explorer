@@ -1,0 +1,608 @@
+{
+ "description": "3x3 homography: underside photo pixels (x,y) -> SVG units (viewBox 0 0 1000 410) in TOP-VIEW coordinates, i.e. already mirrored (the photo is the top view flipped top-to-bottom: the board was turned over like a page, so the edge connector stays on the right) so that every solder pad lands on the SVG position of its leg. Photo photos/underside-1.png, 2307x1301. Least squares over the control pads (the four corner pads of every chip), no lens model (a cubic correction was tried and gained almost nothing). board-bottom.jpg is the photo warped with this at 2 pixels per unit. The page draws it under a vertical flip, y -> 410 - y, to show the board as seen from below. Made by tools/fit-underside.py.",
+ "H": [
+  [
+   0.4433265362177968,
+   -0.02700679297999445,
+   9.10096100836076
+  ],
+  [
+   -0.004713602507395725,
+   -0.4559768979962668,
+   475.98551048742064
+  ],
+  [
+   -2.7508911840364724e-06,
+   -4.2465461901886186e-05,
+   1.0
+  ]
+ ],
+ "mirror": "vertical: y -> 410 - y when drawn as seen from below",
+ "pixels_per_svg_unit_output": 2,
+ "source_photo": "underside-1.png",
+ "control_points": 129,
+ "control_pads": [
+  "cpu pin 1",
+  "cpu pin 32",
+  "cpu pin 33",
+  "clk pin 1",
+  "clk pin 10",
+  "clk pin 11",
+  "clk pin 20",
+  "romh pin 1",
+  "romh pin 12",
+  "romh pin 13",
+  "roml pin 1",
+  "roml pin 13",
+  "ram pin 12",
+  "ram pin 13",
+  "ram pin 24",
+  "ram/1 pin 12",
+  "ram/1 pin 13",
+  "ram/1 pin 24",
+  "mux pin 1",
+  "mux pin 10",
+  "mux/1 pin 1",
+  "mux/1 pin 10",
+  "mux/1 pin 11",
+  "mux/1 pin 20",
+  "mux/2 pin 1",
+  "mux/2 pin 10",
+  "mux/2 pin 11",
+  "dec pin 8",
+  "dec pin 9",
+  "dec/1 pin 9",
+  "v0 pin 1",
+  "v0 pin 8",
+  "v0 pin 9",
+  "v0 pin 16",
+  "v1 pin 1",
+  "v1 pin 8",
+  "v1 pin 9",
+  "v2 pin 1",
+  "v2 pin 8",
+  "v2 pin 9",
+  "v2 pin 16",
+  "v3 pin 1",
+  "v3 pin 8",
+  "v3 pin 9",
+  "v3 pin 16",
+  "v4 pin 1",
+  "v4 pin 8",
+  "v4 pin 9",
+  "v4 pin 16",
+  "v5 pin 1",
+  "v5 pin 8",
+  "v5 pin 9",
+  "v5 pin 16",
+  "v6 pin 1",
+  "v6 pin 8",
+  "v6 pin 9",
+  "v6 pin 16",
+  "v7 pin 1",
+  "v7 pin 8",
+  "v7 pin 9",
+  "v7 pin 16",
+  "s9901 pin 20",
+  "g0 pin 1",
+  "g0 pin 9",
+  "g1 pin 16",
+  "g2 pin 1",
+  "g2 pin 8",
+  "g2 pin 9",
+  "g2 pin 16",
+  "snd pin 1",
+  "snd pin 8",
+  "snd pin 16",
+  "l04a pin 1",
+  "l04a pin 7",
+  "l04a pin 8",
+  "l04a pin 14",
+  "l04b pin 1",
+  "l04b pin 7",
+  "l04b pin 8",
+  "l04b pin 14",
+  "l32a pin 1",
+  "l32a pin 7",
+  "l32a pin 8",
+  "l32a pin 14",
+  "l00a pin 1",
+  "l00a pin 7",
+  "l00a pin 8",
+  "l00a pin 14",
+  "l00b pin 1",
+  "l00b pin 7",
+  "l00b pin 8",
+  "l00b pin 14",
+  "l00c pin 1",
+  "l00c pin 7",
+  "l00c pin 8",
+  "l00c pin 14",
+  "l74 pin 1",
+  "l74 pin 8",
+  "l74 pin 14",
+  "l194 pin 1",
+  "l194 pin 8",
+  "l194 pin 9",
+  "l194 pin 16",
+  "l367b pin 9",
+  "l367b pin 16",
+  "l03 pin 8",
+  "l03 pin 14",
+  "l04c pin 1",
+  "l04c pin 14",
+  "l32b pin 1",
+  "l32b pin 7",
+  "l32b pin 8",
+  "l32b pin 14",
+  "l244 pin 1",
+  "l244 pin 10",
+  "l244 pin 11",
+  "l244 pin 20",
+  "op pin 1",
+  "op pin 4",
+  "op pin 5",
+  "op pin 8",
+  "til1 pin 1",
+  "til1 pin 3",
+  "til1 pin 4",
+  "til1 pin 6",
+  "til2 pin 1",
+  "til2 pin 3",
+  "til2 pin 4",
+  "til2 pin 6"
+ ],
+ "dropped_corner_pads": [
+  "cpu pin 64",
+  "romh pin 24",
+  "roml pin 12",
+  "roml pin 24",
+  "ram pin 1",
+  "ram/1 pin 1",
+  "mux pin 11",
+  "mux pin 20",
+  "mux/2 pin 20",
+  "dec pin 1",
+  "dec pin 16",
+  "dec/1 pin 1",
+  "dec/1 pin 8",
+  "dec/1 pin 16",
+  "vdp pin 1",
+  "vdp pin 20",
+  "vdp pin 21",
+  "vdp pin 40",
+  "v1 pin 16",
+  "s9901 pin 1",
+  "s9901 pin 21",
+  "s9901 pin 40",
+  "g0 pin 8",
+  "g0 pin 16",
+  "g1 pin 1",
+  "g1 pin 8",
+  "g1 pin 9",
+  "snd pin 9",
+  "l156 pin 1",
+  "l156 pin 8",
+  "l156 pin 9",
+  "l156 pin 16",
+  "l74 pin 7",
+  "l367a pin 1",
+  "l367a pin 8",
+  "l367a pin 9",
+  "l367a pin 16",
+  "l367b pin 1",
+  "l367b pin 8",
+  "l03 pin 1",
+  "l03 pin 7",
+  "l04c pin 7",
+  "l04c pin 8"
+ ],
+ "fit_error_units": {
+  "legs_total": 788,
+  "control": {
+   "n": 129,
+   "median": 1.04,
+   "mean": 1.07,
+   "p90": 1.89,
+   "worst": 2.94
+  },
+  "held_out": {
+   "n": 455,
+   "median": 1.0,
+   "mean": 1.09,
+   "p90": 1.94,
+   "worst": 3.23
+  },
+  "held_out_legs_with_no_pad_found": 204,
+  "held_out_within_2_units_percent": 90.8,
+  "leave_one_chip_out": {
+   "n": 584,
+   "median": 1.06,
+   "mean": 1.15,
+   "p90": 2.1,
+   "worst": 3.45
+  },
+  "per_chip": {
+   "clk": {
+    "found": 18,
+    "of": 20,
+    "median": 0.88,
+    "worst": 1.91,
+    "pads_minus_legs_dx": 0.49,
+    "pads_minus_legs_dy": 0.62
+   },
+   "cpu": {
+    "found": 62,
+    "of": 64,
+    "median": 0.93,
+    "worst": 2.96,
+    "pads_minus_legs_dx": -0.38,
+    "pads_minus_legs_dy": 0.07
+   },
+   "dec": {
+    "found": 10,
+    "of": 16,
+    "median": 0.86,
+    "worst": 2.4,
+    "pads_minus_legs_dx": -0.4,
+    "pads_minus_legs_dy": 0.45
+   },
+   "dec/1": {
+    "found": 7,
+    "of": 16,
+    "median": 2.04,
+    "worst": 2.94,
+    "pads_minus_legs_dx": -1.78,
+    "pads_minus_legs_dy": 0.24
+   },
+   "g0": {
+    "found": 14,
+    "of": 16,
+    "median": 2.2,
+    "worst": 2.66,
+    "pads_minus_legs_dx": 2.15,
+    "pads_minus_legs_dy": -0.1
+   },
+   "g1": {
+    "found": 6,
+    "of": 16,
+    "median": 0.74,
+    "worst": 2.52,
+    "pads_minus_legs_dx": -0.67,
+    "pads_minus_legs_dy": 0.09
+   },
+   "g2": {
+    "found": 14,
+    "of": 16,
+    "median": 1.39,
+    "worst": 2.23,
+    "pads_minus_legs_dx": -1.3,
+    "pads_minus_legs_dy": 0.22
+   },
+   "l00a": {
+    "found": 14,
+    "of": 14,
+    "median": 0.68,
+    "worst": 1.29,
+    "pads_minus_legs_dx": 0.56,
+    "pads_minus_legs_dy": 0.16
+   },
+   "l00b": {
+    "found": 14,
+    "of": 14,
+    "median": 0.42,
+    "worst": 1.16,
+    "pads_minus_legs_dx": 0.2,
+    "pads_minus_legs_dy": -0.01
+   },
+   "l00c": {
+    "found": 14,
+    "of": 14,
+    "median": 1.37,
+    "worst": 1.99,
+    "pads_minus_legs_dx": 1.11,
+    "pads_minus_legs_dy": -0.78
+   },
+   "l03": {
+    "found": 8,
+    "of": 14,
+    "median": 1.25,
+    "worst": 2.14,
+    "pads_minus_legs_dx": -0.84,
+    "pads_minus_legs_dy": 0.21
+   },
+   "l04a": {
+    "found": 13,
+    "of": 14,
+    "median": 0.66,
+    "worst": 1.24,
+    "pads_minus_legs_dx": 0.46,
+    "pads_minus_legs_dy": 0.27
+   },
+   "l04b": {
+    "found": 14,
+    "of": 14,
+    "median": 1.11,
+    "worst": 1.63,
+    "pads_minus_legs_dx": -0.31,
+    "pads_minus_legs_dy": -1.05
+   },
+   "l04c": {
+    "found": 6,
+    "of": 14,
+    "median": 1.3,
+    "worst": 1.86,
+    "pads_minus_legs_dx": 1.25,
+    "pads_minus_legs_dy": -0.27
+   },
+   "l156": {
+    "found": 1,
+    "of": 16,
+    "median": 2.45,
+    "worst": 2.45,
+    "pads_minus_legs_dx": -2.41,
+    "pads_minus_legs_dy": -0.46
+   },
+   "l194": {
+    "found": 16,
+    "of": 16,
+    "median": 0.72,
+    "worst": 1.35,
+    "pads_minus_legs_dx": 0.61,
+    "pads_minus_legs_dy": 0.14
+   },
+   "l244": {
+    "found": 19,
+    "of": 20,
+    "median": 0.99,
+    "worst": 1.82,
+    "pads_minus_legs_dx": -0.57,
+    "pads_minus_legs_dy": 0.37
+   },
+   "l32a": {
+    "found": 14,
+    "of": 14,
+    "median": 0.9,
+    "worst": 1.26,
+    "pads_minus_legs_dx": 0.22,
+    "pads_minus_legs_dy": -0.86
+   },
+   "l32b": {
+    "found": 10,
+    "of": 14,
+    "median": 1.19,
+    "worst": 2.51,
+    "pads_minus_legs_dx": 0.77,
+    "pads_minus_legs_dy": 0.61
+   },
+   "l367a": {
+    "found": 6,
+    "of": 16,
+    "median": 2.97,
+    "worst": 3.23,
+    "pads_minus_legs_dx": -2.93,
+    "pads_minus_legs_dy": 0.45
+   },
+   "l367b": {
+    "found": 11,
+    "of": 16,
+    "median": 0.73,
+    "worst": 1.82,
+    "pads_minus_legs_dx": 0.05,
+    "pads_minus_legs_dy": 0.27
+   },
+   "l74": {
+    "found": 12,
+    "of": 14,
+    "median": 0.75,
+    "worst": 1.52,
+    "pads_minus_legs_dx": -0.71,
+    "pads_minus_legs_dy": 0.4
+   },
+   "mux": {
+    "found": 17,
+    "of": 20,
+    "median": 0.91,
+    "worst": 1.39,
+    "pads_minus_legs_dx": -0.59,
+    "pads_minus_legs_dy": -0.5
+   },
+   "mux/1": {
+    "found": 19,
+    "of": 20,
+    "median": 1.35,
+    "worst": 2.36,
+    "pads_minus_legs_dx": 0.26,
+    "pads_minus_legs_dy": -1.26
+   },
+   "mux/2": {
+    "found": 18,
+    "of": 20,
+    "median": 0.48,
+    "worst": 1.18,
+    "pads_minus_legs_dx": -0.24,
+    "pads_minus_legs_dy": -0.26
+   },
+   "op": {
+    "found": 8,
+    "of": 8,
+    "median": 0.85,
+    "worst": 1.1,
+    "pads_minus_legs_dx": -0.04,
+    "pads_minus_legs_dy": 0.82
+   },
+   "ram": {
+    "found": 14,
+    "of": 24,
+    "median": 1.02,
+    "worst": 1.48,
+    "pads_minus_legs_dx": -0.17,
+    "pads_minus_legs_dy": -0.95
+   },
+   "ram/1": {
+    "found": 13,
+    "of": 24,
+    "median": 0.66,
+    "worst": 1.45,
+    "pads_minus_legs_dx": -0.34,
+    "pads_minus_legs_dy": -0.06
+   },
+   "romh": {
+    "found": 23,
+    "of": 24,
+    "median": 1.22,
+    "worst": 2.42,
+    "pads_minus_legs_dx": -0.4,
+    "pads_minus_legs_dy": 0.17
+   },
+   "roml": {
+    "found": 17,
+    "of": 24,
+    "median": 1.6,
+    "worst": 2.97,
+    "pads_minus_legs_dx": 1.09,
+    "pads_minus_legs_dy": -0.45
+   },
+   "s9901": {
+    "found": 3,
+    "of": 40,
+    "median": 1.64,
+    "worst": 2.86,
+    "pads_minus_legs_dx": 1.64,
+    "pads_minus_legs_dy": -0.08
+   },
+   "snd": {
+    "found": 14,
+    "of": 16,
+    "median": 0.63,
+    "worst": 1.39,
+    "pads_minus_legs_dx": -0.16,
+    "pads_minus_legs_dy": 0.25
+   },
+   "til1": {
+    "found": 6,
+    "of": 6,
+    "median": 1.89,
+    "worst": 2.4,
+    "pads_minus_legs_dx": 1.56,
+    "pads_minus_legs_dy": 0.66
+   },
+   "til2": {
+    "found": 6,
+    "of": 6,
+    "median": 0.98,
+    "worst": 1.82,
+    "pads_minus_legs_dx": 0.19,
+    "pads_minus_legs_dy": 0.56
+   },
+   "v0": {
+    "found": 15,
+    "of": 16,
+    "median": 2.04,
+    "worst": 2.76,
+    "pads_minus_legs_dx": 1.71,
+    "pads_minus_legs_dy": 0.65
+   },
+   "v1": {
+    "found": 15,
+    "of": 16,
+    "median": 1.19,
+    "worst": 1.81,
+    "pads_minus_legs_dx": 1.07,
+    "pads_minus_legs_dy": 0.43
+   },
+   "v2": {
+    "found": 14,
+    "of": 16,
+    "median": 0.43,
+    "worst": 1.05,
+    "pads_minus_legs_dx": -0.0,
+    "pads_minus_legs_dy": 0.37
+   },
+   "v3": {
+    "found": 15,
+    "of": 16,
+    "median": 0.91,
+    "worst": 1.95,
+    "pads_minus_legs_dx": -0.87,
+    "pads_minus_legs_dy": 0.2
+   },
+   "v4": {
+    "found": 16,
+    "of": 16,
+    "median": 1.24,
+    "worst": 1.74,
+    "pads_minus_legs_dx": -1.05,
+    "pads_minus_legs_dy": 0.25
+   },
+   "v5": {
+    "found": 16,
+    "of": 16,
+    "median": 0.93,
+    "worst": 1.11,
+    "pads_minus_legs_dx": -0.87,
+    "pads_minus_legs_dy": -0.01
+   },
+   "v6": {
+    "found": 16,
+    "of": 16,
+    "median": 0.78,
+    "worst": 1.58,
+    "pads_minus_legs_dx": -0.54,
+    "pads_minus_legs_dy": -0.24
+   },
+   "v7": {
+    "found": 16,
+    "of": 16,
+    "median": 1.07,
+    "worst": 1.44,
+    "pads_minus_legs_dx": -1.03,
+    "pads_minus_legs_dy": -0.13
+   }
+  },
+  "per_region": {
+   "x000-0250 lower": {
+    "n": 83,
+    "median": 1.11,
+    "p90": 1.97,
+    "worst": 2.76
+   },
+   "x250-0500 lower": {
+    "n": 103,
+    "median": 0.88,
+    "p90": 1.26,
+    "worst": 2.45
+   },
+   "x250-0500 upper": {
+    "n": 39,
+    "median": 0.79,
+    "p90": 1.31,
+    "worst": 2.86
+   },
+   "x500-0750 lower": {
+    "n": 119,
+    "median": 1.01,
+    "p90": 1.91,
+    "worst": 2.97
+   },
+   "x500-0750 upper": {
+    "n": 120,
+    "median": 1.09,
+    "p90": 2.19,
+    "worst": 2.66
+   },
+   "x750-1000 lower": {
+    "n": 83,
+    "median": 1.1,
+    "p90": 2.49,
+    "worst": 3.23
+   },
+   "x750-1000 upper": {
+    "n": 37,
+    "median": 1.01,
+    "p90": 1.68,
+    "worst": 2.4
+   }
+  }
+ }
+}

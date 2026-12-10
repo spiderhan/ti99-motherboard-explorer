@@ -1,0 +1,23 @@
+{
+ "description": "3x3 homography: original photo pixels (x,y) -> SVG units (viewBox 0 0 1000 410); board-top photo photos/19859.jpg 2576x1453; no lens model",
+ "H": [
+  [
+   -0.43312972160416696,
+   0.0067921411438021315,
+   1062.6261111425451
+  ],
+  [
+   0.0022851532166852885,
+   -0.4453724664823809,
+   512.7153207277278
+  ],
+  [
+   2.8185889275794447e-05,
+   8.823901139839373e-06,
+   1.0
+  ]
+ ],
+ "scale_units_per_inch": 64.42976234800729,
+ "pixels_per_svg_unit_output": 2,
+ "rot180": true
+}

@@ -1,0 +1,1296 @@
+{
+ "sheet": 5,
+ "refmap": [
+  {
+   "ti": "U610",
+   "ours": "U510",
+   "why": "74LS244, same pins/connections; TI glyph for 5 reads like 6 (our U610 is a different chip)"
+  },
+  {
+   "ti": "R612",
+   "ours": "R512",
+   "why": "62 ohm series on A15/CRU OUT; same glyph issue"
+  },
+  {
+   "ti": "U606 pin 6 (A5 label target)",
+   "ours": "U506 pin 5",
+   "why": "label printed 'U606 6'; ours U506.5 on A5 net; glyph 5/6"
+  },
+  {
+   "ti": "U509",
+   "ours": "U509",
+   "why": "same"
+  },
+  {
+   "ti": "U503",
+   "ours": "U503",
+   "why": "same"
+  },
+  {
+   "ti": "R505,R506,R507,R523,R524,R525,R526,R509,R300",
+   "ours": "same",
+   "why": "same refs and values"
+  }
+ ],
+ "unmapped": [],
+ "pins": [
+  {
+   "ref": "J501",
+   "pin": "1",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "+5V terminal (+5I) to pin 1",
+   "ours": "+5V",
+   "crop": "sh5/z6.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "2",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "SBE",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "3",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "RESET, no series part, to SH2 U508 6 (DLY RST)",
+   "ours": "~IO_RESET (U508.6)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "4",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "-EXT INT: R524 100 in series to SH3 U300 17; R300 4.7K pull-up to +5 on connector side",
+   "ours": "R300.2,R524.1",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "5",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A5 from U503 pin 3",
+   "ours": "IO_A5 (U503.3)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "6",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A10 from U503 pin 13",
+   "ours": "IO_A10 (U503.13)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "7",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A4 from U503 pin 5 (TI prints 6, see U503)",
+   "ours": "IO_A4 (U503.5)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "8",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A11 from U503 pin 11",
+   "ours": "IO_A11 (U503.11)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "9",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "IO_DBIN (U508.8)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "10",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A3 from U503 pin 7",
+   "ours": "IO_A3 (U503.7)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "11",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A12 from U503 pin 9",
+   "ours": "IO_A12 (U503.9)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "12",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "READY_~HOLD",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "13",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "-LOAD: R523 100 in series to SH2 U600 4; R509 4.7K pull-up to +5 on connector side",
+   "ours": "R509.2,R523.1",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "14",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A8 from U509 pin 9",
+   "ours": "IO_A8 (U509.9)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "15",
+   "ti_ref": "I/O PORT",
+   "verdict": "unreadable",
+   "ti": "A13 row label reads 16, same as the A14 row (z4.jpg); two rows cannot both be 16, probably 15 printed like 16. Row comes from U509 pin 3",
+   "ours": "IO_A13 (U509.3)",
+   "crop": "sh5/z4.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "16",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A14 from U509 pin 13 (reads 16), also feeds SH4 U500 11 (A14B)",
+   "ours": "IO_A14 (U509.13)",
+   "crop": "sh5/z4.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "17",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A7 from U509 pin 5 (TI prints 6, see U509)",
+   "ours": "IO_A7 (U509.5)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "18",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A9 from U509 pin 11",
+   "ours": "IO_A9 (U509.11)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "19",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A15/CRU OUT via R612 (62) series from U610(=U510) pin 7",
+   "ours": "IO_A15-CRUOUT via R512 62",
+   "crop": "sh5/z7.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "20",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A2 from U610(=U510) pin 18",
+   "ours": "IO_A2 (U510.18)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "21",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "GND",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "22",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "-CRU CLK via R507 (62) series from 244 output (TI prints pin 6)",
+   "ours": "~IO_CRUCLK via R507 62",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "23",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "GND",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "24",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "-phi3 via R506 (62) series from 244 pin 12",
+   "ours": "~IO_O3 via R506 62",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "25",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "GND",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "26",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "-WE via R505 (62) series from 244 pin 9",
+   "ours": "~IO_WE via R505 62",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "27",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "GND",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "28",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (TI has no MBE line on this sheet)",
+   "ours": "~IO_MBE (U510.3)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "29",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A6 from U509 pin 7",
+   "ours": "IO_A6 (U509.7)",
+   "crop": "sh5/a3.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "30",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A1 from U610(=U510) pin 16",
+   "ours": "IO_A1 (U510.16)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "31",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "A0 from U610(=U510) pin 14",
+   "ours": "IO_A0 (U510.14)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "32",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "~MEMEN",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "33",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "CRUIN: R525 100 in series to SH3 U300 4",
+   "ours": "IO_CRUIN via R525 100",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "34",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "35",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "36",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "37",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "38",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "39",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "40",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "41",
+   "ti_ref": "I/O PORT",
+   "verdict": "agree",
+   "ti": "HOLD/IAQ: R526 100 in series to SH2 U605 6 (IAQ HA)",
+   "ours": "R526.2",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "42",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown (data lines D0-D7 not on this sheet)",
+   "ours": "D bus",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "43",
+   "ti_ref": "I/O PORT",
+   "verdict": "unreadable",
+   "ti": "supply terminal labelled -6V (glyph may be 5, see z6.jpg); pin 43 is the rail terminal",
+   "ours": "-5V",
+   "crop": "sh5/z6.jpg"
+  },
+  {
+   "ref": "J501",
+   "pin": "44",
+   "ti_ref": "I/O PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "N$J501.44 (R510.1 330 ohm)",
+   "crop": "sh5/a5.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "1",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "2",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "3",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "4",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "-CRU CLK, joined to -CRUCLK row",
+   "ours": "~CRUCLK",
+   "crop": "sh5/g3.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "5",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "6",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "CRU IN row",
+   "ours": "CRUIN",
+   "crop": "sh5/g3.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "7",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "8",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "A15/CRU OUT row",
+   "ours": "A15-CRUOUT",
+   "crop": "sh5/g2.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "9",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "10",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A13 row (unbuffered bus)",
+   "ours": "A13",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "11",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "12",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A12 row (unbuffered bus)",
+   "ours": "A12",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "13",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "14",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A11 row (unbuffered bus)",
+   "ours": "A11",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "15",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "16",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A10 row (unbuffered bus)",
+   "ours": "A10",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "17",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "18",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A9 row (unbuffered bus)",
+   "ours": "A9",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "19",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "20",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A8 row (unbuffered bus)",
+   "ours": "A8",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "21",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "22",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A7 row (unbuffered bus)",
+   "ours": "A7",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "23",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "A14 row passes above connector with no pin number; ours puts IO_A14 here",
+   "ours": "IO_A14",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "24",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A3 row (unbuffered bus)",
+   "ours": "A3",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "25",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "26",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A6 row (unbuffered bus)",
+   "ours": "A6",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "27",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "28",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A5 row (unbuffered bus)",
+   "ours": "A5",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "29",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "30",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "address bit A4 row (unbuffered bus)",
+   "ours": "A4",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "31",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "32",
+   "ti_ref": "GROM PORT",
+   "verdict": "agree",
+   "ti": "-WE row",
+   "ours": "~mWE",
+   "crop": "sh5/g2.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "33",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "34",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "35",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "J500",
+   "pin": "36",
+   "ti_ref": "GROM PORT",
+   "verdict": "not_drawn",
+   "ti": "not shown",
+   "ours": "-",
+   "crop": "sh5/g1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "1",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "G tied to ground (box 15 1 to gnd)",
+   "ours": "GND",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "15",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "G tied to ground",
+   "ours": "GND",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "8",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "VSS pin 8 to ground",
+   "ours": "GND",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "16",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "VCC pin 16 to +5",
+   "ours": "+5V",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "2",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "input from A5 row (SH2 U600 19)",
+   "ours": "A5",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "3",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "A5 out to J501 5 and SH4 U505 1; second target printed 'U606 6' (read as U506 pin 5, 5/6 glyph)",
+   "ours": "IO_A5",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "4",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "input from A4 row (SH2 U600 20)",
+   "ours": "A4",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "5",
+   "ti_ref": "U503",
+   "verdict": "unreadable",
+   "ti": "A4 output printed as 6 (z2.jpg); pin 6 is an input here so probably 5 printed like 6; goes to J501 7 and SH4 U505 2",
+   "ours": "IO_A4",
+   "crop": "sh5/z2.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "6",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "input from A3 row (SH2 U600 21)",
+   "ours": "A3",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "7",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "A3 out to J501 10 and SH4 U505 3",
+   "ours": "IO_A3",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "10",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "input A12 (SH2 U600 12)",
+   "ours": "A12",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "9",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "A12 out to J501 11",
+   "ours": "IO_A12",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "12",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "input A11 (SH2 U600 13)",
+   "ours": "A11",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "11",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "A11 out to J501 8",
+   "ours": "IO_A11",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "14",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "input A10 (SH2 U600 14)",
+   "ours": "A10",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U503",
+   "pin": "13",
+   "ti_ref": "U503",
+   "verdict": "agree",
+   "ti": "A10 out to J501 6",
+   "ours": "IO_A10",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "1",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "G tied to ground",
+   "ours": "GND",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "15",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "G tied to ground",
+   "ours": "GND",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "8",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "VSS pin 8 to ground",
+   "ours": "GND",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "16",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "VCC pin 16 to +5",
+   "ours": "+5V",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "14",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "input A14 (SH2 U600 10)",
+   "ours": "A14",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "13",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "A14 out to J501 16, also SH4 U500 11 via A14B",
+   "ours": "IO_A14",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "2",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "input A13 (SH2 U600 11)",
+   "ours": "A13",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "3",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "A13 out to J501 (15 or 16, label unclear)",
+   "ours": "IO_A13",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "12",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "input A9 (SH2 U600 15)",
+   "ours": "A9",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "11",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "A9 out to J501 18",
+   "ours": "IO_A9",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "10",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "input A8 (SH2 U600 16)",
+   "ours": "A8",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "9",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "A8 out to J501 14",
+   "ours": "IO_A8",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "4",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "input A7 (SH2 U600 17)",
+   "ours": "A7",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "5",
+   "ti_ref": "U509",
+   "verdict": "unreadable",
+   "ti": "A7 output printed as 6 (z3.jpg); pin 6 is an input here so probably 5 printed like 6; goes to J501 17",
+   "ours": "IO_A7",
+   "crop": "sh5/z3.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "6",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "input A6 (SH2 U600 18)",
+   "ours": "A6",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U509",
+   "pin": "7",
+   "ti_ref": "U509",
+   "verdict": "agree",
+   "ti": "A6 out to J501 29",
+   "ours": "IO_A6",
+   "crop": "sh5/a1.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "1",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "1 and 19 tied together to ground",
+   "ours": "GND",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "19",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "1 and 19 tied to ground",
+   "ours": "GND",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "10",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "pin 10 VSS to ground",
+   "ours": "GND",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "20",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "pin 20 VCC to +5",
+   "ours": "+5V",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "13",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input A15/CRU OUT from SH2 U612 11 (also GROM port 8)",
+   "ours": "A15-CRUOUT",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "7",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "output via R612(=R512) 62 to J501 19",
+   "ours": "N$R512.2",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "2",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input A2 from SH2 U600 22",
+   "ours": "A2",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "18",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "output A2 to J501 20",
+   "ours": "IO_A2",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "4",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input A1 from SH2 U600 23",
+   "ours": "A1",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "16",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "output A1 to J501 30",
+   "ours": "IO_A1",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "6",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input A0 from SH2 U600 24",
+   "ours": "A0",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "14",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "output A0 to J501 31",
+   "ours": "IO_A0",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "8",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input -phi3 from SH2 U601 7",
+   "ours": "~O3",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "12",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "output via R506 62 to J501 24",
+   "ours": "N$R506.2",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "11",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input -WE from SH2 U606 3",
+   "ours": "~mWE",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "9",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "output via R505 62 to J501 26",
+   "ours": "N$R505.2",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "15",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "input -CRUCLK from SH2 U602 12 (also GROM port 4)",
+   "ours": "~CRUCLK",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "5",
+   "ti_ref": "U610",
+   "verdict": "unreadable",
+   "ti": "output printed as 6 (a6.jpg), pin 6 is an input here so probably 5 printed like 6; via R507 62 to J501 22",
+   "ours": "N$R507.2",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "3",
+   "ti_ref": "U610",
+   "verdict": "not_drawn",
+   "ti": "fourth buffer (pin 17 in, pin 3 out) not drawn",
+   "ours": "~IO_MBE",
+   "crop": "sh5/a6.jpg"
+  },
+  {
+   "ref": "U510",
+   "pin": "17",
+   "ti_ref": "U610",
+   "verdict": "not_drawn",
+   "ti": "not drawn",
+   "ours": "~MBE",
+   "crop": "sh5/a6.jpg"
+  }
+ ],
+ "values": [
+  {
+   "what": "R512/R612",
+   "ti": "62",
+   "ours": "62 ohm"
+  },
+  {
+   "what": "R505",
+   "ti": "62",
+   "ours": "62 ohm"
+  },
+  {
+   "what": "R506",
+   "ti": "62",
+   "ours": "62 ohm"
+  },
+  {
+   "what": "R507",
+   "ti": "62",
+   "ours": "62 ohm"
+  },
+  {
+   "what": "R523",
+   "ti": "100",
+   "ours": "100 ohm"
+  },
+  {
+   "what": "R524",
+   "ti": "100",
+   "ours": "100 ohm"
+  },
+  {
+   "what": "R525",
+   "ti": "100",
+   "ours": "100 ohm"
+  },
+  {
+   "what": "R526",
+   "ti": "100",
+   "ours": "100 ohm"
+  },
+  {
+   "what": "R509",
+   "ti": "4.7K",
+   "ours": "4.7k ohm"
+  },
+  {
+   "what": "R300",
+   "ti": "4.7K",
+   "ours": "4.7k ohm"
+  },
+  {
+   "what": "pin 43 supply label",
+   "ti": "-6V (maybe -5V, glyph)",
+   "ours": "-5V"
+  }
+ ],
+ "notes": [
+  "GROM PORT",
+  "I/O PORT",
+  "LSB",
+  "MSB",
+  "(LSB) (MSB) arrows between A14 and A3 rows",
+  "A 15/CRU OUT",
+  "(MSB) on A0",
+  "-CRU CLK",
+  "TI-99/4A SCHEMATIC DIAGRAM page 63",
+  "SH4-U500 11 A14B tag joins A14 output line"
+ ],
+ "coverage": "All pins of U503, U509, U510, J501 and J500 judged. Buffer chips fully checked for drawn gates. Not drawn by TI on this sheet: J501 pins 2,9,12,21,23,25,27,28,32,34-42,44; 244 fourth buffer pins 3/17. Data pins not on sheet. Only SH4/SH2/SH3 label targets read; did not check the other sheets. Several digits 5/6 ambiguous in this scan."
+}

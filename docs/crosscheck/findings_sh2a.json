@@ -1,0 +1,2282 @@
+{
+ "sheet": "2a",
+ "refmap": [
+  {
+   "ti": "U600",
+   "ours": "U600",
+   "why": "TMS9900 block"
+  },
+  {
+   "ti": "U601",
+   "ours": "U601",
+   "why": "clock/reset block labelled 74S 362 POWER UP RESET on TI, TIM9904 in ours"
+  },
+  {
+   "ti": "U608",
+   "ours": "U608",
+   "why": "MCM6810P upper RAM"
+  },
+  {
+   "ti": "U609",
+   "ours": "U609",
+   "why": "MCM6810P lower RAM, drawn flipped"
+  },
+  {
+   "ti": "U610",
+   "ours": "U610",
+   "why": "TMS4732/2532 upper ROM"
+  },
+  {
+   "ti": "U611",
+   "ours": "U611",
+   "why": "TMS4732/2532 lower ROM, drawn flipped"
+  },
+  {
+   "ti": "U614",
+   "ours": "U614",
+   "why": "74LS245"
+  },
+  {
+   "ti": "U615",
+   "ours": "U615",
+   "why": "74LS373 (TI label last digit looks like 5)"
+  },
+  {
+   "ti": "U616",
+   "ours": "U616",
+   "why": "74LS244"
+  }
+ ],
+ "unmapped": [],
+ "pins": [
+  {
+   "ref": "U600",
+   "pin": "1",
+   "ti_ref": "U600",
+   "verdict": "unreadable",
+   "ti": "Terminal labelled \"5V\" (no + or - legible) with C602 .01 to ground; sign probably faded",
+   "ours": "-5V (VBB)",
+   "crop": "a_cpu_pin1_tight.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "2",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "VCC; +5V through L600 6.8 with C600 100 and C611 .001 to ground; tap \"TO R607\"",
+   "ours": "N$C611.1 (L600, C611, R607)",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "3",
+   "ti_ref": "U600",
+   "verdict": "not_drawn",
+   "ti": "Pin 3 not drawn on TI symbol",
+   "ours": "NOT CONNECTED",
+   "crop": "a_cpu_pwr.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "4",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "LOAD in bottom box <- off-sheet \"SH5 R523 1\" (R523 pin number 1 vs ours 2: passive pin numbers arbitrary)",
+   "ours": "~LOAD (R523.2)",
+   "crop": "a_clk_out.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "5",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "HOLDA -> OR gate pin 4 (gate label reads U606 on TI, glyph 5/6 doubtful; ours U605)",
+   "ours": "HOLDA U605.4",
+   "crop": "a_dbin.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "6",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "RESET: line to U601 pin 4 (RESET OUT) and on to \"-RSTOBIT SH1 U100 34, SH3 U300 1\" and inverter U508 pin 3",
+   "ours": "~RESET U100.34 U300.1 U508.3 U601.4",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "7",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "IAQ -> OR gate pin 5 (same gate as HOLDA)",
+   "ours": "IAQ U605.5",
+   "crop": "a_dbin.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "8",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "Phi1 via R600 22 to U601 pin 12",
+   "ours": "CPU/O1 R600.1; R600.2 -> U601.12",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "9",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "Phi2 via R601 22 to U601 pin 11",
+   "ours": "R601 -> U601.11",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "10",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A14 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A14",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "11",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A13 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A13",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "12",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A12 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A12",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "13",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A11 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A11",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "14",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A10 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A10",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "15",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A9 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A9",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "16",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A8 line to RAM U608/U609 and ROM U610/U611 pins (staircase traced) and to off-sheet label",
+   "ours": "A8",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "17",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A7 line to ROM U610/U611 (staircase traced) and to off-sheet label SH5",
+   "ours": "A7",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "18",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A6 line to ROM U610/U611 (staircase traced) and to off-sheet label SH5",
+   "ours": "A6",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "19",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A5 line to ROM U610/U611 (staircase traced) and to off-sheet label SH5",
+   "ours": "A5",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "20",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A4 line to ROM U610/U611 (staircase traced) and to off-sheet label SH5",
+   "ours": "A4",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "21",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A3 line to ROM U610/U611 (staircase traced) and to off-sheet label SH5",
+   "ours": "A3",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "22",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A2 line goes only to off-sheet label A2 SH5",
+   "ours": "A2",
+   "crop": "a_alab1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "23",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A1 line goes only to off-sheet label A1 SH5",
+   "ours": "A1",
+   "crop": "a_alab1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "24",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "A0 line goes only to off-sheet label A0 SH5",
+   "ours": "A0",
+   "crop": "a_alab1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "25",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "Phi4 via R603 22 to U601 pin 9",
+   "ours": "R603 -> U601.9",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "26",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "VSS to ground (26 and 40 tied, C602 across 1 and ground)",
+   "ours": "GND",
+   "crop": "a_cpu_vss.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "27",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "VDD from +12V via L603 6.8; C604 and C612 .1 to ground; same node as U601 pin 13",
+   "ours": "N$C604.1 (C604 C612 L603 U601.13)",
+   "crop": "a_cpu_ctl.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "28",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "Phi3 via R602 22 to U601 (TI shows U601 pin number 3, see U601)",
+   "ours": "R602 -> U601.8",
+   "crop": "a_phi34_tight.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "29",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "DBIN line runs straight to inverter U602 pin 1",
+   "ours": "DBIN U602.1",
+   "crop": "a_dbin.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "30",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "CRUOUT -> \"SH3 U300 2\" (extra U605.9 branch of ours not checked)",
+   "ours": "CRUOUT U300.2 U605.9",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "31",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "CRUIN <- \"SH3 U300 4\" in bottom box",
+   "ours": "CRUIN U300.4 J500.6 R525.1",
+   "crop": "a_clk_out.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "32",
+   "ti_ref": "U600",
+   "verdict": "differ",
+   "ti": "INTREQ <- off-sheet label reads \"SH3 U500 11\" (U500 is a GROM in our list; first digit looks like 5, may be a TI typo for U300)",
+   "ours": "~INTREQ U300.11",
+   "crop": "a_intreq_tight2.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "33",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "IC3 tied to +5V",
+   "ours": "+5V",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "34",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "IC2 tied to ground (34,35,36 joined)",
+   "ours": "GND",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "35",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "IC1 tied to ground (34,35,36 joined)",
+   "ours": "GND",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "36",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "IC0 tied to ground (34,35,36 joined)",
+   "ours": "GND",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "37",
+   "ti_ref": "U600",
+   "verdict": "not_drawn",
+   "ti": "Pin not drawn on TI symbol",
+   "ours": "GND",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "38",
+   "ti_ref": "U600",
+   "verdict": "not_drawn",
+   "ti": "Pin not drawn on TI symbol",
+   "ours": "GND",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "39",
+   "ti_ref": "U600",
+   "verdict": "not_drawn",
+   "ti": "Pin not drawn on TI symbol",
+   "ours": "GND",
+   "crop": "a_cpu_a1.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "40",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "VSS 40 tied to ground",
+   "ours": "GND",
+   "crop": "a_cpu_vss.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "41",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D0 -> CD0 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD0",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "42",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D1 -> CD1 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD1",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "43",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D2 -> CD2 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD2",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "44",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D3 -> CD3 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD3",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "45",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D4 -> CD4 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD4",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "46",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D5 -> CD5 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD5",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "47",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D6 -> CD6 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD6",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "48",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D7 -> CD7 line (MSB at 41, LSB at 48); even byte; goes to U608, U610, U614, SH1 U100",
+   "ours": "CD7",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "49",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D8 -> CD8 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD8",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "50",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D9 -> CD9 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD9",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "51",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D10 -> CD10 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD10",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "52",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D11 -> CD11 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD11",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "53",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D12 -> CD12 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD12",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "54",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D13 -> CD13 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD13",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "55",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D14 -> CD14 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD14",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "56",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "D15 -> CD15 line (odd byte); goes to U609, U611, U615, U616",
+   "ours": "CD15",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "59",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "VCC +5V with C601 .001",
+   "ours": "+5V",
+   "crop": "a_cpu_top.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "60",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "CRUCLK -> \"SH3 U300 3\" and inverter U602 -> \"-CRUCLK SH6 U510 16\"",
+   "ours": "CRUCLK U300.3 U602.13",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "61",
+   "ti_ref": "U600",
+   "verdict": "differ",
+   "ti": "WE line from pin 61 ends at U609 pin 16 (R/W). It crosses the vertical that joins U608 pin 16 to U602 pin 5 with NO junction dot (possible drafting omission)",
+   "ours": "~WE U602.5 U608.16 U609.16",
+   "crop": "a_we_node.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "62",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "READY -> inverter U602 pin 4",
+   "ours": "READY U602.4",
+   "crop": "a_cpu_ctl.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "63",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "MEMEN: R607 (to the L600 supply node) and OR gate pin 2 (pin 1 grounded)",
+   "ours": "N$R607.2 (R607, U605.2)",
+   "crop": "a_dbin.jpg"
+  },
+  {
+   "ref": "U600",
+   "pin": "64",
+   "ti_ref": "U600",
+   "verdict": "agree",
+   "ti": "HOLD pulled to +5V by R608 1K",
+   "ours": "R608.2",
+   "crop": "a_cpu_ctl.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "1",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Tank: C603 22pf across pins 1 and 2 with L602 .33uH in parallel",
+   "ours": "C603 22pF, L602 0.33uH",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "2",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Tank other end (C603 22pf || L602 .33uH)",
+   "ours": "same",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "3",
+   "ti_ref": "U601",
+   "verdict": "differ",
+   "ti": "Phi3 output is on pin \"3\" (R602 22 goes from pin 3 to CPU 28). Glyph is open-left 3, not a closed 8. Ours has pin 3 = GND",
+   "ours": "GND",
+   "crop": "a_p3_zoom.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "4",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "RESET OUT -> CPU pin 6",
+   "ours": "~RESET",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "5",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Node of C606 22uF to ground, R606 150K to ground, R605 12K to +5V, C506 22uF||R514 47K to reset line",
+   "ours": "N$C506.1",
+   "crop": "a_clk_mid.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "6",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "~Phi4 \"3.00 MHZ\" -> U607 pin 3 (CK)",
+   "ours": "~\u00d84 U607.3",
+   "crop": "a_phi_d.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "7",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "~Phi3 \"3.00 MHZ\" -> \"-Phi3 SH3 U300 10, SH6 U510 8\"",
+   "ours": "~\u00d83 U300.10 U510.8",
+   "crop": "a_phi_c.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "8",
+   "ti_ref": "U601",
+   "verdict": "differ",
+   "ti": "Nothing drawn on pin 8 (Phi3 is on pin 3 per TI)",
+   "ours": "\u00d83 via R602.2",
+   "crop": "a_phi34_tight.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "9",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Phi4 via R603 22 to CPU 25",
+   "ours": "R603.2",
+   "crop": "a_phi34_tight.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "10",
+   "ti_ref": "U601",
+   "verdict": "not_drawn",
+   "ti": "Not drawn (no ground pin shown on TI block)",
+   "ours": "GND",
+   "crop": "a_clk_mid.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "11",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Phi2 via R601 22 to CPU 9",
+   "ours": "R601.2",
+   "crop": "a_clk_low.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "12",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Phi1 via R600 22 to CPU 8",
+   "ours": "R600.2",
+   "crop": "a_clk_mid.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "13",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "VDD node: L603 6.8 to +12V, C604 to ground, joins CPU pin 27 (C612)",
+   "ours": "N$C604.1",
+   "crop": "a_cpu_ctl.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "14",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "~Phi1 \"3.00 MHZ\" -> U613 pin 11 (CK)",
+   "ours": "~\u00d81 U613.11",
+   "crop": "a_phi_b.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "15",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "~Phi2 \"3.00 MHZ\" -> U607 pin 11 (CK)",
+   "ours": "~\u00d82 U607.11",
+   "crop": "a_phi_a.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "16",
+   "ti_ref": "U601",
+   "verdict": "not_drawn",
+   "ti": "Not drawn",
+   "ours": "NOT CONNECTED",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "17",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Pin 17 via R604 1K to pin 20 (VCC) node",
+   "ours": "R604.1",
+   "crop": "a_cpu_pwr.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "18",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Crystal Y600 lower end (48 0000 MHZ)",
+   "ours": "Y600.2",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "19",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "Crystal Y600 upper end",
+   "ours": "Y600.1",
+   "crop": "a_xtal.jpg"
+  },
+  {
+   "ref": "U601",
+   "pin": "20",
+   "ti_ref": "U601",
+   "verdict": "agree",
+   "ti": "VCC from +5V via L604 6.8, decoupling to ground, R604 1K to pin 17",
+   "ours": "N$C607.1",
+   "crop": "a_cpu_pwr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "1",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A7 staircase node traced",
+   "ours": "A7",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "2",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A8 staircase node traced",
+   "ours": "A8",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "3",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A9 staircase node traced",
+   "ours": "A9",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "4",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A10 staircase node traced",
+   "ours": "A10",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "5",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A11 staircase node traced",
+   "ours": "A11",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "6",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A12 staircase node traced",
+   "ours": "A12",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "7",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A13 staircase node traced",
+   "ours": "A13",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "8",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A14 staircase node traced",
+   "ours": "A14",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "18",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A3 staircase node traced",
+   "ours": "A3",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "19",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A4 staircase node traced",
+   "ours": "A4",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "22",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A5 staircase node traced",
+   "ours": "A5",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "23",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "A6 staircase node traced",
+   "ours": "A6",
+   "crop": "a_u610_addr.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "17",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD0 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD0",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "16",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD1 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD1",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "15",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD2 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD2",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "14",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD3 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD3",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "13",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD4 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD4",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "11",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD5 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD5",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "10",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD6 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD6",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "9",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "-> CD7 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD7",
+   "crop": "a_u610_dtrace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "12",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "VSS to ground",
+   "ours": "GND",
+   "crop": "a_u610_body.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "20",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "CS1 <- ROMEN line (vertical shared with the other ROM; \"SH4 R527 2\")",
+   "ours": "~ROM",
+   "crop": "a_romen_trace.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "21",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "CS2 tied to ground",
+   "ours": "GND",
+   "crop": "a_u610_body.jpg"
+  },
+  {
+   "ref": "U610",
+   "pin": "24",
+   "ti_ref": "U610",
+   "verdict": "agree",
+   "ti": "VCC +5V",
+   "ours": "+5V",
+   "crop": "a_u610_body.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "1",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A7 staircase node traced",
+   "ours": "A7",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "2",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A8 staircase node traced",
+   "ours": "A8",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "3",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A9 staircase node traced",
+   "ours": "A9",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "4",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A10 staircase node traced",
+   "ours": "A10",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "5",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A11 staircase node traced (glyph 5/6 settled by 1..8 sequence)",
+   "ours": "A11",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "6",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A12 staircase node traced (glyph 5/6 settled by 1..8 sequence)",
+   "ours": "A12",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "7",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A13 staircase node traced",
+   "ours": "A13",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "8",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A14 staircase node traced",
+   "ours": "A14",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "18",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A3 staircase node traced",
+   "ours": "A3",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "19",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A4 staircase node traced",
+   "ours": "A4",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "22",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A5 staircase node traced",
+   "ours": "A5",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "23",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "A6 staircase node traced",
+   "ours": "A6",
+   "crop": "a_we_line2.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "17",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD8 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD8",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "16",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD9 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD9",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "15",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD10 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD10",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "14",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD11 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD11",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "13",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD12 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD12",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "11",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD13 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD13",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "10",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD14 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD14",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "9",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "-> CD15 line (left-to-right pin order 17,16,15,14,13,11,10,9)",
+   "ours": "CD15",
+   "crop": "a_u611_top.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "12",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "VSS to ground",
+   "ours": "GND",
+   "crop": "a_u610_body.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "20",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "CS1 <- ROMEN line (vertical shared with the other ROM; \"SH4 R527 2\")",
+   "ours": "~ROM",
+   "crop": "a_romen_trace.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "21",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "CS2 tied to ground",
+   "ours": "GND",
+   "crop": "a_u610_body.jpg"
+  },
+  {
+   "ref": "U611",
+   "pin": "24",
+   "ti_ref": "U611",
+   "verdict": "agree",
+   "ti": "VCC +5V",
+   "ours": "+5V",
+   "crop": "a_u610_body.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "1",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "VSS to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "10",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "tied to +5V",
+   "ours": "+5V",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "13",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "tied to +5V",
+   "ours": "+5V",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "24",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "tied to +5V",
+   "ours": "+5V",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "12",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "tied to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "14",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "tied to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "15",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "tied to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "11",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "CS1 on the ~RAM vertical (U507 pin 8 -> U606 pin 12)",
+   "ours": "~RAM",
+   "crop": "a_trace_cs4.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "23",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A8: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A8",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "22",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A9: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A9",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "21",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A10: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A10",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "20",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A11: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A11",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "19",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A12: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A12",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "18",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A13: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A13",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "17",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "A14: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A14",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "1",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "VSS to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "10",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "tied to +5V",
+   "ours": "+5V",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "13",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "tied to +5V",
+   "ours": "+5V",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "24",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "tied to +5V",
+   "ours": "+5V",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "12",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "tied to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "14",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "tied to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "15",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "tied to ground",
+   "ours": "GND",
+   "crop": "a_u608_top.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "11",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "CS1 on the ~RAM vertical (U507 pin 8 -> U606 pin 12)",
+   "ours": "~RAM",
+   "crop": "a_trace_cs4.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "23",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A8: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A8",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "22",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A9: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A9",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "21",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A10: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A10",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "20",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A11: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A11",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "19",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A12: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A12",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "18",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A13: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A13",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "17",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "A14: pin on its own staircase node (pin 23 -> first line A8 ... pin 17 -> A14), both RAMs share lines",
+   "ours": "A14",
+   "crop": "a_addr_ram3.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "2",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD0 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD0",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "3",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD1 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD1",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "8",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD2 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD2",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "6",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD3 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD3",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "7",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD4 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD4",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "5",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD5 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD5",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "4",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD6 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD6",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "9",
+   "ti_ref": "U608",
+   "verdict": "agree",
+   "ti": "wire traced to CD7 (top row left-to-right 2,3,8,6,7,5,4,9 -> CD0..CD7)",
+   "ours": "CD7",
+   "crop": "a_u608_trace2.jpg"
+  },
+  {
+   "ref": "U608",
+   "pin": "16",
+   "ti_ref": "U608",
+   "verdict": "differ",
+   "ti": "R/W goes down a vertical to U602 pin 5; crosses the CPU WE line with no junction dot, so no visible link to CPU pin 61",
+   "ours": "~WE (joined to U600.61)",
+   "crop": "a_we_node.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "2",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "wire traced to CD11 (bottom row left-to-right 6,4,3,2,9,8,7,5 -> CD8..CD15)",
+   "ours": "CD11",
+   "crop": "a_u609_trace2.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "3",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "wire traced to CD10 (bottom row left-to-right 6,4,3,2,9,8,7,5 -> CD8..CD15)",
+   "ours": "CD10",
+   "crop": "a_u609_trace2.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "4",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "wire traced to CD9 (bottom row left-to-right 6,4,3,2,9,8,7,5 -> CD8..CD15)",
+   "ours": "CD9",
+   "crop": "a_u609_trace2.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "9",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "wire traced to CD12 (bottom row left-to-right 6,4,3,2,9,8,7,5 -> CD8..CD15)",
+   "ours": "CD12",
+   "crop": "a_u609_trace2.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "8",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "wire traced to CD13 (bottom row left-to-right 6,4,3,2,9,8,7,5 -> CD8..CD15)",
+   "ours": "CD13",
+   "crop": "a_u609_trace2.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "7",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "wire traced to CD14 (bottom row left-to-right 6,4,3,2,9,8,7,5 -> CD8..CD15)",
+   "ours": "CD14",
+   "crop": "a_u609_trace2.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "5",
+   "ti_ref": "U609",
+   "verdict": "unreadable",
+   "ti": "Row is read 6,4,3,2,9,8,7,5? left to right -> CD8..CD15; the two end glyphs are 5/6 ambiguous. If left=6 and right=5, TI has pin 6->CD8 and 5->CD15 (swapped vs ours); a descending sequence (5 first, 6 last) would match ours",
+   "ours": "CD8",
+   "crop": "a_u609_p56L.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "6",
+   "ti_ref": "U609",
+   "verdict": "unreadable",
+   "ti": "See pin 5: end glyph ambiguous 5/6; ours CD15 (rightmost wire)",
+   "ours": "CD15",
+   "crop": "a_u609_p56R.jpg"
+  },
+  {
+   "ref": "U609",
+   "pin": "16",
+   "ti_ref": "U609",
+   "verdict": "agree",
+   "ti": "R/W on the CPU WE line (pin 61) directly",
+   "ours": "~WE",
+   "crop": "a_we_node.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "1",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "DIR tied to -DBIN line (\"SH4 U604 9\")",
+   "ours": "~DBIN",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "2",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD7 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD7",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "3",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD6 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD6",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "4",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD5 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD5",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "5",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD4 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD4",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "6",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD3 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD3",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "7",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD2 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD2",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "8",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD1 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD1",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "9",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "A-side pin to CD0 (leftmost pin 2 -> CD7 ... pin 9 -> CD0)",
+   "ours": "CD0",
+   "crop": "a_u614_dtrace.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "10",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "VSS to ground (C608 .1 across supply)",
+   "ours": "GND",
+   "crop": "a_u614_body.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "11",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D0",
+   "ours": "D0",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "12",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D1",
+   "ours": "D1",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "13",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D2",
+   "ours": "D2",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "14",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D3",
+   "ours": "D3",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "15",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D4",
+   "ours": "D4",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "16",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D5",
+   "ours": "D5",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "17",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D6",
+   "ours": "D6",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "18",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "B-side pin 11 (right) -> D0 ... pin 18 -> D7: this pin -> D7",
+   "ours": "D7",
+   "crop": "a_dbus_a.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "19",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "EN <- gate U606 output 6 (\"DIOG\")",
+   "ours": "~MSBEN U606.6",
+   "crop": "a_ctl_d.jpg"
+  },
+  {
+   "ref": "U614",
+   "pin": "20",
+   "ti_ref": "U614",
+   "verdict": "agree",
+   "ti": "VCC with C608 .1",
+   "ours": "+5V",
+   "crop": "a_u614_body.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "1",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "OC <- U603 pin 6 (\"DING\")",
+   "ours": "~LSBEN U603.6",
+   "crop": "a_ctl_c.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "2",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "Q out to CD14",
+   "ours": "CD14",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "3",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D6 line",
+   "ours": "D6",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "4",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D4 line",
+   "ours": "D4",
+   "crop": "a_dnodes1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "5",
+   "ti_ref": "U615",
+   "verdict": "unreadable",
+   "ti": "Left-side outputs read top-to-bottom 9,12,?,15,?,16,2,19 -> CD8..CD15. Third row glyph looks like 5 or 8 (leads to CD10), fifth row looks like 6 (leads to CD12). If so TI has pin 5->CD10, pin 6->CD12, opposite of ours; 5/6 ambiguous",
+   "ours": "CD12",
+   "crop": "a_u615_p5.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "6",
+   "ti_ref": "U615",
+   "verdict": "unreadable",
+   "ti": "See pin 5 (fifth row, leads to CD12 per TI trace); glyph 5/6 ambiguous",
+   "ours": "CD10",
+   "crop": "a_u615_p6.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "7",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D2 line",
+   "ours": "D2",
+   "crop": "a_dnodes1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "8",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D0 line",
+   "ours": "D0",
+   "crop": "a_dnodes1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "9",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "Q out to CD8",
+   "ours": "CD8",
+   "crop": "a_u615_L1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "10",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "VSS ground",
+   "ours": "GND",
+   "crop": "a_u615_top.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "11",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "G (LE) <- A15 line (vertical joined to A15 SH4 U505 6 line and U606 pin 10)",
+   "ours": "A15",
+   "crop": "a_ctl_c.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "12",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "Q out to CD9",
+   "ours": "CD9",
+   "crop": "a_u615_L1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "13",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D1 line",
+   "ours": "D1",
+   "crop": "a_dnodes1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "14",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D3 line",
+   "ours": "D3",
+   "crop": "a_dnodes1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "15",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "Q out to CD11",
+   "ours": "CD11",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "16",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "Q out to CD13 (label reads 14/16, 14 excluded because 14 is a D input)",
+   "ours": "CD13",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "17",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D5 line",
+   "ours": "D5",
+   "crop": "a_dnodes1.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "18",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "D in to D7 line",
+   "ours": "D7",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "19",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "Q out to CD15",
+   "ours": "CD15",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U615",
+   "pin": "20",
+   "ti_ref": "U615",
+   "verdict": "agree",
+   "ti": "VCC +5V",
+   "ours": "+5V",
+   "crop": "a_u615_top.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "1",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "OEa joined to pin 19 and to U603 pin 8 output (\"DOG\")",
+   "ours": "N$U603.8",
+   "crop": "a_ctl_b.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "2",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "input from CD15",
+   "ours": "CD15",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "3",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D6 line",
+   "ours": "D6",
+   "crop": "a_ctl_a.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "4",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "input from CD13",
+   "ours": "CD13",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "5",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D4 line (label glyph looked like 6; by elimination 5 because a 6 is on the left side)",
+   "ours": "D4",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "6",
+   "ti_ref": "U616",
+   "verdict": "unreadable",
+   "ti": "Left-side inputs read 11,8,13,?,15,4,17,2 -> CD8..CD15; 4th row glyph looks like 8 (needs 6). Rows 2 and 4 both look like 8 so 6/8 order cannot be settled; 4th row leads to CD11",
+   "ours": "CD11",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "7",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D2 line",
+   "ours": "D2",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "8",
+   "ti_ref": "U616",
+   "verdict": "unreadable",
+   "ti": "See pin 6: 2nd row (leads to CD9) glyph looks like 8, ambiguous with 6",
+   "ours": "CD9",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "9",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D0 line",
+   "ours": "D0",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "10",
+   "ti_ref": "U616",
+   "verdict": "unreadable",
+   "ti": "Ground symbol attached to body top beside C608 symbol, no \"10\" label read",
+   "ours": "GND",
+   "crop": "a_u616_top.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "11",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "input from CD8",
+   "ours": "CD8",
+   "crop": "a_u615_L1.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "12",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D1 line",
+   "ours": "D1",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "13",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "input from CD10",
+   "ours": "CD10",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "14",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D3 line",
+   "ours": "D3",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "15",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "input from CD12",
+   "ours": "CD12",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "16",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D5 line",
+   "ours": "D5",
+   "crop": "a_dnodes2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "17",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "input from CD14",
+   "ours": "CD14",
+   "crop": "a_u615_L2.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "18",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "output to D7 line",
+   "ours": "D7",
+   "crop": "a_ctl_a.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "19",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "OEb joined to pin 1 (\"DOG\")",
+   "ours": "N$U603.8",
+   "crop": "a_ctl_b.jpg"
+  },
+  {
+   "ref": "U616",
+   "pin": "20",
+   "ti_ref": "U616",
+   "verdict": "agree",
+   "ti": "label 20 on +5V terminal with C608",
+   "ours": "+5V",
+   "crop": "a_u616_top.jpg"
+  }
+ ],
+ "values": [
+  {
+   "what": "Y600",
+   "ti": "48 0000 MHZ (decimal point not legible; reads 48.0000 MHz)",
+   "ours": "48.000 MHz"
+  },
+  {
+   "what": "clock outputs ~Phi1..~Phi4 (U601 pins 14,15,7,6)",
+   "ti": "each line printed 3.00 MHZ",
+   "ours": "no frequency"
+  },
+  {
+   "what": "C603 (tank)",
+   "ti": "22pf",
+   "ours": "22pF"
+  },
+  {
+   "what": "L602 (tank)",
+   "ti": ".33uH",
+   "ours": "0.33uH"
+  },
+  {
+   "what": "R600-R603",
+   "ti": "22 each, Phi1 R600 pin12->CPU8, Phi2 R601 pin11->CPU9, Phi3 R602 pin3->CPU28, Phi4 R603 pin9->CPU25",
+   "ours": "22 ohm; Phi3 from U601 pin 8"
+  },
+  {
+   "what": "R604",
+   "ti": "1K pin17 to VCC node",
+   "ours": "1k"
+  },
+  {
+   "what": "R605/R606",
+   "ti": "12K to +5V / 150K to ground at pin 5 node",
+   "ours": "12k / 150k"
+  },
+  {
+   "what": "C506/C606/R514",
+   "ti": "22uF / 22uf / 47K",
+   "ours": "22uF/22uF/47k"
+  },
+  {
+   "what": "L600/L603/L604",
+   "ti": "6.8 each (unit not shown)",
+   "ours": "6.8uH"
+  },
+  {
+   "what": "C600",
+   "ti": "100 (unit not shown)",
+   "ours": "100uF"
+  },
+  {
+   "what": "C601/C611",
+   "ti": ".001",
+   "ours": "0.001uF"
+  },
+  {
+   "what": "C602",
+   "ti": ".01 (shown as 01)",
+   "ours": "0.01uF"
+  },
+  {
+   "what": "C604/C612/C608",
+   "ti": "1(.1?) / .1 / .1",
+   "ours": "0.1uF"
+  },
+  {
+   "what": "R607/R608",
+   "ti": "47K(4.7K?) / 1K",
+   "ours": "4.7k / 1k"
+  }
+ ],
+ "notes": [
+  "3.00 MHZ (printed on each of four inverted clock lines)",
+  "MSB / EVEN BYTE / LSB (data CD0-CD7 top bus)",
+  "ODD BYTE (CD8-CD15 bus), MSB, LSB",
+  "POWER UP RESET, RESET OUT (U601 block)",
+  "TO R607 (tap on CPU pin 2 supply)",
+  "TO L600 (circle on R607/pin 63 side)",
+  "TI shows CPU pin 1 terminal as 5V without a legible sign",
+  "Y600 48 0000 MHZ",
+  "Unreadable/odd: CPU pin 3, 37, 38, 39 not drawn on TI symbol",
+  "TI labels the OR gates fed by HOLDA/IAQ and MEMEN as U606 (ours U605); glyph 5/6 doubtful",
+  "Clock chip pin map as TI draws it: 12 Phi1, 11 Phi2, 3 Phi3, 9 Phi4, 7 ~Phi3, 6 ~Phi4, 14 ~Phi1, 15 ~Phi2, 4 RESET OUT, 5 timing node, 17 R604, 18/19 xtal, 1/2 tank, 13 VDD, 20 VCC",
+  "Even-byte CPU data pins 41-48 go to U610 (ROM) and U608 (RAM); odd-byte pins 49-56 go to U611 and U609"
+ ],
+ "coverage": "Fully checked: U601 (all pins), U610, U611, U614, U615 (except 5/6), U616 (except 6/8/10), U608 and U609 (except noted). U600 pins checked from labels and nearby wiring; far-end destinations of HOLDA, IAQ, CRUOUT (U605.9 branch), CRUIN branch to J500.6/R525, MEMEN gate were only partly traced. Not checked: small logic chips, passives other than values read."
+}

@@ -1,0 +1,1889 @@
+{
+ "sheet": 1,
+ "refmap": [
+  {
+   "ti": "U100",
+   "ours": "U100",
+   "why": "Same ref; TI draws TMS 9918A, list has TMS9928A (PAL variant). Same pin numbers 1-40 used by both."
+  },
+  {
+   "ti": "U102",
+   "ours": "U102",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U103",
+   "ours": "U103",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U104",
+   "ours": "U104",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U105",
+   "ours": "U105",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U106",
+   "ours": "U106",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U107",
+   "ours": "U107",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U108",
+   "ours": "U108",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "U109",
+   "ours": "U109",
+   "why": "Same ref, TMS 4116. Position and data bit confirmed from DIN dot and RD line (see ram_map)."
+  },
+  {
+   "ti": "W208",
+   "ours": "W205",
+   "why": "TI W208: jumper in series between U100 pin 36 / L202 node and J201 pin 4 (Y). Ours W205 is the same place."
+  },
+  {
+   "ti": "C206 (0.1uF at +12VID, by L200)",
+   "ours": "C205",
+   "why": "TI uses C206 twice (0.1uF at +12VID and .001 at J201 pin 3). List calls the 0.1uF one C205; the .001 one C206 matches."
+  },
+  {
+   "ti": "R206 (1K, top, +5VID to Q200)",
+   "ours": "R205",
+   "why": "TI prints R206 on both the 1K and the 560 ohm near Q200. List: R205=1k, R206=560."
+  },
+  {
+   "ti": "W201..W204",
+   "ours": "W201,W203 (3-pin jumpers); W202,W204 not parts",
+   "why": "TI W201+W202 form one 2-way link at pin 38 (R-Y), W203+W204 at pin 35 (B-Y); list models each as one 3-pin jumper with a GND leg."
+  }
+ ],
+ "unmapped": [],
+ "pins": [
+  {
+   "ref": "U109",
+   "pin": "1",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "2",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 10",
+   "ours": "Video/VD0",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "3",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "4",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "5",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "7",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "6",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "12",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "11",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "10",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "13",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "8",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "9",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "14",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 32 (RD line) only",
+   "ours": "N$U100.32",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "15",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U109",
+   "pin": "16",
+   "ti_ref": "U109",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "1",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "2",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "3",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "4",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "5",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "7",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "6",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "12",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "11",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "10",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "13",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "8",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "9",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "14",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 31 (RD line) only",
+   "ours": "N$U100.31",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "15",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U107",
+   "pin": "16",
+   "ti_ref": "U107",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b0.jpg,sh1/ram_t0.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "1",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "2",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "3",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "4",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "5",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "7",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "6",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "12",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "11",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "10",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "13",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "8",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "9",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "14",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 30 (RD line) only",
+   "ours": "N$U100.30",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "15",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U106",
+   "pin": "16",
+   "ti_ref": "U106",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "1",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "2",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "3",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "4",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "5",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "7",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "6",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "12",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "11",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "10",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "13",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "8",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "9",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "14",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 29 (RD line) only",
+   "ours": "N$U100.29",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "15",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U105",
+   "pin": "16",
+   "ti_ref": "U105",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b1.jpg,sh1/ram_t1.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "1",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "2",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "3",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "4",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "5",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "7",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "6",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "12",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "11",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "10",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "13",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "8",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "9",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "14",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 28 (RD line) only",
+   "ours": "N$U100.28",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "15",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U103",
+   "pin": "16",
+   "ti_ref": "U103",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "1",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "2",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "3",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "4",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "5",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "7",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "6",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "12",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "11",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "10",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "13",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "8",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "9",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "14",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 27 (RD line) only",
+   "ours": "N$U100.27",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "15",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U108",
+   "pin": "16",
+   "ti_ref": "U108",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b2.jpg,sh1/ram_t2.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "1",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "2",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "3",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "4",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "5",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "7",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "6",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "12",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "11",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "10",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "13",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "8",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "9",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "14",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 26 (RD line) only",
+   "ours": "N$U100.26",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "15",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U104",
+   "pin": "16",
+   "ti_ref": "U104",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b3.jpg,sh1/ram_t3.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "1",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "VBB to -5VID terminal (via bus line across all chips; local 0.1uF to ground)",
+   "ours": "Video/-5V_VID",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "2",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "DIN tied by dot to the address line for this chip, which is U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "3",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "W (write) from U100 pin 11 R/W, through jumper W100",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "4",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "RAS from U100 pin 1",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "5",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A0 from U100 pin 3",
+   "ours": "Video/VA0",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "7",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A1 from U100 pin 4",
+   "ours": "Video/VA1",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "6",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A2 from U100 pin 5",
+   "ours": "Video/VA2",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "12",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A3 from U100 pin 6",
+   "ours": "Video/VA3",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "11",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A4 from U100 pin 7",
+   "ours": "Video/VA4",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "10",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A5 from U100 pin 8",
+   "ours": "Video/VA5",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "13",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "A6 from U100 pin 9",
+   "ours": "Video/VA6",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "8",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "VDD to +12VID terminal (local 0.1uF)",
+   "ours": "Video/+12V_VID",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "9",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "VCC to +5VID terminal (local 0.1uF) (printed +6VID in scan; glyph 5 and 6 look alike)",
+   "ours": "Video/+5V_VID",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "14",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "DOUT to U100 pin 25 (RD line) only",
+   "ours": "N$U100.25",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "15",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "CAS from U100 pin 2",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U102",
+   "pin": "16",
+   "ti_ref": "U102",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (local 0.1uF)",
+   "ours": "GND",
+   "crop": "sh1/ram_b3.jpg,sh1/vid_term.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "1",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RAS to pin 4 of all eight RAMs",
+   "ours": "Video/~{VRAS}",
+   "crop": "sh1/bus_a.jpg, sh1/bus_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "2",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CAS to pin 15 of all eight RAMs",
+   "ours": "Video/~{VCAS}",
+   "crop": "sh1/bus_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "3",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A0/D7 -> RAM A0 (pin 5) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA0",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "4",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A1/D6 -> RAM A1 (pin 7) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA1",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "5",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A2/D5 -> RAM A2 (pin 6) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA2",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "6",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A3/D4 -> RAM A3 (pin 12) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA3",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "7",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A4/D3 -> RAM A4 (pin 11) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA4",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "8",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A5/D2 -> RAM A5 (pin 10) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA5",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "9",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "A6/D1 -> RAM A6 (pin 13) on all eight RAMs, plus the DIN of the one RAM tied at the dot",
+   "ours": "Video/VA6",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0..b3.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "10",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "D0 (pin 10) to DIN (pin 2) of U109 only",
+   "ours": "Video/VD0",
+   "crop": "sh1/bus_b.jpg, sh1/ram_b0.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "11",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "R/W through jumper W100 (dashed link, two circles) to pin 3 (W) of all eight RAMs. List has no W100: direct connection.",
+   "ours": "Video/~{VW}",
+   "crop": "sh1/bus_a.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "12",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "VSS to ground symbol (C102 .001 and C103 100 across VCC/VSS)",
+   "ours": "GND",
+   "crop": "sh1/u100_e.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "13",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "MODE from SH2 U600 pin 10, signal A14",
+   "ours": "A14",
+   "crop": "sh1/u100_a.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "14",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CSW (labelled CSVDPW on wire, -CSW on tag) from SH4 U507 pin 6; list has U507.6",
+   "ours": "N$U100.14",
+   "crop": "sh1/u100_a.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "15",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CSR (-CSVDPR / -CSR) from SH4 U505 pin 13; list has U505.13",
+   "ours": "~{CSR}",
+   "crop": "sh1/u100_a.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "16",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "INT from SH3 U300 pin 18 (VDPINT); list has U300.18",
+   "ours": "VDPINT",
+   "crop": "sh1/u100_a.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "24",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD0 from SH2 U600 pin 41",
+   "ours": "CD0",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "23",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD1 from SH2 U600 pin 42",
+   "ours": "CD1",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "22",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD2 from SH2 U600 pin 43",
+   "ours": "CD2",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "21",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD3 from SH2 U600 pin 44",
+   "ours": "CD3",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "20",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD4 from SH2 U600 pin 45",
+   "ours": "CD4",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "19",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD5 from SH2 U600 pin 46",
+   "ours": "CD5",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "18",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD6 from SH2 U600 pin 47",
+   "ours": "CD6",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "17",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "CD7 from SH2 U600 pin 48",
+   "ours": "CD7",
+   "crop": "sh1/u100_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "32",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD0 to DOUT (pin 14) of U109 only",
+   "ours": "N$U100.32",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "31",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD1 to DOUT (pin 14) of U107 only",
+   "ours": "N$U100.31",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "30",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD2 to DOUT (pin 14) of U106 only",
+   "ours": "N$U100.30",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "29",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD3 to DOUT (pin 14) of U105 only",
+   "ours": "N$U100.29",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "28",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD4 to DOUT (pin 14) of U103 only",
+   "ours": "N$U100.28",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "27",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD5 to DOUT (pin 14) of U108 only",
+   "ours": "N$U100.27",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "26",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD6 to DOUT (pin 14) of U104 only",
+   "ours": "N$U100.26",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "25",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "RD7 to DOUT (pin 14) of U102 only",
+   "ours": "N$U100.25",
+   "crop": "sh1/rd_a.jpg, rd_b.jpg, rd_c.jpg, rd_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "33",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "VCC from +5VID through L101 (TI 5.8u, list 6.8u), C103 100 and C102 .001 across VCC/VSS; same VCC node also feeds R102/L207 to pin 39",
+   "ours": "N$C102.1",
+   "crop": "sh1/u100_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "34",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "SYNC/RESET from SH2 U601 pin 4 (tag RST9918); list has U601.4 (net also has U300.1 U508.3 U600.6, not shown on this sheet)",
+   "ours": "~{RESET}",
+   "crop": "sh1/u100_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "35",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "Drawn twice. Left (9918A style): EXT VID to an open circle, not connected. Right: pin 35 through link W203 (W204 = ground option) to R211 560 to ground and J201 pin 5 (B-Y). List matches the right-hand version.",
+   "ours": "N$R211.1",
+   "crop": "sh1/w201.jpg, sh1/w203.jpg, sh1/tr_b.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "36",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "Drawn on right: pin 36 to L202 27u and C200 82p node, and via link W208 (list W205) to R209 and J201 pin 4 (Y). Also a link W206 in series with R212 560 to ground (not in list). Left label is COMPV.",
+   "ours": "N$L202.2",
+   "crop": "sh1/w206.jpg, sh1/u100_f.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "37",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "GHOMCLK from SH4 U101 pin 3 (tag GHMCK). List has no U101; its GRMCLK net holds U500/501/502.13, U511.14, J500.27 and R502. See notes.",
+   "ours": "GRMCLK",
+   "crop": "sh1/u100_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "38",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "Drawn twice. Left (9918A style): CPUCLK through link W104 (other position grounds it) to tag SGCCK from SH4 U511 pin 14. Right: pin 38 through link W201 (W202 = ground option) to R210 560 and J201 pin 2 (R-Y). List has only the R-Y version; U511.14 is on GRMCLK in the list, not on a separate SGCCK net. See notes.",
+   "ours": "N$R210.1",
+   "crop": "sh1/w201.jpg, sh1/u100_d.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "39",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "XTAL1 node: Y100 10.7 MHz, C100 56p to ground, R101 470K to pin 40, and R102 470 + L207 from VCC. (TI draws a dashed box labelled COMPV from pin 39 to pin 40; meaning unclear.)",
+   "ours": "N$C100.1",
+   "crop": "sh1/u100_e.jpg, sh1/u100_f.jpg"
+  },
+  {
+   "ref": "U100",
+   "pin": "40",
+   "ti_ref": "U100",
+   "verdict": "agree",
+   "ti": "XTAL2 node: L100 (variable 2-4.5uH) to Y100, R101 470K to pin 39, C101 12p to ground",
+   "ours": "N$C101.1",
+   "crop": "sh1/u100_e.jpg"
+  },
+  {
+   "ref": "J201",
+   "pin": "1",
+   "ti_ref": "J201",
+   "verdict": "agree",
+   "ti": "Pin 1 (unlabelled) to +12VID through L200 6.8; C207 .1 to ground at the pin",
+   "ours": "N$C207.1",
+   "crop": "sh1/tr_b.jpg, sh1/j201.jpg"
+  },
+  {
+   "ref": "J201",
+   "pin": "2",
+   "ti_ref": "J201",
+   "verdict": "agree",
+   "ti": "R-Y from the pin 38 / W201 line (R210 560 to ground on that line)",
+   "ours": "N$J201.2",
+   "crop": "sh1/tr_b.jpg"
+  },
+  {
+   "ref": "J201",
+   "pin": "3",
+   "ti_ref": "J201",
+   "verdict": "agree",
+   "ti": "From SNDOUT line: C208 .01, L201 (F), C206 .001 to ground",
+   "ours": "N$C206.1",
+   "crop": "sh1/j201_low.jpg, sh1/sndout_b.jpg"
+  },
+  {
+   "ref": "J201",
+   "pin": "4",
+   "ti_ref": "J201",
+   "verdict": "agree",
+   "ti": "Y: from Q201 emitter node through R209 18 ohm, and from pin 36 via link W208",
+   "ours": "N$J201.4",
+   "crop": "sh1/tr_b.jpg, sh1/j201.jpg"
+  },
+  {
+   "ref": "J201",
+   "pin": "5",
+   "ti_ref": "J201",
+   "verdict": "agree",
+   "ti": "B-Y from the pin 35 / W203 line (R211 560 to ground on that line). Pin digit prints like 6 but pin 6 is the ground pin lower down, so this is 5 by elimination.",
+   "ours": "N$J201.5",
+   "crop": "sh1/tr_b.jpg"
+  },
+  {
+   "ref": "J201",
+   "pin": "6",
+   "ti_ref": "J201",
+   "verdict": "agree",
+   "ti": "To ground symbol",
+   "ours": "GND",
+   "crop": "sh1/j201_low.jpg"
+  },
+  {
+   "ref": "J1",
+   "pin": "1",
+   "ti_ref": "J1",
+   "verdict": "agree",
+   "ti": "Molex pin 1 = -5V; goes to -5 rail via L114 (6.8) then L113 (6.8) and L110 (F) in TI. List has one inductor L114 only.",
+   "ours": "Power/-5VIN",
+   "crop": "sh1/psu_a.jpg, sh1/psu_b.jpg"
+  },
+  {
+   "ref": "J1",
+   "pin": "2",
+   "ti_ref": "J1",
+   "verdict": "agree",
+   "ti": "Molex pin 2 = +12V; via L106 (F), L112 (6.8), L109 (F) in TI. List has L106 only (6.8uH).",
+   "ours": "Power/+12VIN",
+   "crop": "sh1/psu_a.jpg, sh1/psu_b.jpg"
+  },
+  {
+   "ref": "J1",
+   "pin": "3",
+   "ti_ref": "J1",
+   "verdict": "agree",
+   "ti": "Molex pin 3 = GND",
+   "ours": "GND",
+   "crop": "sh1/psu_a.jpg"
+  },
+  {
+   "ref": "J1",
+   "pin": "4",
+   "ti_ref": "J1",
+   "verdict": "agree",
+   "ti": "Molex pin 4 = +5V (printed +6V in scan); via L115 (F) then L106 (F, label repeated), L111 (F), L108 (F) in TI. List has L115 only.",
+   "ours": "Power/+5VIN",
+   "crop": "sh1/psu_a.jpg, sh1/psu_b.jpg"
+  }
+ ],
+ "values": [
+  {
+   "what": "Y100",
+   "ti": "10.7 MHZ crystal",
+   "ours": "10.7MHz"
+  },
+  {
+   "what": "L100",
+   "ti": "variable inductor 2-4.5 uH (print reads '2 +4 5uH'), in series with Y100 to pin 40",
+   "ours": "2- 4.5uH"
+  },
+  {
+   "what": "C100",
+   "ti": "56pf",
+   "ours": "56pF"
+  },
+  {
+   "what": "C101",
+   "ti": "12pf",
+   "ours": "12pF"
+  },
+  {
+   "what": "R101",
+   "ti": "470K",
+   "ours": "470k"
+  },
+  {
+   "what": "R102",
+   "ti": "470",
+   "ours": "470"
+  },
+  {
+   "what": "L101",
+   "ti": "5.8u (print reads 5.8; 5 and 6 glyphs look alike in this scan)",
+   "ours": "6.8uH - possible mismatch, check on board"
+  },
+  {
+   "what": "L207",
+   "ti": "label 'S R' (not a readable value)",
+   "ours": "5.8uH"
+  },
+  {
+   "what": "C102 / C103 / C104",
+   "ti": ".001 / 100 / .01",
+   "ours": "0.001uF / 100uF / 0.01uF (match)"
+  },
+  {
+   "what": "Q200",
+   "ti": "PNP-style symbol, type text reads 2N3904 or 2N3804 (blurred, unreadable)",
+   "ours": "2N3906"
+  },
+  {
+   "what": "Q201",
+   "ti": "2N2222 (printed 2N2222 / 2N2222 clearly)",
+   "ours": "2N3904 - DIFFERS"
+  },
+  {
+   "what": "CR200/CR201",
+   "ti": "two diodes in anti-parallel, 'CR 200' and 'IN4148 CR201'",
+   "ours": "CR200, CR201 1N4148 (match)"
+  },
+  {
+   "what": "R201",
+   "ti": "66K or 56K (5/6 ambiguous)",
+   "ours": "56k"
+  },
+  {
+   "what": "R200 / R204 / R207 / R209",
+   "ti": "560 / 47 / 47 ohm / 18 ohm",
+   "ours": "560 / 47 / 47 / 18 (match)"
+  },
+  {
+   "what": "R202 / R203 / R205(TI 2nd R206) / R206 / R208",
+   "ti": "2.2K / 1K / 1K / 560 / 560",
+   "ours": "2.2k / 1k / 1k / 560 / 560 (match)"
+  },
+  {
+   "what": "R210 / R211 / R212",
+   "ti": "560 / 560 / 560",
+   "ours": "560 / 560 / R212 not in list"
+  },
+  {
+   "what": "L202 / L203",
+   "ti": "27 uH / 8.2 uH",
+   "ours": "27uH / 8.2uH (match)"
+  },
+  {
+   "what": "C200",
+   "ti": "82pf",
+   "ours": "82pF"
+  },
+  {
+   "what": "C201",
+   "ti": "10uf",
+   "ours": "10uF"
+  },
+  {
+   "what": "C202",
+   "ti": ".01",
+   "ours": "0.01uF"
+  },
+  {
+   "what": "L200",
+   "ti": "6.8",
+   "ours": "6.8uH"
+  },
+  {
+   "what": "C206 (at +12VID) / C207",
+   "ti": ".1uf / .1",
+   "ours": "C205 0.1uF / C207 0.1uF"
+  },
+  {
+   "what": "L201",
+   "ti": "F (ferrite bead, no value)",
+   "ours": "6.8uH"
+  },
+  {
+   "what": "C208 / C206 (SNDOUT)",
+   "ti": ".01 / .001",
+   "ours": "0.01uF / 0.001uF (match)"
+  },
+  {
+   "what": "L102 / L103 / L104",
+   "ti": "6.8 each",
+   "ours": "6.8uH (match)"
+  },
+  {
+   "what": "C128 / C129 / C130",
+   "ti": "22u each",
+   "ours": "22uF (match)"
+  },
+  {
+   "what": "C143 / C145",
+   "ti": ".01uf / .01",
+   "ours": "0.01uF (match)"
+  },
+  {
+   "what": "RAM decoupling",
+   "ti": "0.1 (.1) per chip on each of VDD, VCC, VBB. Labels read C127,C126,C124,C123,C121,C126,C122,C120 for the VBB ones (C126 printed twice)",
+   "ours": "C120..C127 on -5V_VID; C105..C119,C131 on +12V/+5V"
+  },
+  {
+   "what": "Power filter inductors",
+   "ti": "-5: L114 6.8, L113 6.8, L110 F. +12: L106 F, L112 6.8, L109 F. +5: L115 F, L106 F, L111 F, L108 F",
+   "ours": "one inductor per rail only: L114 6.8uH, L106 6.8uH, L115 6.8uH"
+  },
+  {
+   "what": "Power filter caps",
+   "ti": "C317,C319,C134..C142 all .1u, C135/C138/C141 etc to ground",
+   "ours": "present as 0.1uF, rail assignment looks consistent"
+  }
+ ],
+ "notes": [
+  "TI SH1 page number 59; title TI-99/4A SCHEMATIC DIAGRAM",
+  "Chip label reads TMS 9918A (list: TMS9928A); same pin numbers",
+  "MSB / LSB written beside U100 address pins, CD pins and RD pins",
+  "Pins 35 36 38 are drawn twice: left names EXT VID, CPUCLK, COMPV; right feeds B-Y, Y, R-Y",
+  "TI labels: CSVDPW, -CSVDPR on the CSW and CSR wires",
+  "Supply terminals labelled +5VID +12VID -5VID +5F -5F; MOLEX connector pins 1 -5V, 2 +12V, 3 GND, 4 +5V",
+  "SNDOUT tag reads 'SH4 U503' with no pin number",
+  "Scan prints digit 5 and 6 almost identically: '+6VID', '-6', '+6V' are most likely +5/-5",
+  "SGCCK tag from SH4 U511 pin 14: list has U511.14 on GRMCLK net together with U100.37; SH4 sheet checker should confirm",
+  "GHMCK tag from SH4 U101 pin 3: list has no U101 at all; SH4 sheet checker should find the ref that drives GRMCLK",
+  "TI shows ground option links W202 and W204 and ground option for W104; list models W201 W203 only",
+  "TI W206 + R212 (560) from pin 36 to ground not in list",
+  "Q201 is 2N2222 in TI, list says 2N3904",
+  "Reference labels repeated by TI: C126 twice, R206 twice, C206 twice, L106 twice"
+ ],
+ "coverage": "Fully checked: U100 all 40 pins (pins 35/36/38 both drawn versions); U102-U109 all 16 pins each (128 pins) for connections to U100 and power; J201 all 6 pins; J1 (Molex) 4 pins at connector level. Partly: video output transistor stage (Q200/Q201 and R/C network) read for values only and series path to J201, not pin-by-pin; power filter chain beyond the connector (list has one inductor per rail, TI several). Not checked: pin 5 versus 6 glyph on each RAM was settled by sequence (3,4,15,5,7,6,12,11,10,13,2) and by the clear 15/5 labels on U109, U106, U103 and U102, not read individually on every chip; the 'SH4 U503' off-sheet source; the meaning of the dashed COMPV box; the power supply box, XMFR and 'power supply' block (no pins to check). Other sheets' parts not examined.",
+ "ram_map": {
+  "note": "Mapping verified from scan: left-to-right chip order U109,U107,U106,U105,U103,U108,U104,U102. DIN (pin 2) tied by a dot to the address line named on the drawing; DOUT (pin 14) drops to the RD line. TI bit numbering MSB=0. Matches list for all eight.",
+  "chips": [
+   {
+    "ref": "U109",
+    "din": "D0 = U100 pin 10 (AD0)",
+    "dout": "RD0 = U100 pin 32"
+   },
+   {
+    "ref": "U107",
+    "din": "A6/D1 = U100 pin 9 (AD1)",
+    "dout": "RD1 = U100 pin 31"
+   },
+   {
+    "ref": "U106",
+    "din": "A5/D2 = U100 pin 8 (AD2)",
+    "dout": "RD2 = U100 pin 30"
+   },
+   {
+    "ref": "U105",
+    "din": "A4/D3 = U100 pin 7 (AD3)",
+    "dout": "RD3 = U100 pin 29"
+   },
+   {
+    "ref": "U103",
+    "din": "A3/D4 = U100 pin 6 (AD4)",
+    "dout": "RD4 = U100 pin 28"
+   },
+   {
+    "ref": "U108",
+    "din": "A2/D5 = U100 pin 5 (AD5)",
+    "dout": "RD5 = U100 pin 27"
+   },
+   {
+    "ref": "U104",
+    "din": "A1/D6 = U100 pin 4 (AD6)",
+    "dout": "RD6 = U100 pin 26"
+   },
+   {
+    "ref": "U102",
+    "din": "A0/D7 = U100 pin 3 (AD7)",
+    "dout": "RD7 = U100 pin 25"
+   }
+  ]
+ }
+}

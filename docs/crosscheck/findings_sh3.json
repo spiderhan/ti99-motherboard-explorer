@@ -1,0 +1,1105 @@
+{
+ "sheet": 3,
+ "refmap": [
+  {
+   "ti": "U300",
+   "ours": "U300",
+   "why": "TMS9901 labelled on sheet"
+  },
+  {
+   "ti": "U301",
+   "ours": "U301",
+   "why": "74LS156 decoder, same pins"
+  },
+  {
+   "ti": "U400",
+   "ours": "U400",
+   "why": "TI prints 4558 dual op-amp"
+  },
+  {
+   "ti": "U401",
+   "ours": "U401",
+   "why": "TIL119"
+  },
+  {
+   "ti": "U402",
+   "ours": "U402",
+   "why": "TIL119"
+  },
+  {
+   "ti": "R318 (on INT12 pullup)",
+   "ours": "R319",
+   "why": "TI prints R318 twice (INT7 pullup and INT12 pullup); ours R319 on INT12"
+  },
+  {
+   "ti": "L306-looking inductor",
+   "ours": "L309",
+   "why": "TI font prints 9 like 6; sits between L308 and L310 rows"
+  },
+  {
+   "ti": "C406 (collector of Q403)",
+   "ours": "C405",
+   "why": "cap designators C405/C406 swapped between collector and emitter nodes"
+  },
+  {
+   "ti": "C405 (emitter of Q403)",
+   "ours": "C406",
+   "why": "as above"
+  },
+  {
+   "ti": "C403 .01u (P9 branch)",
+   "ours": "C408",
+   "why": "TI also has C403 .001 at U401; duplicate on TI"
+  },
+  {
+   "ti": "C416 .01 (Q400)",
+   "ours": "C415",
+   "why": "same net, designator differs"
+  },
+  {
+   "ti": "R406 10K (Q400 collector node)",
+   "ours": "R405",
+   "why": "TI prints R406 twice (10K and 6.8K)"
+  },
+  {
+   "ti": "R408 15 / R406 6.8K",
+   "ours": "R406 15 / R408 6.8K",
+   "why": "6 and 8 look alike; designators of the 15 ohm and 6.8K swapped or misread"
+  }
+ ],
+ "unmapped": [
+  "Passives not individually mapped except where listed"
+ ],
+ "pins": [
+  {
+   "ref": "U300",
+   "pin": "1",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "RSTI from SH2 U600 6 (oval label RST 9918)",
+   "ours": "~RESET: U100.34 U508.3 U600.6 U601.4",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "2",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "CRU OUT from SH2 U600 30",
+   "ours": "CRUOUT: U600.30 U605.9",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "3",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "CRU CLK from SH2 U600 60",
+   "ours": "CRUCLK: U600.60 U602.13",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "4",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "CRU IN to SH2 U600 31; extra note above it 'SH6 GP 6/H526'",
+   "ours": "CRUIN: J500.6 R525.1 U600.31",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "5",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "CE from SH2 U507 11 (label RAM BLK)",
+   "ours": "RAMBLK: U507.10 U507.11 (pin 10 not shown by TI on this sheet)",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "6",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT6, printed pin 6; 10K pullup R313 to +5F, 470 R338 to J100 row 2",
+   "ours": "C307/R313/R338",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "7",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT5 (label prints like 'INT 6'), printed pin 7; pullup R311, 470 R337 to J100 row 1",
+   "ours": "C308/R311/R337",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "8",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT4, pin 8; pullup R312, 470 R336 to J100 row 4",
+   "ours": "C309/R312/R336",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "9",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT3, pin 9; pullup R314, 470 R335 to J100 row printed like 6 (5 or 6, see J100)",
+   "ours": "C310/R314/R335",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "10",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "phi3 (inverted) from SH2 U601 7",
+   "ours": "~O3: U510.8 U601.7",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "11",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INTREQ from SH2 U600 32",
+   "ours": "INTREQ: U600.32",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "12",
+   "ti_ref": "U300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no pin 12 (left side shows only RSTI, CRU IN/CLK/OUT, S0-S4, INT1, INT2, INTREQ, phi3, CE, VCC, VSS)",
+   "ours": "NOT CONNECTED (IC3)",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "13",
+   "ti_ref": "U300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no pin 13 (left side shows only RSTI, CRU IN/CLK/OUT, S0-S4, INT1, INT2, INTREQ, phi3, CE, VCC, VSS)",
+   "ours": "NOT CONNECTED (IC2)",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "14",
+   "ti_ref": "U300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no pin 14 (left side shows only RSTI, CRU IN/CLK/OUT, S0-S4, INT1, INT2, INTREQ, phi3, CE, VCC, VSS)",
+   "ours": "NOT CONNECTED (IC1)",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "15",
+   "ti_ref": "U300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no pin 15 (left side shows only RSTI, CRU IN/CLK/OUT, S0-S4, INT1, INT2, INTREQ, phi3, CE, VCC, VSS)",
+   "ours": "NOT CONNECTED (IC0)",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "16",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "VSS drawn to ground symbol",
+   "ours": "GND",
+   "crop": "sh3/cas_a.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "17",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT1 from 'SH5 I/O PORT 4' (label EXT INT)",
+   "ours": "EXTINT: only R524.2 (100 ohm series resistor, other side off-sheet; cannot check on SH3)",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "18",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT2 from SH1 U100 16 (label VDP INT)",
+   "ours": "VDPINT: U100.16",
+   "crop": "sh3/u300_bl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "19",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P6 line to base of Q402 (TIS92); label P6",
+   "ours": "N$Q402.2: Q402.2",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "20",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P5 (label prints like P6), pin 20; pullup R320 10K, 470 R339 to J100 bottom row",
+   "ours": "C315/R320/R339",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "21",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P4 to decoder pin 1 (D1C) and, via junction, pin 15 (D2C)",
+   "ours": "U301.1 U301.15",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "22",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P3 to decoder pin 3 (B input)",
+   "ours": "U301.3",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "23",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P7 (INT15) to base of Q404",
+   "ours": "N$Q404.2",
+   "crop": "sh3/cas_a.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "24",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "S4 from SH2 U600 10 (A14)",
+   "ours": "A14: U600.10",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "25",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "S3 from SH2 U600 11 (A13)",
+   "ours": "A13: U600.11",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "26",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P2 to decoder pin 13",
+   "ours": "U301.13",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "27",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P8 line runs right and down to R414 12K then Q400 base",
+   "ours": "N$R414.2: R414.2",
+   "crop": "sh3/op_a.jpg + sh3/q400_a.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "28",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P9 to R402 6.8K, C403 .01u to ground, C407 .001, R400 5.6K, R401 200 (to J400 pin 5)",
+   "ours": "N$R402.2: R402.2",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "29",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT12 to 10K resistor then +5; TI prints this resistor as R318 (duplicate of INT7 pullup number)",
+   "ours": "N$R319.2: R319 (our designator R319)",
+   "crop": "sh3/int12.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "30",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "P11 to R413 2.2K (to U400 pin 1 output) and CR402 diode (cathode to pin, anode to ground)",
+   "ours": "N$CR402.1: CR402.1 R413.2",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "31",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT10, pin 31; pullup R315, 470 R331 to J100 row 11",
+   "ours": "C311/R315/R331",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "32",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT9, pin 32; pullup R316, 470 R332 to J100 row 10",
+   "ours": "C312/R316/R332",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "33",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT8, pin 33; pullup R317, 470 R333 to J100 row 3",
+   "ours": "C313/R317/R333",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "34",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "INT7, pin 34; pullup R318, 470 R334 to J100 row 7",
+   "ours": "C314/R318/R334",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "35",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "S2 from SH2 U600 12 (A12); pin number prints like 36 but sequence 39,36,35,25,24 settles it as 35",
+   "ours": "A12: U600.12",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "36",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "S1 from SH2 U600 13 (A11)",
+   "ours": "A11: U600.13",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "37",
+   "ti_ref": "U300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no P1",
+   "ours": "NOT CONNECTED",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "38",
+   "ti_ref": "U300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no P0",
+   "ours": "NOT CONNECTED",
+   "crop": "sh3/pins_r.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "39",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "S0 from SH2 U600 14 (A10)",
+   "ours": "A10: U600.14",
+   "crop": "sh3/u300_tl.jpg"
+  },
+  {
+   "ref": "U300",
+   "pin": "40",
+   "ti_ref": "U300",
+   "verdict": "agree",
+   "ti": "VCC from +5V with C300 .01uF to ground",
+   "ours": "+5V",
+   "crop": "sh3/cas_a.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "1",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "D1C input, tied to P4 (U300 pin 21)",
+   "ours": "U300.21 U301.15",
+   "crop": "sh3/dec_b.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "2",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "2nd enable (S1G label) tied to ground with pin 14",
+   "ours": "GND",
+   "crop": "sh3/dec_b.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "3",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "B input from U300 pin 22 (P3)",
+   "ours": "U300.22",
+   "crop": "sh3/dec_b.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "4",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "1Y3 -> base of Q301 (via long wire round to Q301)",
+   "ours": "Q301.2 R323.2",
+   "crop": "sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "5",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "1Y2 -> base of Q300 with R321 1K pullup",
+   "ours": "Q300.2 R321.2",
+   "crop": "sh3/q300_a.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "6",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "1Y1 -> R330 1K pullup, C331 .001, L309 -> J100 row 8",
+   "ours": "C331 L309 R330",
+   "crop": "sh3/dec_b.jpg + sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "7",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "1Y0 -> R306 1K, C302 .001, L308 -> J100 row 9",
+   "ours": "C302 L308 R306",
+   "crop": "sh3/dec_b.jpg + sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "8",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "GND symbol",
+   "ours": "GND",
+   "crop": "sh3/dec_b.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "9",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "2Y0 -> R310 1K, C303, L310 -> J100 row 12",
+   "ours": "C303 L310 R310",
+   "crop": "sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "10",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "2Y1 -> R309 1K, C304, L311 -> J100 row 13",
+   "ours": "C304 L311 R309",
+   "crop": "sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "11",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "2Y2 -> R308 1K, C305, L312 -> J100 row 14",
+   "ours": "C305 L312 R308",
+   "crop": "sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "12",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "2Y3 -> R307 1K, C306, L313 -> J100 row 15 (glyph 15/16)",
+   "ours": "C306 L313 R307",
+   "crop": "sh3/stair.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "13",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "A input (label prints S1G) from U300 pin 26 (P2)",
+   "ours": "U300.26",
+   "crop": "sh3/dec_b.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "14",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "S2G tied to ground (with pin 2)",
+   "ours": "GND",
+   "crop": "sh3/int12.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "15",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "D2C tied to P4 with pin 1",
+   "ours": "U300.21 U301.1",
+   "crop": "sh3/dec_b.jpg"
+  },
+  {
+   "ref": "U301",
+   "pin": "16",
+   "ti_ref": "U301",
+   "verdict": "agree",
+   "ti": "Vcc drawn as a supply line with C301 .01 to ground; pin number not printed; rail is labelled +5F not +5V",
+   "ours": "+5V (TI calls this rail +5F)",
+   "crop": "sh3/dec_a.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "1",
+   "ti_ref": "U400",
+   "verdict": "agree",
+   "ti": "amp A output (printed 1): to R412 120K feedback to pin 3 node and R413 2.2K to U300 pin 30",
+   "ours": "R412.2 R413.1",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "2",
+   "ti_ref": "U400",
+   "verdict": "agree",
+   "ti": "amp A lower input (printed 2) to ground",
+   "ours": "GND",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "3",
+   "ti_ref": "U400",
+   "verdict": "agree",
+   "ti": "amp A upper input (printed 3): R412 120K feedback, C410 .022u, R411 6.8K to amp B output node",
+   "ours": "C410.1 R411.1 R412.1",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "4",
+   "ti_ref": "U400",
+   "verdict": "agree",
+   "ti": "negative supply (printed 4) to -5V with C412 to ground",
+   "ours": "-5V",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "5",
+   "ti_ref": "U400",
+   "verdict": "unreadable",
+   "ti": "amp B lower input to ground; its printed number is a glyph that reads like 6 (5 and 6 look alike in this font). Pair {5,6} fits but which is which cannot be read",
+   "ours": "GND",
+   "crop": "sh3/op_b.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "6",
+   "ti_ref": "U400",
+   "verdict": "unreadable",
+   "ti": "amp B upper input: R408 6.8K from signal, feedback R410 39K + C411 220pF to output; printed number glyph reads like 6 (5 vs 6 ambiguous)",
+   "ours": "C411.2 R408.2 R410.1",
+   "crop": "sh3/op_b.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "7",
+   "ti_ref": "U400",
+   "verdict": "agree",
+   "ti": "amp B output (printed 7) with R410/C411 feedback and R411 6.8K to amp A pin 3",
+   "ours": "C411.1 R410.2 R411.2",
+   "crop": "sh3/op_b.jpg"
+  },
+  {
+   "ref": "U400",
+   "pin": "8",
+   "ti_ref": "U400",
+   "verdict": "agree",
+   "ti": "positive supply (printed 8) to +5V with C413 to ground",
+   "ours": "+5V",
+   "crop": "sh3/op_a.jpg"
+  },
+  {
+   "ref": "U401",
+   "pin": "1",
+   "ti_ref": "U401",
+   "verdict": "agree",
+   "ti": "LED anode (printed 1) from R415 220 ohm, fed by Q402 emitter",
+   "ours": "R415.1",
+   "crop": "sh3/cas_c.jpg"
+  },
+  {
+   "ref": "U401",
+   "pin": "2",
+   "ti_ref": "U401",
+   "verdict": "agree",
+   "ti": "LED cathode (printed 2) to ground",
+   "ours": "GND",
+   "crop": "sh3/cas_c.jpg"
+  },
+  {
+   "ref": "U401",
+   "pin": "4",
+   "ti_ref": "U401",
+   "verdict": "agree",
+   "ti": "phototransistor emitter (printed 4) to base of Q401",
+   "ours": "Q401.2",
+   "crop": "sh3/cas_c.jpg"
+  },
+  {
+   "ref": "U402",
+   "pin": "1",
+   "ti_ref": "U402",
+   "verdict": "agree",
+   "ti": "LED anode (printed 1) from R416 220 ohm, fed by Q404 emitter",
+   "ours": "R416.1",
+   "crop": "sh3/cas_e.jpg"
+  },
+  {
+   "ref": "U402",
+   "pin": "2",
+   "ti_ref": "U402",
+   "verdict": "agree",
+   "ti": "LED cathode (printed 2) to ground",
+   "ours": "GND",
+   "crop": "sh3/cas_e.jpg"
+  },
+  {
+   "ref": "U402",
+   "pin": "4",
+   "ti_ref": "U402",
+   "verdict": "agree",
+   "ti": "phototransistor emitter (printed 4) to base of Q403",
+   "ours": "Q403.2",
+   "crop": "sh3/cas_e.jpg"
+  },
+  {
+   "ref": "U401",
+   "pin": "5",
+   "ti_ref": "U401",
+   "verdict": "agree",
+   "ti": "collector (top) pin: printed glyph looks like 6 (rounded) but handwriting beside J400 shows TI prints 5 like that; U402's same pin is clearly 5. Node goes to Q401 collector, C403, L400 -> J400 pin 1",
+   "ours": "C403.1 L400.1 Q401.3",
+   "crop": "sh3/u401_zoom.jpg"
+  },
+  {
+   "ref": "U402",
+   "pin": "5",
+   "ti_ref": "U402",
+   "verdict": "agree",
+   "ti": "collector (top) pin clearly printed 5; node to Q403 collector, cap (TI C406), L401 -> J400 pin 6",
+   "ours": "C405.1 L401.1 Q403.3 (our C405 is TI C406)",
+   "crop": "sh3/u402_zoom.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "9",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "L308 6.8uH from decoder 1Y0",
+   "ours": "L308.2",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "8",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "L309 6.8uH from 1Y1",
+   "ours": "L309.2",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "12",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "L310 from 2Y0",
+   "ours": "L310.2",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "13",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "L311 from 2Y1",
+   "ours": "L311.2",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "14",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "L312 from 2Y2",
+   "ours": "L312.2",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "11",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R331 470 from U300 pin 31",
+   "ours": "R331.1",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "10",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R332 470 from U300 pin 32",
+   "ours": "R332.1",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "3",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R333 470 from U300 pin 33",
+   "ours": "R333.1",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "7",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R334 470 from U300 pin 34",
+   "ours": "R334.1 J300.3",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "4",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R336 470 from U300 pin 8",
+   "ours": "R336.1 J300.5",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "1",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R337 470 from U300 pin 7",
+   "ours": "R337.1 J300.9",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "2",
+   "ti_ref": "J100",
+   "verdict": "agree",
+   "ti": "R338 470 from U300 pin 6",
+   "ours": "R338.1 J300.8",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "15",
+   "ti_ref": "J100",
+   "verdict": "unreadable",
+   "ti": "row after row 14 (L313 from 2Y3) prints as '1' + a glyph that reads 6 or 5; 15 is the only number left in 1..15 but 16 cannot be excluded",
+   "ours": "L313.2",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "5",
+   "ti_ref": "J100",
+   "verdict": "unreadable",
+   "ti": "row fed by R335 470 from U300 pin 9: glyph reads like 6 (5 and 6 look alike). Rows after 7 print as '6'..., '4','1','2','6'; the two 5/6 rows cannot be told apart by shape. Our list: R335 -> pin 5, R339 -> pin 6, same row order as TI",
+   "ours": "R335.1 J300.4",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J100",
+   "pin": "6",
+   "ti_ref": "J100",
+   "verdict": "unreadable",
+   "ti": "bottom row fed by R339 470 from U300 pin 20: glyph reads 6 (could be 5; see pin 5)",
+   "ours": "R339.1",
+   "crop": "sh3/j100_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "7",
+   "ti_ref": "J300",
+   "verdict": "agree",
+   "ti": "top pin printed 7: wire from Q300 emitter via R343 10 ohm",
+   "ours": "R343.1",
+   "crop": "sh3/j300.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "2",
+   "ti_ref": "J300",
+   "verdict": "agree",
+   "ti": "pin printed 2: R342 10 ohm from Q301 emitter node",
+   "ours": "R342.1",
+   "crop": "sh3/j300.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "9",
+   "ti_ref": "J300",
+   "verdict": "unreadable",
+   "ti": "two pins labelled 8 and 9 in some order; top one is a filled blob without a clear hole, second looks like 8. Top pin wire ends at J100 row 2, second at J100 row 1. Our list has J300.8->J100.2 and J300.9->J100.1, so if the second glyph is a true 8 the two are swapped",
+   "ours": "J100.1 R337",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "8",
+   "ti_ref": "J300",
+   "verdict": "unreadable",
+   "ti": "see J300 pin 9: possible swap of 8 and 9 relative to our list (glyph shapes are not reliable: handwritten notes on J400 show TI prints 8 and 9 alike)",
+   "ours": "J100.2 R338",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "5",
+   "ti_ref": "J300",
+   "verdict": "unreadable",
+   "ti": "third pin down prints a glyph that reads 6 but TI prints 5 like 6 elsewhere; its wire goes to J100 row 4, our J300.5 goes to J100.4. Cannot tell 5 from 6",
+   "ours": "J100.4 R336",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "4",
+   "ti_ref": "J300",
+   "verdict": "agree",
+   "ti": "pin printed 4: wire to J100 row printed like 6 (R335 row), matches ours J100.5",
+   "ours": "J100.5 R335",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "3",
+   "ti_ref": "J300",
+   "verdict": "agree",
+   "ti": "pin printed 3: innermost wire to J100 row 7",
+   "ours": "J100.7 R334",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "1",
+   "ti_ref": "J300",
+   "verdict": "not_drawn",
+   "ti": "TI draws no pin 1 (pins shown: 7,2,9/8,8/9,5-or-6,4,3)",
+   "ours": "NOT CONNECTED",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "6",
+   "ti_ref": "J300",
+   "verdict": "unreadable",
+   "ti": "TI shows one glyph that reads 6 where we have pin 5 wired; no separate pin 6 and 5 both. If that glyph is truly 6, ours has the wire on the wrong pin number (5 vs 6)",
+   "ours": "NOT CONNECTED",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J300",
+   "pin": "0",
+   "ti_ref": "J300",
+   "verdict": "not_drawn",
+   "ti": "no shell/pad drawn",
+   "ours": "GND",
+   "crop": "sh3/j300_glyphs.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "1",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "pin 1 via L400 (ferrite) from node of Q401 collector/C403; tapped as CAS CNTRL 1",
+   "ours": "L400.2",
+   "crop": "sh3/j400_top.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "2",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "pin 2 (printed 2, handwritten 2) from Q401 emitter/C404 node; CAS CNTRL 1 bracket joins pins 1 and 2",
+   "ours": "C404.1 Q401.1",
+   "crop": "sh3/cas_f.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "6",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "pin 6 via L401 from Q403 collector node; CAS CNTRL 2 bracket joins pins 6 and 7",
+   "ours": "L401.2",
+   "crop": "sh3/cas_f.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "7",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "pin 7 from Q403 emitter/C405(TI) node",
+   "ours": "C406.1 Q403.1 (TI calls that cap C405)",
+   "crop": "sh3/cas_f.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "4",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "pin 4 via R403 5.6K, C401 .001 to ground; node also has R417 9.1K to +5V, 10K R406 and the SND IN line from SH4 U511 9",
+   "ours": "C401.1 R403.1",
+   "crop": "sh3/j400_low.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "5",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "MAG OUT pin (printed glyph like 6, handwritten 5): C400 .001 to ground, R401 200 to ground, R400 5.6K from U300 pin 28 side",
+   "ours": "C400.1 R400.1 R401.1",
+   "crop": "sh3/j400_bot.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "3",
+   "ti_ref": "J400",
+   "verdict": "agree",
+   "ti": "pin 3 (printed 3, handwritten 3): ground, joined with C400 bottom plate; MAG OUT bracket spans pins 5 and 3",
+   "ours": "GND",
+   "crop": "sh3/j400_bot.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "8",
+   "ti_ref": "J400",
+   "verdict": "differ",
+   "ti": "MAG IN: TI handwritten notes beside the J400 pin column read 9 at the upper row (L402, node with C402 and C409) and 8 at the lower row (L403, R408/C414 node). Printed digits there are blobs. Our list has L402->pin 8 and L403->pin 9, the reverse",
+   "ours": "L402.2 (upper node)",
+   "crop": "sh3/j400_low.jpg, sh3/mag_a.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "9",
+   "ti_ref": "J400",
+   "verdict": "differ",
+   "ti": "see pin 8: TI handwritten 9 sits on the L402 row (MAG IN, node with C402/C409/R404/R406-10K); ours has L403 on pin 9",
+   "ours": "L403.2 (lower node)",
+   "crop": "sh3/j400_low.jpg, sh3/mag_a.jpg"
+  },
+  {
+   "ref": "J400",
+   "pin": "0",
+   "ti_ref": "J400",
+   "verdict": "not_drawn",
+   "ti": "no shell pad drawn",
+   "ours": "GND",
+   "crop": "sh3/j400_top.jpg"
+  }
+ ],
+ "values": [
+  {
+   "what": "U400",
+   "ti": "4558",
+   "ours": "RC4558"
+  },
+  {
+   "what": "CR402",
+   "ti": "printed PG1992 (unsure)",
+   "ours": "1N4148"
+  },
+  {
+   "what": "C300",
+   "ti": ".01uF",
+   "ours": "check"
+  },
+  {
+   "what": "R322, R324 supply",
+   "ti": "+5F (positive) via 1.5K",
+   "ours": "-5V net (DIFFERS)"
+  },
+  {
+   "what": "+5F rail",
+   "ti": "R321 R322 R323 R324, R306-R310 R330 pullups, R311-R320 pullups, U301 Vcc, C301",
+   "ours": "all on +5V"
+  },
+  {
+   "what": "R410",
+   "ti": "39K",
+   "ours": "39k"
+  },
+  {
+   "what": "C411",
+   "ti": "220pF",
+   "ours": "220pF"
+  },
+  {
+   "what": "C410",
+   "ti": ".022u",
+   "ours": "0.022u"
+  },
+  {
+   "what": "R412",
+   "ti": "120K",
+   "ours": "120k"
+  },
+  {
+   "what": "R413",
+   "ti": "2.2K",
+   "ours": "2.2k"
+  },
+  {
+   "what": "SND IN link",
+   "ti": "line from SH4 U511 9 joins node R417/R403/R406 (J400 pin 4 side)",
+   "ours": "SNDIN net has only U511.9 and R510.2; no link to R403/R417 node (DIFFERS)"
+  }
+ ],
+ "notes": [
+  "SH6 GP 6/H526 (above CRU IN)",
+  "SH5 I/O PORT 4 (EXT INT)",
+  "SH4 U511 9 (SND IN)",
+  "TI TI-99/4A SCHEMATIC DIAGRAM page 61",
+  "Handwritten pin numbers beside J400 (1,2,6,7,9,8,4,5,3)",
+  "Cassette input path: J400 MAG IN -> L402 -> C409 -> R408 -> U400 pin 6 -> pin 7 -> R411 -> U400 pin 3 -> pin 1 -> R413 2.2K -> U300 pin 30 (P11); CR402 clamps",
+  "CAS CNTRL 1 = J400 pins 1 and 2; CAS CNTRL 2 = pins 6 and 7; MAG IN = 9 and 8 (handwritten); MAG OUT = 5 and 3"
+ ],
+ "coverage": "U300 all 40 pins, U301 all 16, U400 all 8 (5/6 ambiguous), U401/U402 all pins, J100 all 15 (3 unreadable), J300 mostly (8/9 and 5/6 unreadable), J400 all 10. Not checked: connectivity of passives beyond the notes, glyph-level 5/6 and 8/9 assignments listed unreadable, ours-only extra pins on shared nets (e.g. R524, J500, U507.10)."
+}

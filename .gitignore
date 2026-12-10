@@ -1,0 +1,32 @@
+# Only the files listed here are published. Everything else in this folder
+# (project notes, backups, TI's PDF, ROMs) is left out on purpose.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/LICENSE
+!/NOTICE.md
+!/index.html
+!/core.js
+!/pins.js
+!/nets.js
+!/crosscheck.js
+!/board-top.jpg
+!/board-bottom.jpg
+!/tests/
+!/tools/
+!/docs/
+/docs/*
+!/docs/crosscheck/
+!/docs/screenshot.jpg
+!/photos/
+
+# Made by the tests each run
+/tests/.page-script.js
+/tests/.parts.json
+/tests/.legs.json
+
+# Never publish ROMs or ROM archives, wherever they end up
+*.zip
+*.bin
+*.rpk

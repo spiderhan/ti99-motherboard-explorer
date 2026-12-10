@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TI-99/4A Motherboard Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a repair bench. The board takes the left column; the live test TV and a scope placeholder sit in a narrow column on the right; the chip notes float over the board as a pop-up; tools run along the bottom. Single dark theme by choice. */
+:root{
+  color-scheme:dark;
+  --bench:#17191c;      /* page background */
+  --panel:#22262b;      /* cards */
+  --line:#363c44;       /* borders */
+  --ink:#e8e6df;        /* main text */
+  --dim:#9aa1a9;        /* secondary text */
+  --alu:#c9ccd0;        /* brushed aluminium accent, like the console trim */
+  --amber:#ffb53d;      /* selection and live signals */
+  --pcb:#1f5a44;        /* board green */
+  --pcb-dark:#17463a;
+  --good:#58c98b;
+  --bad:#ef6b5e;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bench);color:var(--ink);font:400 15px/1.5 var(--f-body);padding:20px 16px 40px}
+.wrap{max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-bottom:2px solid var(--alu);padding-bottom:10px}
+h1{font:600 30px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;margin:0}
+header p{margin:0;color:var(--dim);max-width:75ch}
+h2{font:600 17px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--alu);margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.boardcol{position:relative;min-width:0}
+.rightcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.boardcard{padding:10px}
+.nets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.nets span.lbl{font:500 12px var(--f-mono);color:var(--dim);margin-right:4px}
+button,select{font:500 13px var(--f-body);color:var(--ink);background:#2c3138;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover,select:hover{border-color:var(--alu)}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button[aria-pressed="true"]{background:#3a3220;border-color:var(--amber);color:#ffe2ab}
+button.net{display:inline-flex;align-items:center;gap:6px}
+button.net i{width:10px;height:10px;border-radius:2px;display:inline-block}
+button.primary{background:var(--amber);color:#201a0c;border-color:var(--amber);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.boardscroll{overflow:hidden;border-radius:4px}
+svg#board{display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+svg#board.panning{cursor:grabbing}
+svg#board:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.comp{cursor:pointer}
+.comp:hover .body{filter:brightness(1.35)}
+.comp .ring,.comp .socket,.comp .body{vector-effect:non-scaling-stroke}
+.comp .ring{fill:none;opacity:0}
+.comp.sel .ring{stroke:var(--amber);stroke-width:2.5px;opacity:1}
+.comp.live .ring{stroke:#fff;stroke-width:1.6px;opacity:.85}
+.comp.bar:focus-visible{outline:none}
+.comp.bar:focus-visible .ring{stroke:var(--amber);stroke-width:2px;opacity:1}
+.comp .glow{fill:var(--amber);opacity:0;pointer-events:none}
+.comp.pulled .body,.comp.pulled text{opacity:.18}
+.comp.nopower .body,.comp.nopower text{opacity:.4}
+#info h4{font:600 14px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--alu);margin:10px 0 4px}
+#info table{border-collapse:collapse;font-size:13px;margin-bottom:10px;width:100%}
+#info td{border-top:1px solid var(--line);padding:4px 8px 4px 0;vertical-align:top}
+#info td:first-child{font-family:var(--f-mono);white-space:nowrap;color:var(--amber)}
+#info td.tool{color:var(--dim);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim);margin:8px 2px 0}
+.legend[hidden]{display:none}
+.legbar button[hidden]{display:none}
+.note[hidden]{display:none}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.comp .socket{fill:none;stroke:var(--bad);stroke-width:1.6px;stroke-dasharray:6 4;opacity:0}
+.comp.pulled .socket{opacity:1}
+.wire{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 7;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-34}}
+@media (prefers-reduced-motion:reduce){.wire{animation:none}}
+.note{font-size:13px;color:var(--dim);margin:8px 2px 0}
+/* Board photo controls, and what the photo does to the drawing */
+.photobar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px}
+.photobar label{font:500 13px var(--f-body);color:var(--dim)}
+.photobar input[type="range"]{width:190px;accent-color:var(--amber);margin:0;cursor:pointer}
+.photobar input[type="range"]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.photobar input[type="range"]:disabled{opacity:.45;cursor:default}
+.photobar output{font:500 12px var(--f-mono);color:var(--amber);min-width:4ch}
+#photonote{font-size:13px;color:var(--bad)}
+#photonote:empty{display:none}
+svg#board:not(.photo) #boardphoto{display:none}
+#boardphoto{pointer-events:none}
+/* Photo on: the photo replaces the green board. Bodies fade with --see (0 solid, 1 clear) but keep a light outline and their labels. */
+svg#board.photo .pcbfill,svg#board.photo .pcbtex,svg#board.photo .pcbhole{display:none}
+svg#board.photo .comp .body{fill-opacity:calc(1 - var(--see,0));stroke:#ffe3a8;stroke-width:1.1px;stroke-opacity:.9;filter:drop-shadow(0 0 1px rgba(0,0,0,.95))}
+svg#board.photo .comp:hover .body{stroke:var(--amber);stroke-width:1.8px;filter:drop-shadow(0 0 1px rgba(0,0,0,.95))}
+/* Underside view. The whole drawing sits in #flip, which setUnder turns upside down (top to bottom), so every leg lands on its solder pad.
+   Text is turned back the right way up here (about its own middle). Texts that carry their own turn are fixed in script (see turnedText).
+   Chip bodies are on the other side of the board, so they are only dashed outlines with a faint fill (the See-through slider fades it); legs are round pad dots. */
+svg#board.under text:not([transform]){transform-box:fill-box;transform-origin:center;transform:scaleY(-1)}
+svg#board.under .comp .body{fill-opacity:calc((1 - var(--see,0)) * .4);stroke:#ffe3a8;stroke-width:1.1px;stroke-opacity:.9;stroke-dasharray:5 3;filter:none}
+svg#board.under .comp:hover .body{stroke:var(--amber);stroke-width:1.8px}
+svg#board.under g.leg .pad{rx:2.2px;fill-opacity:.8}
+#sidebar{display:inline-flex;gap:0}
+#sidebar button:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
+#sidebar button:last-child{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}
+#sidebar button[aria-pressed="true"]{background:var(--amber);color:#17191c;border-color:var(--amber)}
+#undernote{max-width:90ch;margin:0 2px 10px}
+svg#board.photo .comp text,svg#board.photo #flip>text{fill:#f6f3ea;stroke:#0b0c0d;stroke-width:2.4px;stroke-linejoin:round;paint-order:stroke}
+#info .ref{font:500 12px var(--f-mono);color:var(--amber)}
+#info h3{font:600 24px/1.1 var(--f-display);margin:2px 0 2px;letter-spacing:.02em}
+#info .part{font:400 13px var(--f-mono);color:var(--dim);margin-bottom:8px}
+#info p{margin:0 0 10px}
+dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+dt{color:var(--dim)} dd{margin:0}
+#livedl{font-family:var(--f-mono);font-size:12.5px;border-top:1px dashed var(--line);padding-top:8px}
+#livedl:empty{display:none}
+#info .dead{border-left:3px solid var(--bad);padding:6px 10px;background:#2b2222;border-radius:0 4px 4px 0;font-size:13.5px;margin-bottom:10px}
+#info .dead b{color:var(--bad);font-weight:600}
+.tv{position:relative;background:#0c0d0e;border:8px solid #3b3f45;border-radius:10px;overflow:hidden;cursor:text}
+.tv canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.tv .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;background:rgba(10,11,12,.86);font-size:13.5px}
+.tv .msg[hidden]{display:none}
+.tv .msg b{font:600 18px var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.pill{display:flex;justify-content:space-between;gap:8px;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+.pill b{font:500 12.5px var(--f-mono)}
+.pill.ok b{color:var(--good)} .pill.no b{color:var(--bad)}
+#why{font-size:13.5px;margin:0 0 10px;min-height:1.5em}
+/* Scope card */
+#scopecard .sc-chan{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px}
+#scopecard .sc-tag{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:3px;font:600 14px var(--f-mono);color:#14161a;flex:none}
+#scopecard .sc-tag.a{background:var(--amber)} #scopecard .sc-tag.b{background:#5ec8ff}
+#scopecard .sc-name{flex:1 1 140px;min-width:0;font:500 12px/1.35 var(--f-mono);overflow-wrap:anywhere}
+#scopecard .sc-name.empty{color:var(--dim)}
+#scopecard .sc-send{margin:2px 0 8px}
+#scopecard canvas{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#0a0f0c}
+#scopecard canvas:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#scopecard .sc-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+#scopecard .sc-ctl label{font:500 12px var(--f-mono);color:var(--dim)}
+#scopecard .sc-read{font:400 12px/1.45 var(--f-mono);margin:4px 0 0}
+#scopecard .sc-read b{display:inline-block;min-width:1.2em;color:var(--ink)}
+#scopecard .sc-status{font-size:12px;color:var(--amber);margin:6px 0 0;min-height:1.4em}
+#scopecard .sc-health{font-size:12px;color:var(--ink);margin:4px 0 0}
+#scopecard .sc-health:empty{display:none}
+#scopecard .note{font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+#stepbox{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0;min-height:92px;background:#1c1f23}
+#stepbox .n{font:500 12px var(--f-mono);color:var(--amber)}
+#stepbox p{margin:2px 0 0;max-width:68ch}
+.map{display:flex;height:54px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.map button{border:0;border-right:1px solid var(--bench);border-radius:0;padding:2px;font:500 10.5px/1.15 var(--f-mono);min-width:0;overflow:hidden;background:#2c3138}
+.map button:last-child{border-right:0}
+.map button.used{background:#27483b}
+.map button.out{background:#33302a}
+.map button:hover,.map button.on{background:#5a4514;color:#fff}
+.mapaddr{display:flex;justify-content:space-between;font:400 11px var(--f-mono);color:var(--dim);margin-top:3px}
+#mapnote{font-size:13.5px;margin:8px 0 0;min-height:3em}
+footer{font-size:12.5px;color:var(--dim);max-width:100ch}
+footer p{margin:0 0 6px}
+/* Pinout diagram in the notes card */
+.pinwrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:4px;background:#1c1f23;padding:4px 0}
+.pinwrap svg{margin:0 auto}
+.pinp{cursor:pointer}
+.pinp:focus,.pinp:focus-visible{outline:none}
+.pinp .hit{fill:transparent;stroke:none}
+.pinp:hover .hit{fill:rgba(255,255,255,.08)}
+.pinp:focus-visible .hit{stroke:var(--amber);stroke-width:2}
+.pinp .leg{stroke:#0b0c0d;stroke-width:1}
+.pinp.on .hit{fill:rgba(255,181,61,.16);stroke:var(--amber);stroke-width:1.5}
+.pinp.on .leg{stroke:var(--amber);stroke-width:2}
+.gpin{cursor:pointer}
+.gpin:focus,.gpin:focus-visible{outline:none}
+.gpin .hit{fill:transparent;stroke:none}
+.gpin:hover .hit{fill:rgba(255,255,255,.08)}
+.gpin:focus-visible .hit{stroke:var(--amber);stroke-width:2}
+.gpin .leg{stroke:#0b0c0d;stroke-width:1}
+.gpin.tg .hit{stroke:#5a626b;stroke-width:1;stroke-dasharray:3 2}
+.gpin.on .hit{fill:rgba(255,181,61,.16);stroke:var(--amber);stroke-width:1.5;stroke-dasharray:none}
+.gpin.on .leg{stroke:var(--amber);stroke-width:2}
+.gsay{font-size:13px;color:var(--dim);margin:0 0 8px}
+.greadout{margin:8px 0 6px;padding:6px 10px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;font-size:13px}
+.pindetail{min-height:3.4em;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;font-size:13.5px}
+.pindetail.hint{color:var(--dim);border-left-color:var(--line)}
+.pindetail b{font:500 13px var(--f-mono);color:var(--amber)}
+.pindetail i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 1px #5a626b}
+.pinlegend{margin:0 0 8px}
+.pinlegend i{box-shadow:0 0 0 1px #5a626b}
+/* "Joined to" list (from the wiring list, not confirmed) */
+.pinjoins{margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:0 4px 4px 0;background:#1c1f23;font-size:13.5px}
+.pinjoins:empty{display:none}
+.pinjoins:focus,.pinjoins:focus-visible{outline:none}
+.pinjoins .pj-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.pinjoins h4{margin:0}
+.pinjoins p{margin:4px 0}
+.pinjoins ul{margin:4px 0 6px;padding-left:18px}
+.pinjoins li{margin:3px 0}
+.pinjoins button.linkish{margin-right:6px;text-align:left}
+.pinjoins .pj-x{margin:4px 0;font-size:12.5px;color:var(--dim)}
+.pinjoins .pj-x.diff{color:var(--amber);font-weight:600;border-left:3px solid var(--amber);padding-left:8px}
+.pinjoins .pj-caution{margin:4px 0;font-weight:600}
+.pinjoins .pj-amb,.pinjoins .pj-unknown{color:var(--dim);font-size:12.5px}
+#info p.pj-unknown{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
+#trace .tr-line{pointer-events:none;vector-effect:non-scaling-stroke;stroke-width:1.6px}
+.pinsrc{font-size:11.5px;color:var(--dim);margin:0 0 6px;overflow-wrap:anywhere}
+details.pinlist{margin:8px 0}
+details.pinlist summary{cursor:pointer;font-size:13.5px;padding:4px 0}
+#info th{text-align:left;font:500 12px var(--f-mono);color:var(--dim);padding:2px 8px 4px 0}
+#info td.pn{font-family:var(--f-mono);white-space:nowrap;color:var(--ink)}
+/* Unconfirmed pins: dashed outline and a "?" so it does not rely on colour */
+.pinp .unsure-ring{fill:none;stroke:#e8e6df;stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}
+.legend i.unsure-key{width:14px;height:10px;border:1.5px dashed var(--ink);border-radius:2px;background:transparent;box-shadow:none}
+.pindetail .unsure-note{font-weight:600;color:var(--ink)}
+#info td.unsure-cell{font-family:var(--f-mono);font-weight:600;color:var(--amber);text-align:center}
+.tocheck{margin:0 0 10px}
+button.linkish{background:none;border:0;padding:2px 0;color:var(--amber);font:500 13.5px var(--f-body);text-decoration:underline;text-underline-offset:3px}
+button.linkish:hover{background:none;color:#ffd07a}
+/* "To confirm on a real board" card */
+#checkcard .intro{max-width:80ch;margin:0 0 10px}
+#chk-progress{font:500 13px var(--f-mono);color:var(--amber);margin:0 0 10px}
+.chk{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 10px;background:#1c1f23}
+.chk.ok{border-left-color:var(--good)}
+.chk.diff{border-left-color:var(--bad)}
+.chk-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px}
+button.chk-title{background:none;border:0;padding:2px 0;font:600 15px var(--f-body);color:var(--ink);text-align:left;text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:3px}
+button.chk-title:hover{background:none;color:var(--amber)}
+.chk-tag{font:500 12px var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--dim)}
+.chk-meta{font:400 12px var(--f-mono);color:var(--dim)}
+.chk dl{margin:0 0 8px;font-size:13.5px}
+.chk-opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px}
+.chk label.opt{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer}
+.chk input[type="radio"]{accent-color:var(--amber);width:16px;height:16px;margin:0}
+.chk-note-label{display:block;font-size:12px;color:var(--dim);margin:0 0 2px}
+.chk input[type="text"],textarea.chk-out{font:400 13px var(--f-body);color:var(--ink);background:#14161a;border:1px solid var(--line);border-radius:4px;padding:6px 8px;width:100%}
+.chk input[type="text"]{max-width:60ch}
+textarea.chk-out{display:block;margin-top:10px;min-height:200px;font:400 12px var(--f-mono)}
+textarea.chk-out[hidden]{display:none}
+.chk input:focus-visible,textarea.chk-out:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#chk-msg{margin:0}
+/* Chip notes pop-up. It floats over the right edge of the board (from the top of the board down, so the controls above stay clear), and the board stays clickable behind it. */
+.boardarea{position:relative}
+#infopanel{position:absolute;top:0;right:0;width:400px;max-width:100%;pointer-events:none;z-index:5}
+#infopanel.left{right:auto;left:0}
+#infopanel[hidden]{display:none}
+.infobox{margin:10px;pointer-events:auto;display:flex;flex-direction:column;max-height:min(calc(100vh - 40px),760px);background:var(--panel);border:1px solid var(--alu);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.infobox:focus{outline:none}
+.infobox:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.infobar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.infobar strong{flex:1;min-width:0;font:600 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--alu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#info{position:relative;overflow:auto;padding:12px 14px 14px;flex:1;min-height:0}
+/* Leg colour and zoom controls, the readout under the board */
+.legbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
+.legbar .lbl{font:500 12px var(--f-mono);color:var(--dim)}
+.legbar .gap{width:14px}
+.legbar button.zb{min-width:34px;font-weight:600}
+#zoomread{font:500 12px var(--f-mono);color:var(--amber);min-width:5ch}
+#legnote{font-size:13px;color:var(--dim);margin:6px 2px 0;max-width:90ch}
+#pinreadout{font:500 12.5px/1.45 var(--f-mono);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;padding:6px 10px;margin:8px 0 0;min-height:3em;overflow-wrap:anywhere}
+#pinreadout.hint{color:var(--dim);border-left-color:var(--line)}
+/* Legs. Colour comes from one custom property, --lc, set by a class: t-* is the signal type, s-* is a live state or a supply. */
+.t-gnd{--lc:#8a929b}.t-clock{--lc:#ffffff}.t-addr{--lc:#6fdc6f}.t-data{--lc:#b38cff}.t-ctrl{--lc:#ff8fb8}.t-io{--lc:#ffa94d}.t-nc{--lc:#3a4047}.t-sup{--lc:#e8c07a}.t-p5{--lc:#ff5a4f}.t-p12{--lc:#ffe45e}.t-m5{--lc:#5ec8ff}.t-none{--lc:#6b727a}
+.x-a{--lc:#3fbf6f}.x-d{--lc:#ff4b2b}.x-u{--lc:#b9ad6a}.x-n{--lc:#4a5058}
+.s-H{--lc:#ff5a4f}.s-L{--lc:#3d8bff}.s-P{--lc:#ffd400}.s-Z{--lc:#aab1b8}.s-N{--lc:#555b63}
+.s-p5{--lc:#ff5a4f}.s-p12{--lc:#ff9d2e}.s-m5{--lc:#b56bff}.s-gnd{--lc:#2f6fe0}
+g.leg{cursor:pointer}
+g.leg .hit{fill:transparent;stroke:none}
+g.leg .pad{fill:var(--lc,#6b727a);stroke:#0b0c0d;stroke-width:.5px;vector-effect:non-scaling-stroke}
+g.leg:hover .pad{stroke:#fff;stroke-width:1.4px}
+g.leg:focus{outline:none}
+g.leg:focus-visible .pad{stroke:var(--amber);stroke-width:2.2px}
+g.leg.unsure .pad{stroke:#e8e6df;stroke-width:1.2px;stroke-dasharray:3 2}
+g.leg.sup .pad{stroke:#fff;stroke-width:1px}
+g.leg.s-Z .pad{fill:#14161a;stroke:var(--lc);stroke-width:1.5px}
+g.leg.s-N .pad{opacity:.6}
+g.leg.s-off{opacity:.35}
+g.leg.x-d .pad{stroke:#fff;stroke-width:2.6px;stroke-dasharray:none}
+g.leg.x-n{opacity:.7}
+g.leg text{pointer-events:none;fill:#f6f3ea;stroke:#0b0c0d;stroke-width:.55px;paint-order:stroke;stroke-linejoin:round;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.pinp .leg.live{fill:var(--lc)}
+.pinp .leg.live.s-Z{fill:#14161a;stroke:var(--lc);stroke-width:2px}
+.pinp .leg.live.s-N{opacity:.6}
+.pinp .leg.live.s-off{opacity:.35}
+.pinp .leg.xc{fill:var(--lc)}
+.pinp .leg.xc.x-d{stroke:#fff;stroke-width:3px}
+.pinp .leg.xc.x-n{opacity:.7}
+.legend i.s-H,.legend i.s-L,.legend i.s-P,.legend i.s-N,.legend i.s-p5,.legend i.s-p12,.legend i.s-m5,.legend i.s-gnd{background:var(--lc)}
+.legend i.x-a,.legend i.x-d,.legend i.x-u,.legend i.x-n{background:var(--lc)}
+.legend i.x-d{box-shadow:0 0 0 2px #fff}
+.legend i.s-Z{background:#14161a;border:2px solid var(--lc);width:11px;height:11px}
+/* Detail by zoom: z1 pads only, z2 pin numbers, z3 pin names and bigger chip labels */
+svg#board .pn,svg#board .pname,svg#board .tr-label{display:none}
+svg#board.z2 .pn,svg#board.z3 .pn,svg#board.z3 .pname,svg#board.z2 .tr-label,svg#board.z3 .tr-label{display:inline}
+svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* bigger, but behind the pin names */
+/* Trace: rings round the picked leg and the legs it joins */
+#trace .tr-ring{fill:none;stroke:#ffb53d;stroke-width:1.6px;vector-effect:non-scaling-stroke;pointer-events:none}
+#trace .tr-ring.origin{stroke:#fff;stroke-width:2.2px}
+#trace .tr-ring.light{stroke-width:1.1px;opacity:.55}
+#trace .tr-ring.amb{opacity:.45}
+#trace .tr-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:3.6px;fill:#ffe2ab;stroke:#0b0c0d;stroke-width:.8px;paint-order:stroke;pointer-events:none}
+@media (prefers-reduced-motion:reduce){g.leg,g.leg .pad{transition:none}}
+@media (min-width:901px){                            /* the readout and notes under the board keep clear of the pop-up */
+  #boardcard.dockr #pinreadout,#boardcard.dockr #raillegend,#boardcard.dockr>.note{margin-right:410px}
+  #boardcard.dockl #pinreadout,#boardcard.dockl #raillegend,#boardcard.dockl>.note{margin-left:410px}
+}
+@media (max-width:900px){
+  .stage,.lower{grid-template-columns:1fr}
+  #infopanel,#infopanel.left{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:60vh}
+  .infobox{position:static;margin:0;height:100%;max-height:none;border-radius:10px 10px 0 0}
+  #infomove{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>TI-99/4A Motherboard Explorer</h1>
+  <p>A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails to see which supply each chip needs and where to probe. Chips glow when the processor uses them.</p>
+</header>
+
+<div class="stage">
+  <div class="boardcol">
+  <section class="card boardcard" id="boardcard" aria-label="Motherboard">
+    <div class="nets" id="nets"><span class="lbl">Show wires:</span></div>
+    <div class="photobar" id="photobar">
+      <button id="photobtn" aria-pressed="true">Board photo</button>
+      <span class="row" id="sidebar" role="group" aria-label="Which side of the board to show">
+        <button id="sidetop" aria-pressed="true">Top side</button>
+        <button id="sideunder" aria-pressed="false">Underside</button>
+      </span>
+      <label for="seethru">See-through chips</label>
+      <input type="range" id="seethru" min="0" max="100" step="1" value="60" aria-valuetext="60 percent">
+      <output id="seethruval" for="seethru">60%</output>
+      <span id="photonote" role="status"></span>
+    </div>
+    <p class="note" id="undernote" hidden></p>
+    <div class="legbar" id="legbar">
+      <span class="lbl" id="leglbl">Leg colours:</span>
+      <span class="row" role="group" aria-labelledby="leglbl">
+        <button id="legmode-type" aria-pressed="true">Signal type</button>
+        <button id="legmode-live" aria-pressed="false">Live</button>
+        <button id="legmode-check" aria-pressed="false" hidden>Drawings compared</button>
+      </span>
+      <span class="gap"></span>
+      <span class="lbl" id="zoomlbl">Zoom:</span>
+      <span class="row" role="group" aria-labelledby="zoomlbl">
+        <button id="zoomout" class="zb" aria-label="Zoom out">-</button>
+        <button id="zoomin" class="zb" aria-label="Zoom in">+</button>
+        <button id="zoomfit">Fit board</button>
+        <button id="zoomchip" disabled>Zoom to chip</button>
+      </span>
+      <output id="zoomread" aria-label="Zoom level">1x</output>
+    </div>
+    <div class="legend" id="leglegend"></div>
+    <p id="legnote">Grey legs are not worked out by the simulation yet. Live colours follow the processor's own pins and everything wired straight to them.</p>
+    <div class="boardarea" id="boardarea">
+      <div class="boardscroll"><svg id="board" viewBox="0 0 1000 410" role="group" tabindex="0" aria-label="Diagram of the TI-99/4A motherboard. Plus and minus zoom, the arrow keys move the view, 0 fits the whole board."></svg></div>
+      <div id="infopanel" role="dialog" aria-modal="false" aria-labelledby="infotitle" hidden>
+        <div class="infobox" id="infobox" tabindex="-1">
+          <div class="infobar">
+            <strong id="infotitle">Part details</strong>
+            <button id="infomove" aria-label="Move this panel to the left side">Move</button>
+            <button id="infoclose">Close</button>
+          </div>
+          <div id="info" aria-live="off"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pinreadout" class="hint" aria-live="polite">Hover over a leg on the board, or pick one, to see what it is joined to.</div>
+    <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
+    <p class="note" id="legsnote">Every leg is drawn at the standard 0.1 inch spacing, with the rows of legs the standard distance apart for the chip size, so pads usually sit just outside the drawn body. Which end of each chip is pin 1 was read by eye from the photo. Four chips could not be read (the TMS9901, the cassette amplifier and the two cassette motor switches), so their legs have dashed outlines and a "?".</p>
+    <p class="note" id="xcnote" hidden></p>
+    <p class="note">The photo underneath is the owner's own board, number 1039026-5, a UK (PAL) console. The photo has been straightened (corrected for the angle it was taken at) so the chips sit square, and the outlines were lined up with it by measuring against the chip edges, so a chip can still sit a unit or so off. That board has no printed part numbers, so the U numbers come from the schematic redraw, and where several chips of one type share a number range the card says so. The small logic chips are drawn for reference and cannot be pulled. The thin grey strips are bus bars. Which ROM is U610, and which video RAM chip holds which bit, come from two drawings that agree with each other; neither has been checked on this board.</p>
+  </section>
+  </div>
+  <div class="rightcol">
+    <section class="card" id="tvcard">
+      <h2>Test TV</h2>
+      <div class="tv" id="tvbox" tabindex="0" aria-label="TV screen. Click here, then type on your keyboard.">
+        <canvas id="tv" width="320" height="240"></canvas>
+        <div class="msg" id="tvmsg">
+          <b>No ROMs loaded</b>
+          <span>Choose <code>ti99_4a.zip</code> from your MAME <code>roms</code> folder, or drop it here. The files stay in your browser.</span>
+          <button class="primary" id="loadbtn">Load console ROMs</button>
+        </div>
+      </div>
+      <input type="file" id="romfile" multiple hidden>
+      <div class="checks" id="checks"></div>
+      <p id="why"></p>
+      <div class="row">
+        <button id="power" disabled>Switch on</button>
+        <label for="speed" class="note" style="margin:0">Speed</label>
+        <select id="speed"><option value="1">Full</option><option value="0.1">1/10</option><option value="0.01">1/100</option><option value="0.0005">Crawl</option></select>
+        <button id="sound" aria-pressed="false">Sound</button>
+        <button id="fixall">Mend everything</button>
+      </div>
+      <p class="note">Click the screen, then type. Alt is FCTN. Backspace and the arrow keys work.</p>
+    </section>
+    <section class="card" id="scopecard" aria-label="Scope">
+      <h2>Scope</h2>
+    </section>
+  </div>
+</div>
+
+<div class="lower">
+  <section class="card">
+    <h2>Walkthroughs</h2>
+    <div class="row" id="scens"></div>
+    <div id="stepbox"></div>
+    <div class="row">
+      <button id="prev">Back</button>
+      <button id="next" class="primary">Next step</button>
+      <button id="stop">Close walkthrough</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Memory map</h2>
+    <div class="map" id="map"></div>
+    <div class="mapaddr"><span>&gt;0000</span><span>&gt;4000</span><span>&gt;8000</span><span>&gt;C000</span><span>&gt;FFFF</span></div>
+    <p id="mapnote">Click a block to see which chip answers at that address. Green blocks are inside the console. Brown blocks need something plugged in.</p>
+  </section>
+</div>
+
+<section class="card" id="checkcard" aria-label="To confirm on a real board"></section>
+
+<footer>
+  <p><b>What is real here.</b> The processor is a full TMS9900 emulator running your own ROM and GROM files. The video chip, GROMs, sound chip and TMS9901 are modelled as whole chips. When you pull a chip, the result is worked out by running the machine without it.</p>
+  <p><b>What is simplified.</b> Buses are treated as whole groups of wires, so you cannot lift a single pin. An empty socket reads as all ones. Timing is approximate. Sound plays the three tone channels only.</p>
+  <p><b>Pin numbers.</b> Rows marked SAMS were checked against the text of the 1984 SAMS Computerfacts for the TI-99/4A, read from a machine-scanned copy, so a digit could still be misread. Unmarked rows are from the standard chip datasheets as recalled. Confirm a pin before you put a probe on it. The Pinout diagrams use the sources named under each one. A pin drawn with a dashed outline and a "?" has not been confirmed. The list at the bottom, "To confirm on a real board", says how to check each one on your own console.</p>
+  <p>Chip numbers follow Rob Krenicki's KiCad redraw of the console schematic (based on HackMac's, CC BY-SA 3.0), which its author says may still contain errors. Chip positions were first read from Michael Zapf's photo of a TI-99/4A mainboard on Ninerpedia, then lined up with a straightened photo of the owner's own board. Addresses and power-up order come from TI's console technical data and Thierry Nouspikel's TI-99/4A Tech Pages.</p>
+</footer>
+</div>
+
+<script src="core.js"></script>
+<script src="pins.js"></script>
+<script src="nets.js"></script>
+<script src="crosscheck.js"></script>
+<script>
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const ti=new TI99();
+
+/* ---------- Parts on the board ---------- */
+const VR=[60.7,96.2,131.5,167.2,202.8,238.2,273.6,309.6].map(x=>[x,215.1]);
+/* Small logic chips that used to be dim, unlabelled boxes. They are drawn and clickable but have no `pull`, so the simulation ignores them. */
+const JOB_TIMING="Runs part of the timing of the 16-bit to 8-bit converter: it helps decide when each half of a word goes through and when the processor must wait. Several of these chips are also used by the decoding and port logic.";
+const JOB_DECODE="Helps the address decoders pick the right chip.";
+const JOB_BUFFER="A buffer: it strengthens signals going to the cartridge port and the side port.";
+function LOGIC_PARTS(){
+  // [id, ref, part marking, on-chip label, pinout key, title, x, y, w, h, pins, what it is, job, position note (only where several chips look alike)]
+  const T=[
+   ["l156","U301","SN74LS156N","LS156","SN74LS156","Keyboard column picker",348.2,216,22.6,47.8,16,"Four-in-one decoder chip.","Picks one column of the keyboard for the TMS9901.",""],
+   ["l04a","U602 or U604","SN74LS04N","LS04","SN74LS04","Inverters",438.4,144.8,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_TIMING,"Left of the processor, inner column, top row"],
+   ["l04b","U602 or U604","SN74LS04N","LS04","SN74LS04","Inverters",406.8,198.8,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_TIMING,"Left of the processor, outer column, middle row"],
+   ["l32a","U605","SN74LS32N","LS32","SN74LS32","Logic gates (OR)",438.4,198.8,14.8,47.9,14,"Four OR gates.",JOB_TIMING,""],
+   ["l00a","U603, U606 or U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",406.3,251.1,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Left of the processor, outer column, bottom row"],
+   ["l00b","U603, U606 or U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",438.6,251.2,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Left of the processor, inner column, bottom row"],
+   ["l00c","U603, U606 or U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",484.5,264.8,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Below the processor, leftmost of the three"],
+   ["l74","U607","SN74LS74AN","LS74","SN74LS74","Flip-flops",518,263.7,14.8,47.9,14,"Two flip-flops: each one remembers a single bit.",JOB_TIMING,""],
+   ["l194","U613","SN74LS194AN","LS194","SN74LS194","Shift register",549,260.2,14.8,49,16,"A 4-bit shift register.",JOB_TIMING,""],
+   ["l367a","U503 or U509","SN74LS367AN","LS367","SN74LS367","Buffer",842.2,209.4,15.8,49.3,16,"Six one-way buffers with switch-off outputs.",JOB_BUFFER,"Right side, upper"],
+   ["l367b","U503 or U509","SN74LS367AN","LS367","SN74LS367","Buffer",839.2,268.4,15.8,49.3,16,"Six one-way buffers with switch-off outputs.",JOB_BUFFER,"Right side, lower"],
+   ["l03","U506","SN74LS03N","LS03","SN74LS03","Logic gates (NAND)",872.8,296.8,14.8,47.9,14,"Four NAND gates whose outputs can only pull low.",JOB_DECODE,""],
+   ["l04c","U508","SN74LS04N","LS04","SN74LS04","Inverters",903.4,296.9,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_DECODE,""],
+   ["l32b","U507","SN74LS32N","LS32","SN74LS32","Logic gates (OR)",798.3,325.3,49.9,18.2,14,"Four OR gates. This chip lies on its side.",JOB_DECODE,""],
+   ["l244","U510","SN74LS244N","LS244","SN74LS244","Buffer",895.7,163,17.8,63.8,20,"Eight one-way buffers in two groups of four.",JOB_BUFFER,""]
+  ];
+  const out=T.map(t=>{
+    const multi=/ or |,/.test(t[1]);
+    const f=[["Chip",t[3].replace("LS","74LS")+", "+t[10]+" pins"],["What is inside",t[11]],["Job",t[12]===JOB_TIMING?"Converter timing, plus some decoding and port logic":t[12]]];
+    if(t[13])f.push(["Where on the board",t[13]]);
+    if(multi)f.push(["Which U number","Not known. The board has no printed part numbers, so this is one of: "+t[1]+"."]);
+    f.push(["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]);
+    return {id:t[0],ref:t[1],part:t[2],title:t[5],x:t[6],y:t[7],w:t[8],h:t[9],v:t[9]>t[8]?1:0,chip:t[3],pins:t[10],kind:"chip",pos:t[13],pinkey:t[4],
+      what:t[12]===JOB_TIMING?"A small logic chip. "+t[12]:t[12],facts:f};
+  });
+  out.push(
+   {id:"op",ref:"U400",part:"RC4558P",title:"Cassette input amplifier",x:751.2,y:108,w:17.1,h:22.6,v:1,chip:"RC4558",pins:8,kind:"chip",nolabel:1,pinkey:"RC4558",
+    what:"An amplifier that cleans up the sound coming in from the cassette recorder.",
+    facts:[["Chip","RC4558 dual op-amp, 8 pins. A very small box on the drawing."],["Job","Amplifies and cleans up the tape signal on its way in"],["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]]},
+   {id:"til1",ref:"U401 or U402",part:"TIL119",title:"Cassette motor switch",x:816.7,y:110.9,w:21.3,h:21.7,v:0,chip:"TIL119",pins:6,kind:"chip",nolabel:1,pinkey:"TIL119",pos:"Left of the pair",
+    what:"A switch that turns one of the two cassette recorder motors on and off, keeping the recorder electrically separate from the console.",
+    facts:[["Chip","TIL119 opto-isolator, 6 pins. A very small box on the drawing."],["Job","Switches a cassette recorder motor on and off, with no electrical connection between the recorder and the console"],["Which U number","Not known which of these two is U401 and which is U402."],["Where on the board","Left of the pair"],["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]]},
+   {id:"til2",ref:"U401 or U402",part:"TIL119",title:"Cassette motor switch",x:844.5,y:103.6,w:20.4,h:22.7,v:0,chip:"TIL119",pins:6,kind:"chip",nolabel:1,pinkey:"TIL119",pos:"Right of the pair",
+    what:"A switch that turns one of the two cassette recorder motors on and off, keeping the recorder electrically separate from the console.",
+    facts:[["Chip","TIL119 opto-isolator, 6 pins. A very small box on the drawing."],["Job","Switches a cassette recorder motor on and off, with no electrical connection between the recorder and the console"],["Which U number","Not known which of these two is U401 and which is U402."],["Where on the board","Right of the pair"],["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]]}
+  );
+  return out;
+}
+/* Bus bars: metal strips standing on the top side. Each rect is [x, y, width, height, turn], where turn is an optional angle in degrees about the rect's centre (the strips are straight in the straightened photo, so none of them uses it now). */
+const BARS={id:"bars",ref:"6 strips",part:"Metal strips",title:"Bus bars",kind:"bar",
+  rects:[[45.8,211.6,343,3],[54.2,265.8,274.6,3],[392.7,72.9,3.9,236.8],[457.7,113.9,3.7,147.7],[459.4,160,288.6,4.1],[404.5,317.5,379.3,6.1]],
+  what:"Thin metal strips standing on the top side of the board. They carry power across the board, because the board has only two copper layers. Which supply each strip carries has not been confirmed yet.",
+  facts:[["Strips drawn","Six"],["Why they are there","The board has only two copper layers, so there is not enough room to run every supply in copper alone"],["Which supply","Not confirmed yet. See the checklist at the bottom."]]};
+const PARTS=[
+ {id:"cpu",ref:"U600",part:"TMS9900",title:"Processor (CPU)",x:479.9,y:171.1,w:205.8,h:47.2,pins:64,kind:"chip",pull:1,
+  what:"The brain. It reads instructions from memory one at a time and tells every other chip what to do.",
+  facts:[["Speed","3 MHz"],["Size","64 pins, the biggest chip on the board"],["Wires","16 data lines and 15 address lines. It works in 16-bit words."],["Power","Needs +5 V, -5 V and +12 V"]],
+  dead:"Nothing runs. Putting it back restarts the console."},
+ {id:"clk",ref:"U601",part:"TIM9904",title:"Clock driver",x:579.8,y:246.4,w:17.9,h:62.7,v:1,chip:"TIM9904",pins:20,kind:"chip",pull:1,
+  what:"Turns the crystal's beat into the four overlapping 12-volt ticks that step the processor along.",
+  facts:[["Output","Four clock phases at 3 MHz"],["Also feeds","A tick for the TMS9901"]],
+  dead:"The processor gets no ticks and freezes where it is."},
+ {id:"x12",ref:"Y600",part:"Crystal",title:"Processor crystal",x:606.8,y:275.8,w:28.2,h:15.5,kind:"xtal",pull:1,label:"Y600",
+  what:"A slice of quartz that vibrates at a fixed rate. It is the metronome for the processor.",
+  facts:[["Position","Confirmed on the owner's board: a silver can next to the clock driver"],["Check","SAMS says to expect 12.00 MHz at pin 1 of the clock driver"],["Result","A 3 MHz processor clock"]],
+  dead:"No ticks for the processor. It freezes where it is."},
+ {id:"romh",ref:"U610",part:"TMS4732 (4K ROM)",title:"Console ROM, high bytes",x:692.9,y:187.1,w:82.4,h:34.5,pins:24,kind:"chip",pull:1,chip:"ROM",
+  what:"Half of the built-in machine code: the start-up code, keyboard scan, interrupt routine and the interpreter that runs GROM programs. This chip holds the top byte of every word.",
+  facts:[["Address",">0000 to >1FFF, shared with U611"],["Speed","Full speed, no waiting"],["Position","The two ROM chips are in their real places, but which one is U610 is a guess"],["Markings","The markings vary between boards. This is the chip lying down. On the owner's board it is marked CD3226A-NL. On the reference photo it was marked CD3226."]],
+  dead:"Every instruction has its top half missing, so the processor runs nonsense."},
+ {id:"roml",ref:"U611",part:"TMS4732 (4K ROM)",title:"Console ROM, low bytes",x:681.4,y:232,w:35.3,h:82.6,v:1,pins:24,kind:"chip",pull:1,chip:"ROM",
+  what:"The other half of the console ROM. This chip holds the bottom byte of every word.",
+  facts:[["Address",">0000 to >1FFF, shared with U610"],["Speed","Full speed, no waiting"],["Markings","The markings vary between boards. This is the upright chip. On the owner's board it is marked 1501392-27. On the reference photo it was marked CD3227A."]],
+  dead:"Every instruction has its bottom half missing, so the processor runs nonsense."},
+ {id:"ram",ref:"U608 U609",part:"2 x MCM6810",title:"Scratchpad RAM",x:733.6,y:233,w:37.3,h:82.4,v:1,chip:"MCM6810",pins:24,kind:"chip",pull:1,rects:[[733.6,233],[786.7,233]],
+  what:"The only fast memory the processor has inside the console. Just 256 bytes. The processor keeps its working registers here.",
+  facts:[["Address",">8300 to >83FF (repeated from >8000)"],["Size","128 bytes per chip"],["Speed","Full 16-bit speed, which is why fast code keeps its variables here"]],
+  dead:"The processor has nowhere to keep its registers and loses its way at once."},
+ {id:"mux",ref:"U614 U615 U616",part:"74LS245 / 373 / 244",title:"16-bit to 8-bit converter",x:468.6,y:83.6,w:18.8,h:61.7,v:1,pins:20,kind:"chip",pull:1,rects:[[468.6,83.6],[506.9,84.4],[539.5,83.2]],labels:["74LS245","74LS373","74LS244"],
+  what:"The processor talks in 16-bit words, but most of the machine has only 8 data wires. These chips split each word into two bytes and send them one after the other.",
+  facts:[["Used by","Video, sound, GROMs, cartridges and the side port"],["Cost","The processor has to wait while the two halves go through, so this memory is much slower"],["Not used by","Console ROM and scratchpad RAM"]],
+  dead:"The processor still runs its ROM but cannot reach video, sound or the GROMs."},
+ {id:"dec",ref:"U504 U505",part:"2 x 74LS138",title:"Address decoders",x:871.8,y:235.6,w:16,h:49,v:1,pins:16,kind:"chip",pull:1,chip:"74LS138",rects:[[871.8,235.6],[906.2,235.6]],
+  what:"Traffic control. They look at the top address lines and switch on the one chip that lives at that address.",
+  facts:[["First decoder","Splits memory into eight 8K blocks"],["Second decoder","Splits the >8000 block into 1K slots for RAM, sound, video, speech and GROM"]],
+  dead:"No chip is ever switched on, so the processor reads nothing but ones."},
+ {id:"vdp",ref:"U100",part:"TMS9929A (TMS9918A in US consoles)",title:"Video chip (VDP)",x:227.4,y:48.8,w:35.8,h:130.2,v:1,chip:"TMS9929A",pins:40,kind:"chip",pull:1,
+  what:"Draws the picture. It has its own 16K of memory and builds the screen, characters and sprites by itself.",
+  facts:[["Address","Read >8800, write >8C00"],["On this board","The TMS9929A, the PAL version used in UK consoles"],["Interrupt","Pulses once per frame"],["Also feeds","The clock for the GROMs and the sound chip"]],
+  dead:"No picture. The GROMs and sound chip also lose their clock, so the processor gets stuck waiting for them."},
+ {id:"x10",ref:"Y100",part:"10.7 MHz crystal",title:"Video crystal",x:179.2,y:156.2,w:36.6,h:11.9,kind:"xtal",pull:1,label:"10.7 MHz",
+  what:"The metronome for the video chip. Every screen timing is counted from it.",
+  facts:[["Position","Confirmed on the owner's board: a silver can between the video chip and its adjusting coil"],["Divided by 3","Gives the 3.58 MHz clock for the sound chip"],["Divided by 24","Gives the slow clock for the GROMs"]],
+  dead:"The video chip stops, and it takes the GROM and sound clocks with it."}
+].concat(VR.map((r,i)=>({id:"v"+i,ref:"One of U102 to U109",part:"TMS4116",title:"Video RAM, bit "+i,x:r[0],y:r[1],w:17,h:50,v:1,pins:16,kind:"chip",pull:1,
+  what:"One of eight chips that make up the video chip's 16K of memory. Each chip holds a single bit of every byte, so all eight are needed.",
+  facts:[["Reached","Only through the video chip. The processor cannot see it directly."],["Power","Needs +12 V, +5 V and -5 V"],["Make","On the owner's board these are Mostek MK4116N-2"],["Which chip is which bit","Not checked against the schematic yet. The order here is a guess."]],
+  dead:"Bit "+i+" of every video byte reads as 1. Characters, colours and positions that need a 0 there come out wrong."})),[
+ {id:"s9901",ref:"U300",part:"TMS9901",title:"Input and output chip",x:335.1,y:55.3,w:35.8,h:130.4,v:1,pins:40,kind:"chip",pull:1,
+  what:"The processor's hands and ears. It reads the keyboard and joysticks, runs the cassette recorder and passes interrupts to the processor.",
+  facts:[["Make","On the owner's board this is an AMI S9901P, a second-source copy of the TMS9901"],["Talks by","CRU, a one-bit-at-a-time link, not the data bus"],["Keyboard","Picks one column of keys through a small helper chip (U301), then reads eight row wires"],["Interrupts","Collects the video chip's frame pulse and the side port's request"]],
+  dead:"The keyboard cannot be read and the frame interrupt never reaches the processor."},
+ {id:"g0",ref:"U500",part:"CD2155",title:"GROM 0",x:574.1,y:95.2,w:22.7,h:50.8,v:1,pins:16,kind:"chip",pull:1,
+  what:"Holds the start-up program, the title screen and the character shapes. GROMs are slow, cheap memory chips that keep their own place counter.",
+  facts:[["Address","Read >9800, write >9C00"],["Size","6K"],["Read how","One byte at a time, through the interpreter in the console ROM"]],
+  dead:"The start-up program is missing, so the interpreter runs on empty bytes."},
+ {id:"g1",ref:"U501",part:"CD2156",title:"GROM 1",x:608.6,y:95.2,w:22.7,h:50.8,v:1,pins:16,kind:"chip",pull:1,
+  what:"First half of TI BASIC.",facts:[["Address","Read >9800, write >9C00"],["Size","6K"]],
+  dead:"The title screen still appears. TI BASIC has its first half missing."},
+ {id:"g2",ref:"U502",part:"CD2157",title:"GROM 2",x:642.4,y:95.2,w:22.7,h:50.8,v:1,pins:16,kind:"chip",pull:1,
+  what:"Second half of TI BASIC.",facts:[["Address","Read >9800, write >9C00"],["Size","6K"]],
+  dead:"The title screen still appears. TI BASIC has its second half missing."},
+ {id:"snd",ref:"U511",part:"TMS9919 (SN76489 type)",title:"Sound chip",x:673.6,y:95.2,w:22.7,h:50.8,v:1,pins:16,kind:"chip",pull:1,chip:"SN94624",
+  what:"Makes three tones and one noise channel at once. You write a byte to it and it keeps playing until told otherwise.",
+  facts:[["Address","Write only, at >8400"],["Clock","3.58 MHz, supplied by the video chip"],["Output","Goes to the TV through the video socket"]],
+  dead:"Everything works but there is no sound."},
+ {id:"pwr",ref:"J1",part:"4 wires",title:"Power in",x:548.4,y:356.5,w:45,h:26.7,kind:"port",
+  what:"Brings three voltages from the power supply board inside the console.",facts:[["Voltages","+5 V, +12 V and -5 V, plus ground"],["How it connects","The four power wires are soldered straight to the board edge. There is no plug on the board itself."],["Who needs all three","The processor and the video RAM"]]},
+ {id:"cass",ref:"J400",part:"9-pin D",title:"Cassette socket",x:871,y:4.1,w:75.8,h:63.1,kind:"port",
+  what:"Saves and loads programs as sound on tape.",facts:[["Run by","The TMS9901"],["Signals","Sound out, sound in and motor on/off for two recorders"]]},
+ {id:"vid",ref:"J201",part:"DIN",title:"Video and sound out",x:37.7,y:15.6,w:76.5,h:54,kind:"port",
+  what:"Sends the picture and the sound out to the modulator box and on to the TV.",facts:[["US consoles","5-pin socket"],["UK consoles","6-pin socket feeding a PAL modulator"]]},
+ {id:"joy",ref:"J300",part:"9-pin D",title:"Joystick socket",x:12.5,y:297.3,w:65,h:76.3,kind:"port",
+  what:"Both joysticks share this one socket. They are read as if they were two more columns of keys.",facts:[["Run by","The TMS9901"],["Known quirk","Alpha Lock down stops joystick up from working"]]},
+ {id:"kbd",ref:"J100",part:"15 pins",title:"Keyboard connector",x:229.4,y:360.8,w:99,h:11.1,kind:"port",
+  what:"The 48 keys are wired as a grid. The console picks one column and sees which rows are pressed.",facts:[["Run by","The TMS9901 and its column-picker chip (U301, a 74LS156)"],["Grid","6 columns by 8 rows"]]},
+ {id:"cart",ref:"J500",part:"36 pins",title:"Cartridge port",x:757.2,y:143.9,w:138.4,h:25.8,kind:"port",
+  what:"Where modules plug in. A cartridge can hold GROMs, ordinary ROM, or both.",facts:[["Cartridge ROM",">6000 to >7FFF"],["Cartridge GROM","Shares the GROM address with the console GROMs"],["Data","8-bit, so it goes through the converter"]]},
+ {id:"side",ref:"J501",part:"44 pins",title:"Side port",x:952.8,y:127.2,w:19.6,h:147.2,kind:"port",
+  what:"The expansion connector on the right-hand side. Speech, extra memory and disk systems plug in here.",facts:[["Carries","Address lines, 8-bit data, CRU, an interrupt request and sound in"],["Memory it adds",">2000 to >5FFF and >A000 to >FFFF"]]}
+],LOGIC_PARTS(),[BARS]);
+const P={};PARTS.forEach(p=>P[p.id]=p);
+const GROUP={rom:["romh","roml"],vram:["v0","v1","v2","v3","v4","v5","v6","v7"]};
+const expand=list=>list.reduce((a,x)=>a.concat(GROUP[x]||[x]),[]);
+
+/* ---------- Groups of wires ---------- */
+const NETS={
+ addr:{label:"Address lines",col:"#ffb53d",edges:[["cpu","rom"],["cpu","ram"],["cpu","dec"],["cpu","mux"],["cpu","side"],["cpu","cart"]],note:"15 wires that say which memory location the processor wants."},
+ d16:{label:"16-bit data",col:"#5ec8ff",edges:[["cpu","rom"],["cpu","ram"],["cpu","mux"]],note:"The full-width data path. Only the console ROM and scratchpad RAM sit on it directly."},
+ d8:{label:"8-bit data",col:"#c58cff",edges:[["mux","vdp"],["mux","g0"],["mux","g1"],["mux","g2"],["mux","snd"],["mux","cart"],["mux","side"]],note:"The narrow data path after the converter. Everything here is slower."},
+ sel:{label:"Chip select",col:"#ff7fa8",edges:[["dec","rom"],["dec","ram"],["dec","vdp"],["dec","g0"],["dec","snd"],["dec","cart"]],note:"One wire per chip. The decoders pull the right one to wake that chip up."},
+ cru:{label:"CRU (bit I/O)",col:"#8be06e",edges:[["cpu","s9901"],["cpu","side"],["s9901","kbd"],["s9901","joy"],["s9901","cass"]],note:"A separate one-bit link used for keyboard, joysticks, cassette and expansion cards."},
+ clk:{label:"Clocks",col:"#ffffff",edges:[["x12","clk"],["clk","cpu"],["clk","s9901"],["x10","vdp"],["vdp","g0"],["vdp","snd"]],note:"Two crystals. One times the processor, the other times video, GROMs and sound."},
+ irq:{label:"Interrupts",col:"#ff6b4a",edges:[["vdp","s9901"],["side","s9901"],["s9901","cpu"]],note:"The video chip taps the processor on the shoulder once per frame, by way of the TMS9901."},
+ av:{label:"Picture and sound",col:"#ffe45e",edges:[["vram","vdp"],["vdp","vid"],["snd","vid"]],note:"Picture from the video chip and sound from the sound chip leave by the same socket."}
+};
+Object.values(NETS).forEach(n=>{const out=[];n.edges.forEach(e=>expand([e[0]]).forEach(a=>expand([e[1]]).forEach(b=>out.push([a,b]))));n.edges=out;});
+
+/* ---------- Walkthroughs ---------- */
+const SCENS=[
+ {name:"Power on",steps:[
+  {t:"Power arrives. The crystal starts ticking and the clock driver turns it into four pulses for the processor.",c:["pwr","x12","clk","cpu"],n:["clk"]},
+  {t:"The processor resets and reads its first instructions from the console ROM at address >0000.",c:["cpu","rom","dec"],n:["addr","d16"]},
+  {t:"It sets up its working registers in the scratchpad RAM.",c:["cpu","ram","dec"],n:["addr","d16"]},
+  {t:"The ROM starts reading the start-up program from GROM 0. This goes through the 8-bit converter, one byte at a time.",c:["cpu","mux","g0"],n:["d8","sel"]},
+  {t:"The sound chip is told to be quiet.",c:["cpu","mux","snd"],n:["d8"]},
+  {t:"The video chip is set up and its 16K of video RAM is cleared. This takes about a second.",c:["cpu","mux","vdp","vram"],n:["d8","av"]},
+  {t:"The title screen is copied from GROM 0 into video RAM and appears on the TV.",c:["g0","mux","vdp","vram","vid"],n:["d8","av"]},
+  {t:"The sound chip beeps.",c:["snd","vid"],n:["av"]},
+  {t:"The processor now loops, asking the TMS9901 over and over whether a key is down.",c:["cpu","s9901","kbd"],n:["cru"]}
+ ]},
+ {name:"Read console ROM",steps:[
+  {t:"The processor puts an address between >0000 and >1FFF on the address lines.",c:["cpu"],n:["addr"]},
+  {t:"The decoder sees the top three address lines are all zero and switches on both ROM chips.",c:["dec","rom"],n:["sel"]},
+  {t:"One ROM supplies the top byte and the other the bottom byte. The processor gets a full 16-bit word with no waiting.",c:["rom","cpu"],n:["d16"]}
+ ]},
+ {name:"Read a GROM byte",steps:[
+  {t:"The processor asks for address >9800. The decoders switch on the GROMs.",c:["cpu","dec","g0","g1","g2"],n:["addr","sel"]},
+  {t:"Each GROM keeps its own place counter. The one that owns the current place puts a byte on the 8-bit wires, then all of them step the counter on by one.",c:["g0","g1","g2"],n:["d8"]},
+  {t:"The converter passes the byte up to the processor. GROMs are slow, so the processor is held waiting until the byte is ready.",c:["mux","cpu"],n:["d8","d16"]}
+ ]},
+ {name:"Put a character on screen",steps:[
+  {t:"The processor sends two bytes to >8C02 to tell the video chip which video RAM location it wants.",c:["cpu","mux","vdp","dec"],n:["addr","d8","sel"]},
+  {t:"It sends the character code to >8C00. The video chip stores it in video RAM.",c:["cpu","mux","vdp","vram"],n:["d8","av"]},
+  {t:"From then on the video chip reads that byte many times a second and draws the character on the TV with no more help from the processor.",c:["vdp","vram","vid"],n:["av"]}
+ ]},
+ {name:"Press a key",steps:[
+  {t:"Once per frame the video chip sends an interrupt. The TMS9901 passes it to the processor.",c:["vdp","s9901","cpu"],n:["irq"]},
+  {t:"The keyboard routine in ROM tells the TMS9901 which column of keys to switch on.",c:["cpu","rom","s9901"],n:["cru"]},
+  {t:"The TMS9901 reads the eight row wires. A pressed key shows up as one wire pulled low.",c:["s9901","kbd"],n:["cru"]},
+  {t:"The routine turns column and row into a key code and stores it in scratchpad RAM for the running program.",c:["cpu","ram"],n:["addr","d16"]}
+ ]},
+ {name:"Play a tone",steps:[
+  {t:"The processor writes a byte to >8400. The decoders switch on the sound chip.",c:["cpu","dec","mux","snd"],n:["addr","sel","d8"]},
+  {t:"The sound chip counts down from the number it was given, using the 3.58 MHz clock from the video chip, and flips its output each time it reaches zero.",c:["snd","vdp","x10"],n:["clk"]},
+  {t:"The tone goes out through the video socket to the TV speaker and keeps playing until another byte changes it.",c:["snd","vid"],n:["av"]}
+ ]}
+];
+SCENS.forEach(s=>s.steps.forEach(st=>st.c=expand(st.c)));
+
+/* ---------- Memory map ---------- */
+const MAP=[
+ {a:">0000",l:"Console ROM",id:"romh",f:8,k:"used",t:"Console ROM. Start-up code, keyboard scan, interrupt routine and the GROM interpreter."},
+ {a:">2000",l:"Low RAM",id:"side",f:8,k:"out",t:"Empty on a bare console. An expansion memory plugged into the side port fills it."},
+ {a:">4000",l:"Card ROM",id:"side",f:8,k:"out",t:"The control program of whichever expansion card is switched on, such as a disk controller."},
+ {a:">6000",l:"Cart ROM",id:"cart",f:8,k:"out",t:"Machine-code ROM inside a plugged-in cartridge."},
+ {a:">8000",l:"RAM",id:"ram",f:1,k:"used",t:"Scratchpad RAM. The real 256 bytes are at >8300 to >83FF. This is the fast memory."},
+ {a:">8400",l:"Snd",id:"snd",f:1,k:"used",t:"Sound chip. Write only."},
+ {a:">8800",l:"VDP",id:"vdp",f:2,k:"used",t:"Video chip. Read at >8800, write at >8C00."},
+ {a:">9000",l:"Sp",id:"side",f:2,k:"out",t:"Speech synthesizer, if one is plugged into the side port."},
+ {a:">9800",l:"GROM",id:"g0",f:2,k:"used",t:"All GROMs, in the console and in cartridges. Read at >9800, write at >9C00."},
+ {a:">A000",l:"High RAM",id:"side",f:24,k:"out",t:"Empty on a bare console. Expansion memory puts 24K of RAM here."}
+];
+
+/* ---------- Power pins and probe points ---------- */
+const RAILS=[["p5","+5 V","#ff5a4f"],["p12","+12 V","#ffe45e"],["m5","-5 V","#5ec8ff"]];
+const LS14=[["+5 V","pin 14"],["Ground","pin 7"]], LS16=[["+5 V","pin 16"],["Ground","pin 8"]], LS20=[["+5 V","pin 20"],["Ground","pin 10"]];
+const RAM4116={pw:[["+12 V","pin 8"],["+5 V","pin 9"],["-5 V","pin 1"],["Ground","pin 16"]],
+  tp:[["4","Row strobe (RAS)","Pulses all the time while the video chip runs","Scope"],["15","Column strobe (CAS)","Pulses all the time","Scope"],["14","Data out","Busy, changing signal. A flat line on one chip points at that chip.","Scope"],["3","Write","Short low pulses when the processor writes to the screen","Scope"]]};
+const TP={
+ cpu:{pw:[["+5 V","pins 2 and 59. SAMS measured 5.14 V. Pins 33 and 64 are tied to +5 V too."],["+12 V","pin 27. SAMS measured 11.84 V."],["-5 V","pin 1. SAMS measured -5.15 V."],["Ground","pins 26 and 40"]],
+  tp:[["8, 9, 25, 28","Clock phases","Pulses on all four. 3 MHz, swinging between 0 and 12 V.","Probe or scope (SAMS)"],
+      ["10 to 24","Address lines","Busy pulses. Pins 22 and 23 sit idle on the title screen.","Scope (SAMS)"],
+      ["41 to 56","Data lines","Busy pulses","Scope (SAMS)"],
+      ["6","Reset","Low for a moment at switch-on, then stays high","Meter or scope"],
+      ["63","Memory enable","Pulses low all the time. A flat line means the processor is not running.","Scope"],
+      ["62","Ready","Mostly high, dipping low when a slow chip asks it to wait. Stuck low means something is holding the processor.","Scope"],
+      ["32","Interrupt request","Short low pulse once per frame","Scope"]]},
+ clk:{pw:[["+5 V","pin 20"],["Ground","pin 10"],["+12 V","pin 13 (to confirm)"]],
+  tp:[["1","Oscillator","12.00 MHz","Scope or counter (SAMS)"],["12, 11, 8, 9","Clock phases 1 to 4","The four 12 V clock phases, before they reach the processor","Scope (SAMS)"],["14, 15, 7, 6","The same four phases at 5 V","Logic-level copies of the clocks","Scope (SAMS)"]]},
+ x12:{pw:[],tp:[["Either leg","Crystal","A fast sine-like wave. Use a x10 probe, because the probe can stop a crystal.","Scope"]]},
+ x10:{pw:[],tp:[["Either leg","Crystal","10.7 MHz wave. Use a x10 probe.","Scope"]]},
+ romh:{pw:[["+5 V","pin 24"],["Ground","pin 12"]],tp:[["9 to 11, 13 to 17","Data out","Busy signals whenever the processor runs","Scope"]]},
+ roml:{pw:[["+5 V","pin 24"],["Ground","pin 12"]],tp:[["9 to 11, 13 to 17","Data out","Busy signals whenever the processor runs","Scope"]]},
+ ram:{pw:[["+5 V","pin 24"],["Ground","pin 1"]],tp:[["16","Read/write","Pulses low when the processor writes to its registers","Scope"]]},
+ mux:{pw:LS20,tp:[["74LS245 pin 19","Enable","Pulses low whenever the processor uses an 8-bit chip","Scope"]]},
+ dec:{pw:LS16,tp:[["7, 9 to 15","Outputs","Each rests high and pulses low when its block of memory is used. The ROM output should pulse constantly.","Scope"],["4, 5","Enable inputs","Pulse low on every memory cycle","Scope"]]},
+ vdp:{pw:[["+5 V","pin 33"],["Ground","pin 12"]],
+  tp:[["39, 40","Crystal","10.738635 MHz at pin 39. Coil L100 trims it.","Scope or counter (SAMS)"],
+      ["36","Picture out","Video waveform with sync pulses. The same signal should reach pin 4 of the video socket.","Scope (SAMS)"],
+      ["37","GROM clock","About 447 kHz square wave. No clock here stops the GROMs.","Scope"],
+      ["1, 2","RAS and CAS","Pulse all the time, even with no picture","Scope"],["16","Interrupt","Low pulse once per frame after the console has set the chip up","Scope"],
+      ["14, 15","Write and read select","Pulse low when the processor talks to the video chip","Scope"],["13","Mode","Follows address line A14","Scope"]]},
+ s9901:{pw:[["+5 V","pin 40"],["Ground","pin 16"]],
+  tp:[["10","Clock","3 MHz","Probe or scope (SAMS)"],["18","Frame interrupt in","Low pulse once per frame from the video chip","Probe or scope (SAMS)"],["11","Interrupt request out","Low pulse passed on to the processor","Probe or scope (SAMS)"],["5","Chip enable","Bursts of low pulses during each keyboard scan","Probe or scope (SAMS)"],
+      ["6 to 9, 31 to 34","Keyboard lines","Pulses that change when keys are pressed","Scope (SAMS)"],["19, 23","Cassette motor 1 and 2","About 0.02 V when the recorder should be off","Meter (SAMS)"],["30","Cassette in","Tape signal while loading","Scope (SAMS)"],["28","Cassette out","Tape signal while saving","Scope (SAMS)"]]},
+ g0:{pw:[["+5 V","pin 9 (to confirm)"],["-5 V","pin 14 (to confirm)"]],
+  tp:[["Data pins","Data","Activity whenever the console reads GROM, which is most of the time in BASIC","Scope"],
+      ["Swap test","SAMS advice","Blank screen: try GROM 0 (U500). Insert cartridge message after pressing 1: try GROM 1 (U501). No new line on ENTER: try GROM 2 (U502).","SAMS"]]},
+ snd:{pw:[["+5 V","pin 16"],["Ground","pin 8"]],
+  tp:[["7","Sound out","About 0.7 V peak to peak while a tone plays. SAMS uses CALL SOUND(-400,200,2) in a loop.","Scope (SAMS)"],["14","Clock","Steady clock from the video chip","Scope (SAMS)"],["6","Chip enable","Low pulse on each write","Scope"],["5","Write","Low pulse on each write","Scope"]]},
+ pwr:{pw:[["Supplies","+5 V, +12 V and -5 V, plus ground. The order of the four wires is not confirmed, so measure at the processor."]],
+  tp:[["Processor pin 2","+5 V","5.14 V on the SAMS test console","Meter (SAMS)"],["Processor pin 27","+12 V","11.84 V","Meter (SAMS)"],["Processor pin 1","-5 V","-5.15 V","Meter (SAMS)"],
+      ["Modulator lead","Red, yellow, clear wires","11.78 V, 1.95 V and 0.54 V. The clear wire carries 1 V peak to peak video.","Meter and scope (SAMS)"],
+      ["Any rail","Ripple","Should look like a flat line. Wobble or spikes point at the power supply.","Scope"]]}
+};
+TP.g1=TP.g2=TP.g0;
+["l04a","l04b","l32a","l00a","l00b","l00c","l74","l03","l04c","l32b"].forEach(id=>{TP[id]={pw:LS14,tp:[]};});
+["l156","l194","l367a","l367b"].forEach(id=>{TP[id]={pw:LS16,tp:[]};});
+TP.l244={pw:LS20,tp:[]};
+for(let i=0;i<8;i++)TP["v"+i]=RAM4116;
+
+/* ---------- Things to confirm on a real board ---------- */
+// kind: "meter-off" = continuity or resistance with the console unplugged, "look" = read something on the board, "meter-on" = volts with the console running.
+// pins (optional) are pin numbers on that part's pinout. They are drawn as unsure until the item is marked Confirmed.
+const CHECKS=[
+ {id:"grom-power",part:"g0",pins:[9,14],kind:"meter-off",title:"GROM supply pins",
+  why:"The data says +5 V is on pin 9 and -5 V is on pin 14. Both come from one family of sources. TI's own drawing and the redraw agree with each other on this; the board itself is still to be checked.",
+  how:"Console unplugged, meter on continuity. Check GROM 0 pin 9 against processor pin 2 (+5 V). Then check GROM 0 pin 14 against processor pin 1 (-5 V).",
+  expect:"A beep on both."},
+ {id:"clk-12v",part:"clk",pins:[13],kind:"meter-off",title:"Clock driver +12 V pin",
+  why:"The data says pin 13, from a single source.",
+  how:"Console unplugged, meter on continuity. Check clock driver pin 13 against processor pin 27 (+12 V).",
+  expect:"A beep."},
+ {id:"clk-outputs",part:"clk",pins:[8,9,11,12],kind:"meter-off",title:"Clock driver outputs",
+  why:"The four clock outputs (pins 12, 11, 8 and 9) come from a single source for the whole chip. TI's own sheet prints the phase 3 output as pin 3, where the wiring list and the pin table say pin 8; the printed 3 may be a broken 8. To settle it, see which of clock driver pins 3 and 8 reaches processor pin 28 through a small resistor (R602), and whether pin 3 beeps to ground. Write down which pin it is.",
+  how:"Console unplugged, meter on resistance. Each of clock driver pins 12, 11, 8 and 9 should lead to one of processor pins 8, 9, 28 and 25 through a small resistor. Note which goes to which.",
+  expect:"A low reading (tens of ohms or less). Not a dead short and not open."},
+ {id:"ram-selects",part:"ram",pins:[10,11,12,13,14,15],kind:"meter-off",title:"Scratchpad RAM chip-select pins",
+  why:"It is not confirmed which of pins 10 to 15 are active-high (on when high) and which are active-low (on when low).",
+  how:"Console unplugged. Check continuity from each of pins 10 to 15 to pin 24 (+5 V) and to pin 1 (ground).",
+  expect:"For each pin, write down: tied to +5 V, tied to ground, or neither."},
+ {id:"snd-pin9",part:"snd",pins:[9],kind:"meter-off",title:"Sound chip pin 9",
+  why:"Sources for the sister chips disagree. Pin 9 may be unused, or a test input. On this console it may be the sound input from the side port and cassette.",
+  how:"Console unplugged. Check continuity from pin 9 to ground (pin 8) and to +5 V (pin 16).",
+  expect:"Write down: ground, +5 V, or neither."},
+ {id:"rom-which",part:"romh",kind:"meter-off",title:"Which ROM chip is U610",
+  why:"There are no printed part numbers on the board, so the labels on the two ROM chips are a guess. TI's own drawing and the redraw agree with each other on this; the board itself is still to be checked.",
+  how:"Console unplugged, meter on continuity. Check pin 9 of each ROM chip against processor pins 41 to 48 and then 49 to 56. The chip that reaches pins 41 to 48 holds the high bytes (U610).",
+  expect:"Write down which ROM chip (upright or lying down) reaches processor pins 41 to 48."},
+ {id:"vram-bits",part:"v0",kind:"meter-off",title:"Which video RAM chip holds which bit",
+  why:"The order of the eight video RAM chips is a guess, and there are no printed numbers to go by. TI's own drawing and the redraw agree with each other on this; the board itself is still to be checked.",
+  how:"Console unplugged. Count the chips from the end nearest the 74LS156 (the keyboard column picker): that one is chip 1. On the drawing it is the right-hand chip. Check continuity from pin 14 (data out) of each chip to video chip pins 25 to 32.",
+  expect:"For each chip, by its place in the count, write down which video chip pin it reaches."},
+ {id:"pwr-order",part:"pwr",kind:"meter-off",title:"Power wire order",
+  why:"The four power wires are soldered straight to the board edge, and which supply each one carries is not confirmed.",
+  how:"Console unplugged. Hold the board with the component side up and the wires at the top. Check continuity from each wire, left to right, to processor pin 2 (+5 V), pin 27 (+12 V), pin 1 (-5 V) and pin 26 (ground).",
+  expect:"Record, left to right, which supply each wire carries."},
+ {id:"bars-which",part:"bars",kind:"meter-off",title:"Which supply each bus bar carries",
+  why:"The bus bars carry power across the board, but which supply each strip carries has not been confirmed.",
+  how:"Console unplugged, meter on continuity. Check each strip against processor pin 2 (+5 V), pin 27 (+12 V), pin 1 (-5 V) and pin 26 (ground).",
+  expect:"Record what each strip reaches."},
+ {id:"rom-pin13",part:"romh",pins:[13],kind:"look",title:"ROM pin 13",
+  why:"Low priority. Pin 13 rests on one source.",
+  how:"Compare with a TMS4732 datasheet if you have one.",
+  expect:"Write down whether the datasheet agrees with the pin shown here."},
+ {id:"logic-refs",part:"l00a",kind:"look",title:"U numbers of the repeated logic chips",
+  why:"Low priority. Nothing is printed on the board, so the exact U numbers of the repeated small logic chips are not known (three 74LS00, two 74LS04 at U602 or U604, two 74LS367, and the two TIL119).",
+  how:"Compare the board with TI's component location drawing if one turns up.",
+  expect:"Write down which U number belongs to each chip."},
+ {id:"rails-live",part:"pwr",kind:"meter-on",title:"Supply voltages on a running console",
+  why:"The SAMS guide measured 5.14 V, 11.84 V and -5.15 V.",
+  how:"Console running, meter on DC volts, black lead on processor pin 26 (ground). Measure processor pins 2, 27 and 1. Take care not to bridge two pins with the probe.",
+  expect:"About 5.1 V on pin 2, about 11.8 V on pin 27 and about -5.1 V on pin 1."},
+ {id:"wiring-list",part:"side",kind:"meter-off",title:"Wiring list: what each pin joins to",
+  why:"The \"Joined to\" lists come from a schematic redraw whose author warns that it has errors. None of it is confirmed.",
+  how:"Console unplugged, meter on continuity. Pick a pin in the tool, read its Joined to list, and check two or three of the joins on the board.",
+  expect:"Write down which joins beeped and any that did not."},
+ {id:"y600-frequency",part:"x12",kind:"look",title:"Processor crystal frequency",
+  why:window.WIRING&&window.WIRING.parts&&window.WIRING.parts.Y600?"The schematic gives the value of Y600 as "+window.WIRING.parts.Y600.value+". That is not confirmed.":"The wiring list is not loaded, so the schematic value of Y600 cannot be shown here.",
+  how:"Read the marking on the crystal can.",
+  expect:"Write down the frequency printed."},
+ {id:"pin1-ends",part:"s9901",also:["op","til1","til2"],kind:"look",title:"Which end is pin 1 on four chips",
+  why:"The legs on the board are drawn from the notch end read off the photo. For four chips that could not be read: on the TMS9901 the printed text reads the other way up from the notch slot and the corner dot, and on the cassette amplifier (RC4558) and the two cassette motor switches (TIL119) only a corner dot is visible.",
+  how:"Look at each of the four chips on the board: the TMS9901, the RC4558 and both TIL119 chips. Find the notch (a small half-moon dip in one end of the chip) or the dot in one corner, and note which end it is at.",
+  expect:"For each chip, write down which end the notch (or the dot) is at, as the board is drawn here: left, right, top or bottom."},
+ {id:"l74-pin1",part:"l74",pins:[1],kind:"meter-off",title:"74LS74 pin 1 (U607)",
+  why:"TI's own sheet prints -5 V on this pin. The wiring list has +5 V. A lost stroke in the print is possible. Neither is confirmed on the board.",
+  how:"Console unplugged, meter on continuity. Check pin 1 against the chip's own pin 14 (+5 V).",
+  expect:"Write down whether it beeps."},
+ {id:"write-line",part:"ram",pins:[16],kind:"meter-off",title:"Write line to both scratchpad RAM chips",
+  why:"The wiring list joins the processor's write line (pin 61) to pin 16 of both scratchpad RAM chips. TI's own drawing has no joining dot for one of them, so it may be a slip in the drawing. Not confirmed on the board.",
+  how:"Console unplugged, meter on continuity. Check processor pin 61 against pin 16 of each scratchpad RAM chip, one at a time.",
+  expect:"Write down which of the two RAM chips beep."},
+ {id:"snd-pin9-cassette",part:"snd",pins:[9],kind:"meter-off",title:"Sound chip pin 9 and the cassette circuit",
+  why:"TI's own drawing also joins sound chip pin 9 to the cassette circuit (the cassette socket pin 4 side, at resistor R417). The wiring list does not. Neither is confirmed on the board.",
+  how:"Console unplugged, meter on continuity. A direct beep from sound chip pin 9 to cassette socket pin 4 may not happen, so just note whether sound chip pin 9 reaches anything on the cassette socket.",
+  expect:"Write down what it reaches."},
+ {id:"joy-resistors",part:"joy",kind:"look",title:"Joystick driver resistors R322 and R324",
+  why:"TI's own drawing takes these two 1.5 k resistors to filtered +5 V. The wiring list takes them to -5 V. This is a known difference between the two drawings.",
+  how:"These resistors are not marked on the board, so this cannot be checked yet. Leave it in the list. If you do find them, note which supply their far ends go to.",
+  expect:"Write \"cannot check yet\", or what you found."}
+];
+const CHECK_KINDS={"meter-off":"Unplugged, meter","look":"Look at the board","meter-on":"Running, meter"};
+const CHECK_STATUS=[["none","Not checked"],["ok","Confirmed"],["diff","Different"]];
+const STATUS_NAME=Object.create(null);CHECK_STATUS.forEach(s=>{STATUS_NAME[s[0]]=s[1];});
+const CHK_KEY="ti99-board-checks", NOTE_MAX=200;
+function loadChecks(){                               // storage may be missing or blocked: then start empty
+  const out={};
+  try{
+    const raw=localStorage.getItem(CHK_KEY), obj=raw?JSON.parse(raw):null;
+    if(obj&&typeof obj==="object")CHECKS.forEach(c=>{
+      const r=obj[c.id];if(!r||typeof r!=="object")return;
+      const s=STATUS_NAME[r.s]?r.s:"none", n=typeof r.n==="string"?r.n.slice(0,NOTE_MAX):"";
+      if(s!=="none"||n)out[c.id]={s:s,n:n};
+    });
+  }catch(e){}
+  return out;
+}
+const CHK=loadChecks();                              // id -> {s:status, n:note}
+function saveChecks(){
+  try{const o={};Object.keys(CHK).forEach(k=>{if(CHK[k].s!=="none"||CHK[k].n)o[k]=CHK[k];});localStorage.setItem(CHK_KEY,JSON.stringify(o));}catch(e){}
+}
+const chkRec=id=>CHK[id]||(CHK[id]={s:"none",n:""});
+const chkStatus=id=>CHK[id]?CHK[id].s:"none";
+const openChecks=partId=>CHECKS.filter(c=>(c.part===partId||(c.also&&c.also.indexOf(partId)>=0))&&chkStatus(c.id)!=="ok");
+const checkedCount=()=>CHECKS.filter(c=>chkStatus(c.id)!=="none").length;
+// Pin number -> titles of the checks still open for it. A pin is unsure if pins.js flags it, or a check lists it and is not yet Confirmed.
+// A check that lists a pin takes over from the pins.js flag: once Confirmed, the pin is no longer unsure.
+function unsureMap(partId,data){
+  const cover={}, out=new Map();
+  CHECKS.forEach(c=>{if(c.part!==partId||!c.pins)return;c.pins.forEach(n=>{const o=cover[n]||(cover[n]=[]);if(chkStatus(c.id)!=="ok")o.push(c.title);});});
+  data.list.forEach(e=>{const c=cover[e[0]];if(c){if(c.length)out.set(e[0],c);}else if(e[5])out.set(e[0],[]);});
+  return out;
+}
+function goTo(id){                                   // scroll to a card and move keyboard focus there
+  const e=$(id);if(!e)return;
+  if(e.scrollIntoView)e.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});
+  try{e.setAttribute("tabindex","-1");e.focus({preventScroll:true});}catch(err){}
+}
+
+/* ---------- State ---------- */
+// sel is always a real part (the code below relies on that), but nothing counts as chosen, and the pop-up stays shut, until the first click (chosen, open).
+// rect is which of a part'"'"'s chips is picked (the part has several rects when it stands for several chips). legmode is "type" or "live".
+const S={sel:"cpu",chosen:false,open:false,dock:"right",opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false}};
+const svg=$("board");
+const pulled=id=>ti.sock[id]===false;
+// The scope. A and B are the two channels: null, or {rec:the leg, sig:signal name or null, chip:"cpu"|"clk", label, health}. tdiv is an index into SC_TDIV.
+const SC_TDIV=[0.2,0.5,1,2,5,10,20,50,100,200,500,1000,2000,5000];   // microseconds per division
+const SC={A:null,B:null,tdiv:2,trig:"off",hold:false,seen:null,dirty:true,idle:true,stamp:"",els:{},cv:null,ctx:null,w:0,h:0,dpr:1,net:null};
+
+// Every drawn rectangle of a part as [x,y,w,h,turn]. A rect may carry its own size (the bus bars and the second scratchpad RAM do) and, for bus bars only, a turn in degrees; otherwise it uses the part's w and h.
+function rr(p){return (p.rects||[[p.x,p.y]]).map(r=>[r[0],r[1],r[2]==null?p.w:r[2],r[3]==null?p.h:r[3],r[4]||0]);}
+function box(p){
+  const rs=rr(p);
+  const x0=Math.min(...rs.map(r=>r[0])),y0=Math.min(...rs.map(r=>r[1]));
+  const x1=Math.max(...rs.map(r=>r[0]+r[2])),y1=Math.max(...rs.map(r=>r[1]+r[3]));
+  return {x:x0,y:y0,w:x1-x0,h:y1-y0};
+}
+function mid(id){const b=box(P[id]);return [b.x+b.w/2,b.y+b.h/2];}
+
+/* The real board edge, traced from the straightened photo (clockwise from the top left). Used when the photo is off, and to trim the line texture. */
+const BOARD_EDGE="38,16 97,16 114,25 773.5,25 773.5,74.5 849,74.5 849,26 868,26 869,4 947,4 947,52 977,58 977,105 949,111 949,120 973,125 973,267 949,273 948,283 978,294 978,372 964,391 944,391 939,362 595,362 595,386 43,388 39,377 12,377 11,298 39,298 39,162 57,158 68,144 67,132 59,124 39,118";
+/* ---------- Underside view: the board turned over like a page (top and bottom swap; the edge connector stays on the right) ----------
+   The photo board-bottom.jpg is already placed in drawing units (tools/fit-underside.py), so a pad sits at the same place as its leg. The page then
+   draws the whole #flip group upside down: y -> 410 - y. Because it is one transform on one group, the legs, wires, rings and photo stay together,
+   clicks land on the right leg (the browser maps the click back through the flip) and no leg position is ever recomputed or changed. */
+const TOP_FLIP="translate(0 0)", UNDER_FLIP="translate(0 410) scale(1 -1)";
+const mirrorY=y=>410-y;                              // the flip, as a sum: a point at height y in the top view is at 410 - y in the underside view
+const vy=y=>S.under?mirrorY(y):y;                    // drawing height -> height in the view (the viewBox is in view units)
+// How well the photo lines up (from tools/board-bottom-homography.json, "fit_error_units"; a test checks these numbers match). One unit is 1/64 inch.
+const UNDERFIT={median:1.0,p90:1.9,heldOut:455,found:584,total:788};
+// A text that carries its own turn (it reads up the board). In the flipped view it must read the same way up, not mirrored: the turn is swapped for
+// a "swap x and y" matrix, which is turn-then-flip in one step. Texts anchored at their start or end also swap ends, so they run the same way
+// along the board. TURNED remembers both forms so setUnder can swap them back and forth.
+const TURNED=[];
+function turnedText(t,cx,cy,anchored){
+  const top=anchored?"translate("+cx+" "+cy+") rotate(-90)":"rotate(-90 "+cx+" "+cy+")";
+  const under=anchored?"translate("+cx+" "+cy+") matrix(0 1 1 0 0 0)":"translate("+cx+" "+cy+") matrix(0 1 1 0 0 0) translate("+(-cx)+" "+(-cy)+")";
+  const a=t.getAttribute("text-anchor"), flipA=a==="start"?"end":a==="end"?"start":a;
+  t.setAttribute("transform",top);
+  TURNED.push({el:t,top:top,under:under,aTop:a,aUnder:anchored?flipA:a});
+  return t;
+}
+let flip=null;                                      // the group that holds the whole board drawing; the Underside view flips it (see setUnder)
+function drawBoard(){
+  flip=el("g",{id:"flip",transform:TOP_FLIP},svg);
+  // Bottom layer: the owner's photo. One photo pixel pair is one drawing unit. CSS hides it unless the photo is switched on (see applyPhoto).
+  const ph=el("image",{id:"boardphoto",href:"board-top.jpg",x:0,y:0,width:1000,height:410,preserveAspectRatio:"none","aria-hidden":"true"},flip);
+  ph.addEventListener("error",()=>{S.badPhoto[S.under?"bottom":"top"]=true;S.photoOk=false;applyPhoto();});   // no photo file: fall back to the plain drawing
+  const defs=el("defs",{},flip),clip=el("clipPath",{id:"boardclip"},defs);
+  el("polygon",{points:BOARD_EDGE},clip);
+  el("polygon",{class:"pcbfill",points:BOARD_EDGE,fill:"var(--pcb)",stroke:"#0f2f27","stroke-width":3,"stroke-linejoin":"round"},flip);
+  const tex=el("g",{class:"pcbtex","clip-path":"url(#boardclip)",stroke:"var(--pcb-dark)","stroke-width":1.5,opacity:.9},flip);
+  for(let y=40;y<360;y+=10)el("line",{x1:16,y1:y,x2:970,y2:y},tex);
+  el("circle",{class:"pcbhole",cx:600,cy:75,r:17,fill:"var(--bench)",stroke:"#0f2f27","stroke-width":2},flip);
+  el("text",{x:44,y:289,fill:"#cfe8dc","font-family":"IBM Plex Sans","font-size":9},flip,"Video RAM, 8 x TMS4116 (U102 to U109)");
+  el("text",{x:467,y:78,fill:"#cfe8dc","font-family":"IBM Plex Sans","font-size":9},flip,"16-bit to 8-bit");
+  el("text",{x:950,y:350,"text-anchor":"end",fill:"#cfe8dc","font-family":"IBM Plex Sans","font-size":11},flip,"Board 1039026-5 (owner's board)");
+  drawPart(P.bars);                                  // bus bars sit above the board texture and below the wires and chips
+  el("g",{id:"wires"},flip);
+  PARTS.forEach(p=>{if(p.id!=="bars")drawPart(p);});
+  el("g",{id:"rails","pointer-events":"none"},flip);
+  buildLegs();                                       // every leg of every chip, above the chips
+  el("g",{id:"trace","pointer-events":"none"},flip);   // lines and rings for a picked leg (see drawTrace); above the legs
+}
+function label(g,cx,cy,txt,size,fill,turn,dy){
+  const t=el("text",{class:"lbl",style:"--fs:"+size+"px",x:cx,y:cy+(dy||0)+size*.35,"text-anchor":"middle",fill:fill,"font-family":"IBM Plex Mono","font-size":size},g,txt);
+  if(turn)turnedText(t,cx,cy);
+}
+function drawPart(p){
+  const bar=p.kind==="bar";
+  const g=el("g",{class:bar?"comp bar":"comp",id:"c-"+p.id,tabindex:0,role:"button","aria-label":p.title+", "+p.part+(p.ref&&p.kind==="chip"?", "+p.ref:"")+(p.pos?" ("+p.pos.toLowerCase()+")":"")},flip);
+  const b=box(p);
+  if(!bar){                                          // a bbox ring would be huge round several strips, so bars outline each strip instead
+    el("rect",{class:"ring",x:b.x-5,y:b.y-5,width:b.w+10,height:b.h+10,rx:5},g);
+    el("rect",{class:"socket",x:b.x-2,y:b.y-2,width:b.w+4,height:b.h+4,rx:3},g);
+  }
+  const rs=rr(p);
+  if(bar){
+    rs.forEach(r=>{
+      const tr=r[4]?"rotate("+r[4]+" "+(r[0]+r[2]/2)+" "+(r[1]+r[3]/2)+")":null;   // no strip needs a turn any more; kept in case a later photo does
+      const ring=el("rect",{class:"ring",x:r[0]-4,y:r[1]-4,width:r[2]+8,height:r[3]+8,rx:3},g);
+      const hit=el("rect",{class:"hit",x:r[0]-3,y:r[1]-3,width:r[2]+6,height:r[3]+6,fill:"transparent"},g);   // wider invisible target: the strips are thin
+      const body=el("rect",{class:"body",x:r[0],y:r[1],width:r[2],height:r[3],rx:1.5,fill:"#b9bfc6",stroke:"#7d858e","stroke-width":.8},g);
+      if(tr)[ring,hit,body].forEach(e=>e.setAttribute("transform",tr));
+    });
+  }else rs.forEach((r,i)=>{
+    const x=r[0],y=r[1],w=r[2],h=r[3],cx=x+w/2,cy=y+h/2;
+    if(p.kind==="chip"){
+      el("rect",{class:"body",x:x,y:y,width:w,height:h,rx:2,fill:"#16181b",stroke:"#3d434b"},g);
+      const thick=Math.min(w,h);
+      const top=p.id[0]==="v"&&p.id.length===2?"bit "+p.id[1]:(p.labels?p.labels[i]:(p.chip||p.part));
+      if(thick>=32){
+        label(g,cx,cy,top,p.id==="cpu"?13:10,"#e8e6df",p.v,-6);
+        label(g,cx,cy,p.title.replace("Console ROM, ","ROM ").replace(" (VDP)","").replace(" (CPU)",""),8,"#9aa1a9",p.v,7);
+      }else if(!p.nolabel)label(g,cx,cy,top,7.5,"#e8e6df",p.v,0);
+    }else if(p.kind==="xtal"){
+      el("rect",{class:"body",x:x,y:y,width:w,height:h,rx:7,fill:"#b8bcc2",stroke:"#6f757d"},g);
+      label(g,cx,cy,p.id==="x12"?"Y600":"Y100",7,"#17191c",false,0);
+    }else{
+      el("rect",{class:"body",x:x,y:y,width:w,height:h,rx:3,fill:p.id==="side"?"#c9a94e":"#d9d3bd",stroke:"#857f69"},g);
+      const t=el("text",{x:cx,y:cy+3,"text-anchor":"middle",fill:"#17191c","font-family":"IBM Plex Sans","font-weight":500,"font-size":9.5},g,p.title.replace(" connector","").replace(" socket","").replace(" and sound out",""));
+      if(h>w)turnedText(t,cx,cy);
+    }
+  });
+  if(!bar)p.glow=el("rect",{class:"glow",x:b.x,y:b.y,width:b.w,height:b.h,rx:p.kind==="xtal"?7:2},g);
+  p.lvl=0;
+  g.addEventListener("click",()=>openPart(p.id,"c-"+p.id,false));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPart(p.id,"c-"+p.id,true);}});
+}
+
+function activeNets(){return S.scen!=null?SCENS[S.scen].steps[S.step].n:[...S.nets];}
+function activeParts(){
+  if(S.scen!=null)return new Set(SCENS[S.scen].steps[S.step].c);
+  const s=new Set();S.nets.forEach(n=>NETS[n].edges.forEach(e=>{s.add(e[0]);s.add(e[1]);}));return s;
+}
+function drawWires(){
+  const g=$("wires");g.textContent="";
+  const live=S.scen!=null?new Set(SCENS[S.scen].steps[S.step].c):null;
+  activeNets().forEach((n,i)=>{
+    const off=(i-1)*5;
+    NETS[n].edges.forEach(e=>{
+      if(live&&!(live.has(e[0])&&live.has(e[1])))return;
+      if(pulled(e[0])||pulled(e[1]))return;
+      const a=mid(e[0]),b=mid(e[1]);
+      const d="M"+(a[0]+off)+" "+(a[1]+off)+" L"+(a[0]+off)+" "+(b[1]+off)+" L"+(b[0]+off)+" "+(b[1]+off);
+      el("path",{d:d,class:"wire",stroke:"#0b1512","stroke-width":7,style:"animation:none;stroke-dasharray:none",opacity:.55},g);
+      el("path",{d:d,class:"wire",stroke:NETS[n].col},g);
+    });
+  });
+}
+
+function drawRails(){
+  const g=$("rails");g.textContent="";
+  $("raillegend").hidden=!S.rails;
+  if(!S.rails)return;
+  PARTS.forEach(p=>{
+    if(p.kind!=="chip"||(!p.pull&&!/^SN74LS/.test(p.pinkey||"")))return;   // reference chips: only the 74LS ones, whose +5 V pin is known
+    const need=["p5"].concat((TI99.NEED[p.id]||[]).filter(k=>k!=="p5"));
+    rr(p).forEach(r=>need.forEach((k,i)=>{
+      const rail=RAILS.find(x=>x[0]===k), cx=p.v?r[0]+p.w/2:r[0]+7+i*9, cy=p.v?r[1]+6+i*8:r[1]+6;
+      el("circle",{cx:cx,cy:cy,r:3.2,fill:ti.rails[k]?rail[2]:"#555b63",stroke:"#0b0c0d","stroke-width":1},g);
+    }));
+  });
+}
+
+/* ---------- Pinout diagram (data lives in pins.js) ---------- */
+const PINCHIP={cpu:"TMS9900",clk:"TIM9904",romh:"TMS4732",roml:"TMS4732",ram:"MCM6810",dec:"SN74LS138",vdp:"TMS9929A",s9901:"TMS9901",g0:"GROM",g1:"GROM",g2:"GROM",snd:"SN94624"};
+for(let i=0;i<8;i++)PINCHIP["v"+i]="TMS4116";
+PARTS.forEach(p=>{if(p.pinkey)PINCHIP[p.id]=p.pinkey;});   // the small logic chips carry their own pinout key
+const MUXCHIPS=[["SN74LS245","74LS245"],["SN74LS373","74LS373"],["SN74LS244","74LS244"]];
+const PINTYPES={gnd:["Ground","#8a929b"],clock:["Clock","#ffffff"],addr:["Address","#6fdc6f"],data:["Data","#b38cff"],ctrl:["Control","#ff8fb8"],io:["Input/output","#ffa94d"],nc:["Not connected","#3a4047"]};
+PINTYPES.sup=["Supply (voltage not known)","#e8c07a"];
+RAILS.forEach(r=>{PINTYPES[r[0]]=[r[1],r[2]];});
+const pinHead=e=>"Pin "+e[0]+", "+e[1]+":";
+const pinBody=e=>(/[.!?]$/.test(e[2])?e[2]:e[2]+".")+(e[4]?" "+e[4]:"");
+
+/* ---------- "What's inside": datasheet-style drawings under the pinout ----------
+   Every pin number and name in these drawings is looked up in PINS (pins.js) by name. No pin number is typed in here.
+   Simple gates and buffers are drawn as real symbols. Chips whose inside we cannot draw honestly (flip-flops, shift register,
+   decoders, latches) are drawn as labelled blocks: the gates inside are NOT shown.
+   "Try it" is a teaching aid only. It does not feed the emulator and does not change any leg colour. */
+
+// What each "Try it" chip does by itself. Inputs and outputs are keyed by pin NAME. A value is 1 (high), 0 (low),
+// "off" (a switched-off buffer lets go of its line) or "open" (an open-collector output that is not pulling low: it lets go).
+const GATELOGIC={};
+(function(){
+  const two=f=>i=>{const o={};[1,2,3,4].forEach(n=>{o[n+"Y"]=f(i[n+"A"]?1:0,i[n+"B"]?1:0);});return o;};
+  GATELOGIC.SN74LS00=two((a,b)=>a&&b?0:1);          // NAND: low only when both inputs are high
+  GATELOGIC.SN74LS03=two((a,b)=>a&&b?0:"open");     // NAND, open collector: it can pull low, but never pushes high
+  GATELOGIC.SN74LS32=two((a,b)=>a||b?1:0);          // OR
+  GATELOGIC.SN74LS04=i=>{const o={};[1,2,3,4,5,6].forEach(n=>{o[n+"Y"]=i[n+"A"]?0:1;});return o;};   // inverter
+  // 3-state buffer: enable low (an active-low enable) copies the input; enable high lets go of the output
+  const buf=groups=>i=>{const o={};Object.keys(groups).forEach(g=>{for(let n=1;n<=groups[g];n++)o[g+"Y"+n]=i[g+"G*"]?"off":(i[g+"A"+n]?1:0);});return o;};
+  GATELOGIC.SN74LS367=buf({1:4,2:2});
+  GATELOGIC.SN74LS244=buf({1:4,2:4});
+  // 3-to-8 decoder: A is the lowest select bit and C the highest. G1 must be high and G2A*, G2B* low, then exactly one Y* goes low.
+  GATELOGIC.SN74LS138=i=>{const on=!!i.G1&&!i["G2A*"]&&!i["G2B*"],code=(i.A?1:0)+(i.B?2:0)+(i.C?4:0),o={};for(let n=0;n<8;n++)o["Y"+n+"*"]=on&&n===code?0:1;return o;};
+})();
+const GSTART={SN74LS367:{"1G*":1,"2G*":1},SN74LS244:{"1G*":1,"2G*":1},SN74LS138:{"G2A*":1,"G2B*":1}};   // start: every input low except the enables, which start switched off
+let GT={key:null,on:false,vals:null};                 // the Try it state, kept here so a re-draw of the card does not lose it
+const GC={PX:6,PW:72,WL:44,XS:122,XR:218,NUMW:24,PH:18};   // layout: pill left edge, pill width, wire length, symbol x, right pill x, number box width, pill height
+const GCOL={H:"#ff5a4f",L:"#3d8bff",Z:"#8a929b",N:"#6b737c"};   // wire colours: high and low match the board's Live colours
+const GFONT="IBM Plex Mono";
+
+// One pin label: a coloured number box and the name, from PINS. side "L" sits left of its wire, "R" right of it. role "in" can be flipped in Try it mode.
+function gNet(ctx,name){return ctx.nets[name]||(ctx.nets[name]={role:null,segs:[],tag:null,g:null,e:null});}
+function gPill(ctx,name,x,y,side,role){
+  const e=ctx.by[name];if(!e)return false;
+  const n=gNet(ctx,name), col=(PINTYPES[e[3]]||PINTYPES.nc)[1], nx=side==="L"?x+GC.PW-GC.NUMW:x, tx=side==="L"?nx-5:nx+GC.NUMW+5;
+  const g=el("g",{class:"gpin",tabindex:0,role:"button","aria-pressed":"false","aria-label":pinHead(e)+" "+pinBody(e),"data-pin":e[0],"data-name":name},ctx.sv);
+  el("rect",{class:"hit",x:x-2,y:y-GC.PH/2-2,width:GC.PW+4,height:GC.PH+4,rx:4},g);
+  el("rect",{class:"leg",x:nx,y:y-GC.PH/2,width:GC.NUMW,height:GC.PH,rx:3,fill:col},g);
+  el("text",{x:nx+GC.NUMW/2,y:y+4,"text-anchor":"middle",fill:e[3]==="nc"?"#9aa1a9":"#14161a","font-family":GFONT,"font-size":11,"font-weight":500},g,String(e[0]));
+  el("text",{x:tx,y:y+4,"text-anchor":side==="L"?"end":"start",fill:"#e8e6df","font-family":GFONT,"font-size":11},g,name);
+  n.role=role;n.g=g;n.e=e;
+  if(role==="in")ctx.inputs.push(name);
+  if(role==="out")ctx.outputs.push(name);
+  return true;
+}
+// One piece of wire. All pieces for one pin name share one colour, so Try it can colour the whole line.
+function gSeg(ctx,name,x1,y1,x2,y2){
+  const ln=el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:GCOL.N,"stroke-width":1.6,"stroke-linecap":"round"},ctx.sv);
+  ln._gk="line";
+  if(name)gNet(ctx,name).segs.push(ln);
+  return ln;
+}
+function gDot(ctx,name,x,y){const c=el("circle",{cx:x,cy:y,r:2.4,fill:GCOL.N},ctx.sv);c._gk="dot";if(name)gNet(ctx,name).segs.push(c);}   // a joined crossing
+function gTag(ctx,name,x,y){const n=gNet(ctx,name);if(!n.tag)n.tag=el("text",{x:x,y:y,"text-anchor":"middle","font-family":GFONT,"font-size":9,fill:"#cfd3d8"},ctx.sv,"");}   // the Try it word on a wire
+function gWire(ctx,name,x1,x2,y,tx){gSeg(ctx,name,x1,y,x2,y);gTag(ctx,name,tx==null?(x1+x2)/2:tx,y-4);}   // tx: where the Try it word sits, when the middle is crowded
+function gBubble(ctx,x,y){el("circle",{cx:x,cy:y,r:3.5,fill:"#16181b",stroke:"#cfd3d8","stroke-width":1.4},ctx.sv);}   // small circle: this line works the opposite way round
+const gStyle={fill:"#16181b",stroke:"#cfd3d8","stroke-width":1.6,"stroke-linejoin":"round"};
+function gPath(ctx,d,extra){el("path",Object.assign({d:d},gStyle,extra||{}),ctx.sv);}
+// The numbers that start a run of pin names, e.g. 1Y 2Y 3Y -> [1,2,3]
+function gNums(ctx,re){const out=[];Object.keys(ctx.by).forEach(k=>{const m=re.exec(k);if(m)out.push(+m[1]);});return out.sort((a,b)=>a-b);}
+const gNamesLike=(ctx,re)=>Object.keys(ctx.by).filter(k=>re.test(k)).sort((a,b)=>parseInt(a.replace(/\D/g,""),10)-parseInt(b.replace(/\D/g,""),10));
+
+// Gates with two inputs: kind is "nand", "nandoc" (open collector) or "or"
+function gDrawTwo(ctx,kind){
+  gNums(ctx,/^(\d+)Y$/).forEach(n=>{
+    const yc=ctx.y+31, ya=yc-11, yb=yc+11, x=GC.XS, or=kind==="or", inX=or?x+4.5:x;
+    if(or)gPath(ctx,"M"+x+" "+(yc-22)+"Q"+(x+26)+" "+(yc-22)+" "+(x+46)+" "+yc+"Q"+(x+26)+" "+(yc+22)+" "+x+" "+(yc+22)+"Q"+(x+12)+" "+yc+" "+x+" "+(yc-22)+"Z");
+    else gPath(ctx,"M"+x+" "+(yc-22)+"H"+(x+22)+"A22 22 0 0 1 "+(x+22)+" "+(yc+22)+"H"+x+"Z");
+    if(!or)gBubble(ctx,x+47.5,yc);
+    if(kind==="nandoc"){                                 // the open-collector mark: a diamond with a bar under it
+      el("path",{d:"M"+(x+20)+" "+(yc-5)+"L"+(x+25)+" "+yc+"L"+(x+20)+" "+(yc+5)+"L"+(x+15)+" "+yc+"Z",fill:"none",stroke:"#cfd3d8","stroke-width":1.2},ctx.sv);
+      el("line",{x1:x+14,y1:yc+8,x2:x+26,y2:yc+8,stroke:"#cfd3d8","stroke-width":1.2},ctx.sv);
+      el("text",{x:x+22,y:yc+37,"text-anchor":"middle","font-family":GFONT,"font-size":9,fill:"#9aa1a9"},ctx.sv,"pulls low only");
+    }
+    [["A",ya],["B",yb]].forEach(t=>{const nm=n+t[0];gPill(ctx,nm,GC.PX,t[1],"L","in");gWire(ctx,nm,GC.PX+GC.PW,inX,t[1]);});
+    const ny=n+"Y";gPill(ctx,ny,GC.XR,yc,"R","out");gWire(ctx,ny,or?x+46:x+51,GC.XR,yc);
+    ctx.y+=kind==="nandoc"?66:58;
+  });
+}
+function gDrawInverters(ctx){
+  gNums(ctx,/^(\d+)Y$/).forEach(n=>{
+    const yc=ctx.y+20, x=GC.XS;
+    gPath(ctx,"M"+x+" "+(yc-15)+"L"+(x+34)+" "+yc+"L"+x+" "+(yc+15)+"Z");gBubble(ctx,x+37.5,yc);
+    gPill(ctx,n+"A",GC.PX,yc,"L","in");gWire(ctx,n+"A",GC.PX+GC.PW,x,yc);
+    gPill(ctx,n+"Y",GC.XR,yc,"R","out");gWire(ctx,n+"Y",x+41,GC.XR,yc);
+    ctx.y+=42;
+  });
+}
+// 3-state buffers in groups that share one enable (names like 1G*, 1A1, 1Y1). The enable runs down a trunk and drops into each triangle.
+function gDrawBuffers(ctx){
+  const TRUNK=108;
+  gNums(ctx,/^(\d)G\*$/).forEach(g=>{
+    const ins=gNamesLike(ctx,new RegExp("^"+g+"A\\d+$")), y0=ctx.y, en=g+"G*", ye=y0+14, lowOn=/\*$/.test(en);
+    gPill(ctx,en,GC.PX,ye,"L","in");gWire(ctx,en,GC.PX+GC.PW,TRUNK,ye);
+    const lastBranch=y0+44+(ins.length-1)*40-20;
+    gSeg(ctx,en,TRUNK,ye,TRUNK,lastBranch);
+    ins.forEach((a,i)=>{
+      const yc=y0+44+i*40, x=GC.XS, xc=x+17, yb=yc-20, out=a.replace("A","Y");
+      gPath(ctx,"M"+x+" "+(yc-14)+"L"+(x+34)+" "+yc+"L"+x+" "+(yc+14)+"Z");
+      gSeg(ctx,en,TRUNK,yb,xc,yb);gSeg(ctx,en,xc,yb,xc,lowOn?yc-13:yc-7);gDot(ctx,en,TRUNK,yb);
+      if(lowOn)gBubble(ctx,xc,yc-10);
+      gPill(ctx,a,GC.PX,yc,"L","in");gWire(ctx,a,GC.PX+GC.PW,x,yc,91);   // word kept left of the enable trunk
+      gPill(ctx,out,GC.XR,yc,"R","out");gWire(ctx,out,x+34,GC.XR,yc);
+    });
+    ctx.y=y0+44+(ins.length-1)*40+26;
+  });
+}
+// 74LS245: eight two-way buffers in a column, drawn compactly. DIR and OE* control all eight, so they feed the dashed box round them.
+function gDrawTwoWay(ctx){
+  const y0=ctx.y, yOE=y0+12, yDIR=y0+36, yBox=y0+52, rows=gNums(ctx,/^A(\d)$/), bx0=114, bx1=186, xOE=170, xDIR=136;
+  gPill(ctx,"OE*",GC.PX,yOE,"L","in");gSeg(ctx,"OE*",GC.PX+GC.PW,yOE,xOE,yOE);gSeg(ctx,"OE*",xOE,yOE,xOE,yBox-7);gBubble(ctx,xOE,yBox-3.5);
+  gPill(ctx,"DIR",GC.PX,yDIR,"L","in");gSeg(ctx,"DIR",GC.PX+GC.PW,yDIR,xDIR,yDIR);gSeg(ctx,"DIR",xDIR,yDIR,xDIR,yBox);
+  const h=rows.length*28+10;
+  el("rect",{x:bx0,y:yBox,width:bx1-bx0,height:h,rx:5,fill:"none",stroke:"#6b737c","stroke-width":1.2,"stroke-dasharray":"4 3"},ctx.sv);
+  rows.forEach((n,i)=>{
+    const yc=yBox+19+i*28, sx=bx0+8, sw=bx1-bx0-16;
+    el("rect",{x:sx,y:yc-10,width:sw,height:20,rx:3,fill:"#16181b",stroke:"#cfd3d8","stroke-width":1.4},ctx.sv);
+    // two arrows inside: data can go either way
+    el("path",{d:"M"+(sx+8)+" "+(yc-4)+"H"+(sx+sw-8)+"M"+(sx+sw-12)+" "+(yc-7)+"L"+(sx+sw-8)+" "+(yc-4)+"L"+(sx+sw-12)+" "+(yc-1)+"M"+(sx+sw-8)+" "+(yc+4)+"H"+(sx+8)+"M"+(sx+12)+" "+(yc+1)+"L"+(sx+8)+" "+(yc+4)+"L"+(sx+12)+" "+(yc+7),fill:"none",stroke:"#cfd3d8","stroke-width":1.2},ctx.sv);
+    gPill(ctx,"A"+n,GC.PX,yc,"L","in");gSeg(ctx,"A"+n,GC.PX+GC.PW,yc,sx,yc);
+    gPill(ctx,"B"+n,GC.XR,yc,"R","out");gSeg(ctx,"B"+n,sx+sw,yc,GC.XR,yc);
+  });
+  el("text",{x:(bx0+bx1)/2,y:yBox+h+13,"text-anchor":"middle","font-family":GFONT,"font-size":9,fill:"#9aa1a9"},ctx.sv,"8 two-way buffers");
+  ctx.y=yBox+h+20;
+}
+// A labelled block. left and right are lists of pin names, null (a gap) or {inner:"A"} (an input wired in by the caller). Returns where the rows are.
+function gBlock(ctx,spec){
+  const RH=24, XB=GC.XS, bw=spec.w||110, XB1=XB+bw, XR=XB1+GC.WL, top=ctx.y+4, rows=Math.max(spec.left.length,spec.right.length), h=30+rows*RH+6;
+  el("rect",{x:XB,y:top,width:bw,height:h,rx:6,fill:"#16181b",stroke:"#3d434b","stroke-width":1.5},ctx.sv);
+  el("text",{x:XB+bw/2,y:top+17,"text-anchor":"middle","font-family":GFONT,"font-size":11,fill:"#cfd3d8"},ctx.sv,spec.title);
+  const rowY=r=>top+30+r*RH+RH/2;
+  (spec.rules||[]).forEach(r=>el("line",{x1:XB+6,y1:rowY(r),x2:XB1-6,y2:rowY(r),stroke:"#2a2f35","stroke-width":1},ctx.sv));   // faint guide: this input goes to the output on the same row
+  spec.left.forEach((nm,r)=>{
+    if(!nm)return;const y=rowY(r);
+    if(nm.inner){el("text",{x:XB+7,y:y+4,"font-family":GFONT,"font-size":10,fill:"#9aa1a9"},ctx.sv,nm.inner);return;}
+    const e=ctx.by[nm];if(!e)return;const bub=/\*$/.test(nm);
+    gPill(ctx,nm,GC.PX,y,"L","in");gWire(ctx,nm,GC.PX+GC.PW,bub?XB-7:XB,y);
+    if(bub)gBubble(ctx,XB-3.5,y);
+    if(e[3]==="clock")el("path",{d:"M"+XB+" "+(y-5)+"L"+(XB+8)+" "+y+"L"+XB+" "+(y+5),fill:"none",stroke:"#cfd3d8","stroke-width":1.3},ctx.sv);   // the clock wedge
+  });
+  spec.right.forEach((nm,r)=>{
+    if(!nm)return;const y=rowY(r), bub=/\*$/.test(nm);
+    gPill(ctx,nm,XR,y,"R","out");gWire(ctx,nm,bub?XB1+7:XB1,XR,y);
+    if(bub)gBubble(ctx,XB1+3.5,y);
+  });
+  ctx.W=Math.max(ctx.W,XR+GC.PW+GC.PX);
+  ctx.y=top+h+8;
+  return {rowY:rowY,top:top,bottom:top+h,XB:XB,XB1:XB1};
+}
+function gDrawFlipFlops(ctx){
+  gNums(ctx,/^(\d)D$/).forEach(n=>gBlock(ctx,{title:"D flip-flop "+n,left:[n+"PRE*",n+"D",n+"CLK",n+"CLR*"],right:[null,n+"Q",n+"Q*",null]}));
+}
+function gDrawShift(ctx){
+  gBlock(ctx,{title:"4-bit shift register",left:["CLR*","SR","A","B","C","D","SL","S0","S1","CLK"],right:[null,null,"QA","QB","QC","QD"]});
+}
+function gDrawDecoder38(ctx){
+  gBlock(ctx,{title:"3-to-8 decoder",left:["A","B","C",null,"G1","G2A*","G2B*"],right:["Y0*","Y1*","Y2*","Y3*","Y4*","Y5*","Y6*","Y7*"]});
+}
+function gDrawLatches(ctx){
+  const ds=gNamesLike(ctx,/^\dD$/), qs=gNamesLike(ctx,/^\dQ$/);
+  gBlock(ctx,{title:"8 latches",left:ds.concat([null,"C","OC*"]),right:qs,rules:ds.map((d,i)=>i)});
+}
+// 74LS156: two decoders that share the select inputs A and B, so A and B are drawn once with a wire to each box.
+function gDrawDecoder24(ctx){
+  const ys=g=>gNamesLike(ctx,new RegExp("^"+g+"Y\\d\\*$"));
+  const b1=gBlock(ctx,{title:"2-to-4 decoder 1",left:["1C","1G*",{inner:"A"},{inner:"B"}],right:ys(1)});
+  const gapTop=ctx.y-4, yA=gapTop+18, yB=gapTop+44;
+  ctx.y+=50;
+  const b2=gBlock(ctx,{title:"2-to-4 decoder 2",left:[{inner:"B"},{inner:"A"},"2C*","2G*"],right:ys(2)});
+  const xA=86, xB=100, X=GC.PX+GC.PW;
+  [["A",xA,yA,b1.rowY(2),b2.rowY(1)],["B",xB,yB,b1.rowY(3),b2.rowY(0)]].forEach(t=>{
+    gPill(ctx,t[0],GC.PX,t[2],"L","in");gWire(ctx,t[0],X,t[1],t[2]);
+    gSeg(ctx,t[0],t[1],t[3],t[1],t[4]);                       // the trunk up to box 1 and down to box 2
+    gSeg(ctx,t[0],t[1],t[3],b1.XB,t[3]);gSeg(ctx,t[0],t[1],t[4],b2.XB,t[4]);
+    gDot(ctx,t[0],t[1],t[2]);gDot(ctx,t[0],t[1],t[3]);gDot(ctx,t[0],t[1],t[4]);
+  });
+}
+// One entry per chip: the sentence on how to read it, whether it is a block, and how to draw it.
+const GOPP="A small circle on a line means that line works the opposite way round: low means 'on'.";
+const GMODEL={
+  SN74LS00:{say:"Each shape is one gate: the small circle on its output flips the answer, so the output goes low only when both inputs are high.",draw:c=>gDrawTwo(c,"nand")},
+  SN74LS03:{say:"Same as the 74LS00, but the mark inside each gate means the output can only pull low: it lets go instead of going high.",draw:c=>gDrawTwo(c,"nandoc")},
+  SN74LS04:{say:"Each triangle is one inverter, and the small circle means the output is the opposite of the input.",draw:gDrawInverters},
+  SN74LS32:{say:"Each curved shape is one OR gate: the output goes high when either input is high.",draw:c=>gDrawTwo(c,"or")},
+  SN74LS367:{say:"Each triangle copies its input to its output, but only while its enable is low. "+GOPP,draw:gDrawBuffers},
+  SN74LS244:{say:"Each triangle copies its input to its output, but only while its enable is low. "+GOPP,draw:gDrawBuffers},
+  SN74LS245:{say:"Each box is a two-way switch for one line: DIR chooses which way data flows, and OE* low switches all eight on. "+GOPP,draw:gDrawTwoWay},
+  SN74LS74:{block:1,say:"Each box is one flip-flop: it copies D to Q when the clock rises, then holds it. "+GOPP,draw:gDrawFlipFlops},
+  SN74LS194:{block:1,say:"The box holds four bits that can shift left, shift right, load or hold, as S0 and S1 choose. "+GOPP,draw:gDrawShift},
+  SN74LS156:{block:1,say:"Each box is a 2-to-4 decoder: A and B pick which one output goes low. "+GOPP,draw:gDrawDecoder24},
+  SN74LS138:{block:1,say:"A, B and C pick one of eight outputs, and that output goes low when the three enables are right. "+GOPP,draw:gDrawDecoder38},
+  SN74LS373:{block:1,say:"Each row is one latch: it follows D while C is high, then holds that value when C drops. "+GOPP,draw:gDrawLatches}
+};
+const GTRY={SN74LS00:1,SN74LS03:1,SN74LS04:1,SN74LS32:1,SN74LS367:1,SN74LS244:1,SN74LS138:1};   // chips that have a Try it switch
+const GWORD={in:{1:"HIGH",0:"LOW"},out:{1:"high",0:"low",off:"off",open:"let go"}};
+
+// Draws the whole drawing into a new svg and returns {sv, ctx}. Nothing here touches the page state.
+function buildGateSvg(key,data,wrap){
+  const by={};data.list.forEach(e=>{by[e[1]]=e;});
+  const sv=el("svg",{role:"group","aria-label":data.title+", what is inside"},wrap);
+  sv.style.display="block";sv.style.maxWidth="none";    // fixed pixel size, like the pinout: the box scrolls instead of shrinking
+  const ctx={sv:sv,by:by,y:6,W:GC.XR+GC.PW+GC.PX,nets:{},inputs:[],outputs:[]};
+  GMODEL[key].draw(ctx);
+  const H=ctx.y+6;
+  sv.setAttribute("viewBox","0 0 "+ctx.W+" "+H);sv.setAttribute("width",ctx.W);sv.setAttribute("height",H);
+  return ctx;
+}
+
+function drawGates(add,key,data,cb){                  // cb: {show, cur, pick} shared with the pinout so a click means the same in both drawings
+  const model=GMODEL[key];if(!model)return null;
+  if(GT.key!==key)GT={key:key,on:false,vals:null};
+  add("h4","","What's inside");
+  add("p","gsay",model.say);
+  const tryable=!!GTRY[key];
+  let ctx=null, readout=null, holder=null;
+  const word=(role,v)=>GWORD[role][v];
+  const refresh=()=>{                                 // paint wire colours, words and labels for the current Try it state
+    if(!ctx)return;
+    const outs=GT.on?GATELOGIC[key](GT.vals):null;
+    Object.keys(ctx.nets).forEach(nm=>{
+      const n=ctx.nets[nm];if(!n.g)return;
+      let v=null;
+      if(GT.on&&n.role==="in")v=GT.vals[nm]?1:0;else if(GT.on&&n.role==="out")v=outs[nm];
+      const col=v==null?GCOL.N:(v===1?GCOL.H:(v===0?GCOL.L:GCOL.Z));
+      n.segs.forEach(s=>{if(s._gk==="dot")s.setAttribute("fill",col);else{s.setAttribute("stroke",col);s.setAttribute("stroke-dasharray",v==="off"||v==="open"?"4 3":"none");}});
+      if(n.tag)n.tag.textContent=v==null?"":word(n.role,v);
+      n.g.classList.toggle("tg",GT.on&&n.role==="in");
+      n.g.setAttribute("aria-label",pinHead(n.e)+" "+pinBody(n.e)+(v==null?"":(n.role==="in"?" Now "+word("in",v).toLowerCase()+". Press to flip it.":" Now "+(v==="open"?"let go, it needs a pull-up resistor":word("out",v))+".")));
+    });
+    if(readout&&outs){
+      const by={};ctx.outputs.forEach(nm=>{(by[outs[nm]]=by[outs[nm]]||[]).push(nm);});
+      const parts=[];
+      [[0,"low"],[1,"high"],["off","off (switched off)"],["open","let go, which needs a pull-up resistor"]].forEach(t=>{if(by[t[0]])parts.push(t[1]+": "+by[t[0]].join(", "));});
+      readout.textContent="Outputs now. "+parts.join(". ")+".";
+    }
+  };
+  const paint=()=>{if(!ctx)return;Object.keys(ctx.nets).forEach(nm=>{const n=ctx.nets[nm];if(!n.g)return;const on=S.pin===n.e[0];n.g.classList.toggle("on",on);n.g.setAttribute("aria-pressed",on?"true":"false");});};
+  const build=()=>{
+    holder.textContent="";
+    const wrap=add("div","pinwrap gwrap",null,holder);
+    ctx=buildGateSvg(key,data,wrap);
+    if(GT.on&&!GT.vals){GT.vals={};ctx.inputs.forEach(nm=>{GT.vals[nm]=0;});Object.assign(GT.vals,GSTART[key]||{});}   // start low, enables switched off
+    Object.keys(ctx.nets).forEach(nm=>{
+      const n=ctx.nets[nm];if(!n.g)return;const e=n.e,g=n.g;
+      g.addEventListener("mouseenter",()=>cb.show(e));
+      g.addEventListener("mouseleave",()=>cb.show(cb.cur()));
+      g.addEventListener("focus",()=>cb.show(e));
+      g.addEventListener("blur",()=>cb.show(cb.cur()));
+      const pick=()=>{if(GT.on&&n.role==="in")GT.vals[nm]=GT.vals[nm]?0:1;cb.pick(e[0]);refresh();};   // in Try it mode an input also flips
+      g.addEventListener("click",pick);
+      g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+    });
+    readout=null;
+    if(GT.on){
+      readout=add("div","greadout",null,holder);readout.setAttribute("aria-live","polite");
+      add("div","pinsrc","This shows what the chip does by itself. It is not linked to the running console.",holder);
+      add("div","pinsrc","It starts with every input low and every enable switched off. Press an input's label to flip it between low and high.",holder);
+    }
+    if(model.block)add("div","pinsrc","Drawn as a block: the gates inside are not shown.",holder);
+    add("div","pinsrc","Power pins are not drawn: see the pinout above.",holder);
+    refresh();paint();
+  };
+  if(tryable){
+    const row=add("div","row");row.style.marginBottom="8px";
+    const b=add("button","","Try it",row);b.id="gtry";b.setAttribute("aria-pressed",GT.on?"true":"false");
+    b.addEventListener("click",()=>{GT.on=!GT.on;GT.vals=null;b.setAttribute("aria-pressed",GT.on?"true":"false");build();});
+  }
+  holder=add("div","gbox");                            // made after the button so the button sits above the drawing
+  build();
+  return {paint:paint,ctx:()=>ctx};
+}
+
+function drawPinout(add,p){
+  const key=p.id==="mux"?S.mux:PINCHIP[p.id], data=window.PINS&&window.PINS[key];
+  if(!data)return;                                   // crystals, sockets and ports have no pin data
+  add("h4","","Pinout");
+  if(p.id==="mux"){                                  // one board part, three chips: let the reader choose
+    const row=add("div","row");row.style.marginBottom="8px";
+    MUXCHIPS.forEach(m=>{
+      const b=add("button","",m[1],row);b.id="pinchip-"+m[0];b.setAttribute("aria-pressed",m[0]===S.mux?"true":"false");
+      b.onclick=()=>{S.mux=m[0];S.rect=MUXCHIPS.indexOf(m);S.pin=null;render();$("pinchip-"+m[0]).focus();};
+    });
+  }
+  wrefChooser(add,p);                                // several chips behind one board part: let the reader choose whose wiring to see
+  add("div","part",data.title+", "+data.pins+" pins, seen from above");
+  if(LEGDIR[p.id])add("div","pinsrc",legNote(p.id));  // where pin 1 is drawn on the board, and how sure that is
+  const um=unsureMap(p.id,data);                     // pin -> open check titles, for every unsure pin on this chip
+  const used=[];data.list.forEach(e=>{if(used.indexOf(e[3])<0)used.push(e[3]);});
+  const lg=add("div","legend pinlegend");
+  if(S.legmode==="live")LIVEKEY.forEach(k=>{const sp=add("span","",null,lg);add("i","s-"+k[0],null,sp);sp.appendChild(document.createTextNode(k[1]));});   // same colours as the legs on the board
+  else if(S.legmode==="check"){XCKEY.forEach(k=>{const sp=add("span","",null,lg);add("i","x-"+k[0],null,sp);sp.appendChild(document.createTextNode(k[1]));});add("span","",XCSAY,lg);}
+  else Object.keys(PINTYPES).filter(k=>used.indexOf(k)>=0).forEach(k=>{
+    const sp=add("span","",null,lg);add("i","",null,sp).style.background=PINTYPES[k][1];sp.appendChild(document.createTextNode(PINTYPES[k][0]));
+  });
+  if(um.size){const sp=add("span","",null,lg);add("i","unsure-key",null,sp);sp.appendChild(document.createTextNode("? Not confirmed"));}
+
+  // Geometry: pin 1 top left, numbers run down the left side then up the right side (standard DIP numbering).
+  const N=data.pins, n=N/2, rowH=20, nameW=86, legW=28, bodyW=92, padX=6, top=22;
+  const xb0=padX+nameW+legW, xb1=xb0+bodyW, W=xb1+legW+nameW+padX, bodyH=n*rowH+12, H=top+bodyH+8;
+  const wrap=add("div","pinwrap");
+  const sv=el("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"group","aria-label":data.title+" pinout, pin 1 at top left"},wrap);
+  sv.style.display="block";sv.style.maxWidth="none";  // fixed pixel size so the text never shrinks; the box scrolls instead
+  el("rect",{x:xb0,y:top,width:bodyW,height:bodyH,rx:6,fill:"#16181b",stroke:"#3d434b","stroke-width":1.5},sv);
+  const cx=xb0+bodyW/2, cy=top+bodyH/2;
+  el("path",{d:"M"+(cx-9)+" "+top+" A9 9 0 0 0 "+(cx+9)+" "+top,fill:"#1c1f23",stroke:"#3d434b","stroke-width":1.5},sv);   // notch
+  el("circle",{cx:xb0+11,cy:top+10,r:3,fill:"#9aa1a9"},sv);                                                           // pin 1 dot
+  el("text",{x:cx,y:cy,"text-anchor":"middle","dominant-baseline":"middle",fill:"#9aa1a9","font-family":"IBM Plex Mono","font-size":14,transform:"rotate(-90 "+cx+" "+cy+")"},sv,key.replace(/^SN74LS/,"74LS"));
+
+  const byNum={}, groups={};
+  data.list.forEach(e=>byNum[e[0]]=e);
+  POUT={rects:{},cls:{}};                            // the leg rectangles, so Live mode can recolour them without a redraw
+  const det=add("div","pindetail");det.id="pindetail";
+  const w0=wiringOf(p), pj=w0&&w0.ref?add("div","pinjoins"):null;   // "Joined to" block: only when the wiring list is loaded and the chip is known
+  if(pj)pj.id="pinjoins";
+  const show=e=>{
+    det.textContent="";
+    if(!e){det.className="pindetail hint";det.textContent="Hover over a pin, or tap one, to see what it does.";return;}
+    det.className="pindetail";
+    add("i","",null,det).style.background=(PINTYPES[e[3]]||PINTYPES.nc)[1];
+    add("b","",pinHead(e),det);
+    det.appendChild(document.createTextNode(" "+pinBody(e)));
+    const un=um.get(e[0]);
+    if(un){det.appendChild(document.createTextNode(" "));add("span","unsure-note","Not confirmed yet."+(un.length?" To check: "+un.join(", ")+".":""),det);}
+  };
+  const cur=()=>S.pin!=null?byNum[S.pin]:null;
+  let gate=null;                                     // the "What's inside" drawing under the pinout, if this chip has one
+  const paint=()=>{
+    if(gate)gate.paint();                            // a pin picked in either drawing is lit in both
+    Object.keys(groups).forEach(k=>{const on=S.pin===+k;groups[k].classList.toggle("on",on);groups[k].setAttribute("aria-pressed",on?"true":"false");});
+    show(cur());
+    if(pj)renderJoins(add,pj,p,w0);
+    drawTrace();
+    updateReadout();
+  };
+  data.list.forEach(e=>{
+    const num=e[0], left=num<=n, y=top+6+(left?num-1:N-num)*rowH, col=(PINTYPES[e[3]]||PINTYPES.nc)[1];
+    const legX=left?padX+nameW:xb1;
+    const unsure=um.has(num), numCol=e[3]==="nc"?"#9aa1a9":"#14161a";
+    const g=el("g",{class:"pinp"+(unsure?" unsure":""),tabindex:0,role:"button","aria-pressed":"false","aria-label":pinHead(e)+" "+pinBody(e)+(unsure?" Not confirmed yet.":"")},sv);
+    el("rect",{class:"hit",x:left?padX:xb1,y:y,width:nameW+legW,height:rowH},g);
+    POUT.rects[num]=el("rect",{class:"leg",x:legX,y:y+2,width:legW,height:rowH-4,rx:3,fill:col},g);
+    if(unsure)el("rect",{class:"unsure-ring",x:legX-1.5,y:y+.5,width:legW+3,height:rowH-1,rx:4},g);   // dashed outline
+    el("text",{x:unsure?legX+9:legX+legW/2,y:y+rowH/2+4,"text-anchor":"middle",fill:numCol,"font-family":"IBM Plex Mono","font-size":11,"font-weight":500},g,String(num));
+    if(unsure)el("text",{x:legX+22,y:y+rowH/2+4,"text-anchor":"middle",fill:e[3]==="nc"?"#e8e6df":"#14161a","font-family":"IBM Plex Mono","font-size":12,"font-weight":700},g,"?");
+    el("text",{x:left?legX-5:legX+legW+5,y:y+rowH/2+4,"text-anchor":left?"end":"start",fill:e[3]==="nc"?"#9aa1a9":"#e8e6df","font-family":"IBM Plex Mono","font-size":11},g,e[1]);
+    const pick=()=>{S.pin=num;paint();};
+    g.addEventListener("mouseenter",()=>show(e));
+    g.addEventListener("mouseleave",()=>show(cur()));
+    g.addEventListener("focus",()=>show(e));
+    g.addEventListener("blur",()=>show(cur()));
+    g.addEventListener("click",pick);
+    g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick();}});
+    groups[num]=g;
+  });
+  gate=drawGates(add,key,data,{show:show,cur:cur,pick:num=>{S.pin=num;paint();}});   // placed under the pinout and its pin detail
+  paint();                                           // restores the picked pin after a re-render
+  paintPinoutLive();
+
+  const dt=add("details","pinlist");add("summary","","All pins as a list",dt);
+  const tb=add("table","",null,dt), hd=add("tr","",null,tb);
+  ["Pin","?","Name","What it does"].forEach(h=>{const th=add("th","",h,hd);if(h==="?")th.setAttribute("title","Not confirmed");});
+  data.list.forEach(e=>{
+    const tr=add("tr","",null,tb), un=um.has(e[0]);
+    add("td","",String(e[0]),tr);
+    const q=add("td","unsure-cell",un?"?":"",tr);if(un)q.setAttribute("title","Not confirmed");
+    add("td","pn",e[1],tr);add("td","",pinBody(e)+(un?" (not confirmed)":""),tr);
+  });
+  if(data.note)add("div","pinsrc","Note: "+data.note);
+  add("div","pinsrc","Source: "+data.source);
+}
+
+/* ---------- Wiring list: what a picked pin joins to ----------
+   The data is in nets.js (window.WIRING), taken from a schematic redraw whose author warns of errors, so every join shown here is NOT confirmed.
+   If nets.js is missing, WR is null and none of this appears. (Not to be confused with NETS above, the wire groups for "Show wires".) */
+const WR=window.WIRING&&window.WIRING.parts&&window.WIRING.nets?window.WIRING:null;
+const WIDX={pin:Object.create(null),nc:new Set(),single:new Set(),sheets:new Set()};   // "ref.pin" -> net name; pins shown as not connected; pins alone; sheet names
+if(WR){
+  Object.keys(WR.nets).forEach(n=>WR.nets[n].forEach(m=>{WIDX.pin[m[0]+"."+m[1]]=n;}));
+  (WR.nc||[]).forEach(m=>WIDX.nc.add(m[0]+"."+m[1]));
+  (WR.single||[]).forEach(m=>WIDX.single.add(m[0]+"."+m[1]));
+  Object.keys(WR.parts).forEach(r=>{const q=WR.parts[r];WIDX.sheets.add(q.sheet);(q.sheets||[]).forEach(s=>WIDX.sheets.add(s));});
+}
+/* ---------- Cross-check with TI's own drawing ----------
+   crosscheck.js (window.XCHECK) says, pin by pin, whether TI's own schematic agrees with the wiring list. Two drawings agreeing is not a check on the board.
+   If crosscheck.js is missing, XC is null and none of this appears. */
+const XC=window.XCHECK&&window.XCHECK.pins&&window.XCHECK.count?window.XCHECK:null;
+const XCODES={a:"agrees",d:"DIFFERS",u:"unreadable",n:"not shown"};
+const xcodeFor=(ref,pin)=>(XC&&ref&&XC.pins[ref+"."+pin])||null;   // a, d, u, n, or null when the pin was not compared
+function xcodeOf(rec){                               // a leg's code for Drawings compared mode; a part with several candidate U numbers uses the chosen one
+  let ref=rec.ref;
+  if(!ref&&WR&&S.pinPart===rec.part){const w=wiringOf(P[rec.part]);ref=w&&w.ref;}
+  return xcodeFor(ref,rec.pin)||"n";                 // not drawn and not compared are both dim grey
+}
+const WKIND={U:"chip",R:"resistor",C:"capacitor",L:"coil",CR:"diode",Q:"transistor",W:"link",Y:"crystal",J:"connector"};
+const wkind=ref=>WKIND[(/^[A-Z]+/.exec(ref)||[""])[0]]||"part";
+const WNOTE_UNKNOWN="It is not known which of these this chip is. The wiring differs for each, so pick one to see it.";
+// The schematic references a board part stands for, or null when there is nothing to show (a reference the data does not have).
+function wrefsOf(p){
+  if(!WR)return null;
+  const t=String(p.ref||""), rg=/^One of ([A-Z]+)(\d+) to ([A-Z]+)(\d+)$/.exec(t);
+  let refs;
+  if(rg&&rg[1]===rg[3]){refs=[];for(let n=+rg[2];n<=+rg[4];n++)refs.push(rg[1]+n);}
+  else refs=t.match(/\b[A-Z]{1,2}\d+\b/g)||[];
+  return refs.length&&refs.every(r=>WR.parts[r])?refs:null;
+}
+// {refs, kind: one | several | unknown | mux, ref: the chip whose wiring is shown now, or null until the reader picks one}
+function wiringOf(p){
+  const refs=wrefsOf(p);if(!refs)return null;
+  if(p.id==="mux"){
+    const m=MUXCHIPS.find(x=>x[0]===S.mux), r=m&&refs.find(x=>WR.parts[x].value===m[1]);
+    return r?{refs:refs,kind:"mux",ref:r}:null;
+  }
+  const unknown=/^One of /.test(p.ref)||/\bor\b|,/.test(p.ref), kind=unknown?"unknown":refs.length>1?"several":"one";
+  const ref=kind==="one"?refs[0]:refs.indexOf(S.wref)>=0?S.wref:kind==="several"?refs[0]:null;
+  return {refs:refs,kind:kind,ref:ref};
+}
+const REFPARTS={};                                   // schematic reference -> ids of the board parts it could be
+if(WR)PARTS.forEach(p=>{if(p.kind==="bar")return;(wrefsOf(p)||[]).forEach(r=>{(REFPARTS[r]=REFPARTS[r]||[]).push(p.id);});});
+const wnetShort=n=>{const i=n.indexOf("/");return i>0&&WIDX.sheets.has(n.slice(0,i))?n.slice(i+1):n;};
+const wnetPlain=s=>s.replace(/~\{([^}]*)\}/g,"$1*");   // KiCad overbar name -> the page's NAME* (active low)
+const wnetLabel=n=>{const s=wnetShort(n);return /^N\$/.test(s)?"no name in the schematic":wnetPlain(s);};
+const wnetAlias=n=>((WR.aliases&&WR.aliases[n])||[]).map(a=>wnetLabel(a));
+const wnetPower=n=>{const s=wnetShort(n);return s==="GND"||s==="+5V"||s==="-5V"||s==="+12V"||/_VID$/.test(s);};
+const wrail=n=>{const s=wnetShort(n);return s==="GND"?"Ground rail":wnetPlain(s)+" rail";};
+const wpinName=(name,pin)=>!name||name==="~"||name===pin||name==="Pin_"+pin?"":" ("+wnetPlain(name)+")";
+const wpinText=m=>m[0]+" pin "+m[1]+wpinName(m[2],m[1]);
+const wvalue=ref=>WR.parts[ref]&&WR.parts[ref].value?", "+WR.parts[ref].value:"";
+// What one pin joins to. st: net | nc | single | none. For a net that is not a power rail: direct (other pins on it) and hops (one step through a 2-pin R, L, W or C).
+function wjoin(ref,pin){
+  const k=ref+"."+pin;
+  if(WIDX.nc.has(k))return {st:"nc"};
+  if(WIDX.single.has(k))return {st:"single"};
+  const net=WIDX.pin[k];if(net===undefined)return {st:"none"};
+  const mem=WR.nets[net], out={st:"net",net:net,mem:mem,power:wnetPower(net),direct:[],hops:[]};
+  if(out.power)return out;
+  mem.forEach(m=>{if(!(m[0]===ref&&m[1]===pin))out.direct.push(m);});
+  mem.forEach(m=>{
+    const q=WR.parts[m[0]];if(m[0]===ref||!q||q.pins!==2||!/^(R|L|W|C)\d/.test(m[0]))return;
+    const other=m[1]==="1"?"2":m[1]==="2"?"1":null;
+    if(!other||out.hops.some(h=>h.via===m[0])||mem.some(x=>x[0]===m[0]&&x[1]===other))return;
+    const ok=m[0]+"."+other, h={via:m[0],st:"none",chips:[]};
+    if(WIDX.nc.has(ok)||WIDX.single.has(ok))h.st="nc";
+    else if(WIDX.pin[ok]!==undefined){
+      h.st="net";h.net=WIDX.pin[ok];h.power=wnetPower(h.net);
+      if(!h.power)h.chips=WR.nets[h.net].filter(x=>wkind(x[0])==="chip");
+    }
+    out.hops.push(h);
+  });
+  return out;
+}
+// Go to a part and pick a pin there (used by the buttons in the "Joined to" list). The board pans or zooms to the leg; the page itself does not scroll.
+function gotoJoin(ref,pin){
+  const id=(REFPARTS[ref]||[])[0];if(!id)return;
+  S.sel=id;S.pinPart=id;S.wref=ref;S.pin=PINCHIP[id]||id==="mux"?+pin:null;
+  if(id==="mux"){const m=MUXCHIPS.find(x=>x[1]===WR.parts[ref].value);if(m)S.mux=m[0];}
+  S.rect=rectOfRef(id,ref);S.chosen=true;S.open=true;S.opener="c-"+id;
+  render();
+  const at=S.pin!=null?padPos(id,S.rect,S.pin):null, b=box(P[id]);
+  showOnBoard(at?at.x:b.x+b.w/2,at?at.y:b.y+b.h/2);
+  if(S.pin!=null){focusEl("pinjoins");scrollPanelTo("pinjoins");}else focusEl("info");
+}
+// A pin as a button when the chip is drawn on the board, otherwise as plain text with its value
+function wpinEntry(add,parent,m){
+  const ids=REFPARTS[m[0]];
+  if(ids&&ids.length){
+    const b=add("button","linkish",P[ids[0]].title+" "+wpinText(m),parent);
+    b.onclick=()=>gotoJoin(m[0],m[1]);
+    if(ids.length>1)add("span","pj-amb","(which chip this U number is, is not known: it could be any of "+ids.length+" drawn here)",parent);
+  }else{
+    const q=WR.parts[m[0]], two=q&&q.pins===2;
+    add("span","",m[0]+" "+wkind(m[0])+wvalue(m[0])+(two?"":", pin "+m[1]+wpinName(m[2],m[1]))+" (not drawn on the board yet)",parent);
+  }
+}
+function wlist(add,parent,items){                    // items: array of pins, each on its own line
+  const ul=add("ul","",null,parent);
+  items.forEach(m=>{const li=add("li","",null,ul);wpinEntry(add,li,m);});
+  return ul;
+}
+// The "Joined to" block under the pin detail
+function renderJoins(add,pj,p,w){
+  pj.textContent="";
+  if(S.pin==null)return;
+  const head=add("div","pj-head",null,pj);add("h4","","Joined to",head);add("span","unsure-note","? not confirmed",head);
+  add("div","pinsrc","From the schematic redraw, which has known errors.",pj);
+  if(XC){
+    const k=w.ref+"."+S.pin, c=XC.pins[k], sh=XC.sheet&&XC.sheet[k], note=XC.notes&&XC.notes[k], src="TI's own drawing"+(sh?" (sheet "+sh+")":"");
+    const txt=c==="a"?src+" shows the same joins."+(note?" "+note:""):c==="d"?src+" differs here: "+(note||"see the list at the bottom of the page."):c==="u"?"TI's own drawing could not be read at this pin.":c==="n"?"TI's own drawing does not show this pin.":"Not compared with TI's own drawing.";
+    const xl=add("div","pj-x"+(c==="d"?" diff":""),txt,pj);xl.id="pinxcheck";
+  }
+  if(p.id==="vdp")add("div","pj-caution","Caution: the schematic was drawn for the US console's video chip ("+WR.parts[w.ref].value+"). This board has a TMS9929A.",pj);
+  const j=wjoin(w.ref,String(S.pin));
+  if(j.st==="nc"){add("p","","Shown as not connected in the schematic (not confirmed).",pj);return;}
+  if(j.st==="single"){add("p","","Nothing else is joined to it in the schematic (not confirmed).",pj);return;}
+  if(j.st==="none"){add("p","","Not in the schematic.",pj);return;}
+  const nm=add("p","pj-net",null,pj);add("b","","Net name: ",nm);nm.appendChild(document.createTextNode(wnetLabel(j.net)));
+  const al=wnetAlias(j.net);if(al.length)nm.appendChild(document.createTextNode(". Also called: "+al.join(", ")));
+  if(j.power){
+    add("p","pj-rail",wrail(j.net)+": "+j.mem.length+" pins",pj);
+    const chips=j.mem.filter(m=>wkind(m[0])==="chip"&&!(m[0]===w.ref&&m[1]===String(S.pin)));
+    const dt=add("details","pinlist",null,pj);add("summary","","Chips on this rail ("+chips.length+" pins)",dt);
+    wlist(add,dt,chips);
+    return;
+  }
+  if(j.direct.length)wlist(add,pj,j.direct);else add("p","","No other pin is on this net.",pj);
+  if(j.hops.length){
+    const ul=add("ul","pj-hops",null,pj);
+    j.hops.forEach(h=>{
+      const li=add("li","",null,ul), pre="through "+h.via+(WR.parts[h.via].value?" ("+WR.parts[h.via].value+")":"")+": ";
+      if(h.st==="nc")add("span","",pre+"shown as not connected in the schematic (not confirmed).",li);
+      else if(h.st==="none")add("span","",pre+"the other pin is not in the schematic.",li);
+      else if(h.power)add("span","",pre+wrail(h.net)+".",li);
+      else{
+        add("span","",pre+wnetLabel(h.net)+(h.chips.length?". Joins: ":". No chip pin on it."),li);
+        h.chips.forEach(m=>wpinEntry(add,li,m));
+      }
+    });
+  }
+  add("div","pinsrc","Solid line: joined directly. Dashed: through one resistor, coil, link or capacitor."+(j.direct.concat(j.hops.reduce((a,h)=>a.concat(h.chips),[])).some(m=>(REFPARTS[m[0]]||[]).length>1)?" Faint: the U number is not known, so each chip it could be is marked.":""),pj);
+}
+// Chooser for a board part that stands for several chips (drawn once, or not known which)
+function wrefChooser(add,p){
+  const w=wiringOf(p);
+  if(!w||(w.kind!=="several"&&w.kind!=="unknown"))return;
+  add("div","pinsrc","Schematic wiring (not confirmed) for:");
+  const row=add("div","row");row.style.marginBottom="8px";
+  w.refs.forEach(r=>{
+    const b=add("button","",r,row);b.id="wref-"+r;b.setAttribute("aria-pressed",r===w.ref?"true":"false");
+    b.onclick=()=>{S.wref=r;if(w.kind==="several")S.rect=Math.max(0,w.refs.indexOf(r));render();$("wref-"+r).focus();};
+  });
+  if(w.kind==="unknown"){const n=add("p","pj-unknown",WNOTE_UNKNOWN);n.id="wref-note";}
+}
+// Lines from the picked leg to the exact legs its wire joins, rings round the legs at both ends. Solid: joined directly. Dashed: one hop through a
+// resistor, coil, link or capacitor. Faint: the U number of the far chip is not known, so every chip it could be is marked.
+// A power net draws no lines, only a light ring on every leg of the net.
+function drawTrace(){
+  const g=$("trace");if(!g)return;g.textContent="";
+  const p=P[S.sel], at=p&&S.pin!=null?padPos(S.sel,S.rect,+S.pin):null;
+  if(!at)return;
+  const w=WR?wiringOf(p):null, lines=[], rings=[{at:at,cls:"origin"}], seen=new Set();
+  if(w&&w.ref){
+    const j=wjoin(w.ref,String(S.pin));
+    const far=(m,hop,light)=>targetsOf(m).forEach(t=>{
+      const pos=padPos(t.id,t.ri,+m[1]);if(!pos||(t.id===S.sel&&t.ri===S.rect&&+m[1]===+S.pin))return;
+      const k=t.id+":"+t.ri+":"+m[1]+(hop?"|hop":"");if(seen.has(k))return;seen.add(k);
+      if(light)rings.push({at:pos,cls:"light"+(t.amb?" amb":"")});
+      else{lines.push({a:at,b:pos,hop:hop,amb:t.amb,pin:m[1]});rings.push({at:pos,cls:t.amb?"amb":""});}
+    });
+    if(j.st==="net"&&j.power)j.mem.forEach(m=>far(m,false,true));
+    else if(j.st==="net"){j.direct.forEach(m=>far(m,false,false));j.hops.forEach(h=>h.chips.forEach(m=>far(m,true,false)));}
+  }
+  lines.forEach(l=>{
+    const a={x1:l.a.x,y1:l.a.y,x2:l.b.x,y2:l.b.y,class:"tr-line"+(l.hop?" hop":"")+(l.amb?" amb":""),stroke:"#ffb53d","stroke-width":1.6,"stroke-linecap":"round"};
+    if(l.hop)a["stroke-dasharray"]="4 3";
+    if(l.amb)a.opacity=.5;
+    el("line",a,g);
+  });
+  rings.forEach(r=>el("rect",{x:r.at.x-3.8,y:r.at.y-3.8,width:7.6,height:7.6,rx:2,class:"tr-ring "+r.cls},g));
+  lines.forEach(l=>{                                  // far-end pin numbers, shown only when zoomed in (see the z2 CSS)
+    const q=l.b, off=q.side==="bottom"?[0,7,"middle"]:q.side==="top"?[0,-5,"middle"]:q.side==="right"?[6,1.2,"start"]:[-6,1.2,"end"];
+    el("text",{x:q.x+off[0],y:q.y+off[1],class:"tr-label","text-anchor":off[2]},g,String(l.pin));
+  });
+}
+// Connector parts have no pinout drawing: list each pin with its net and the chips it reaches
+function drawPortPins(add,p){
+  const refs=p.kind==="port"?wrefsOf(p):null;if(!refs||refs.length!==1)return;
+  const ref=refs[0], n=WR.parts[ref].pins;
+  add("h4","","Pins, from the schematic (not confirmed)");
+  add("div","pinsrc","From the schematic redraw, which has known errors. Pin functions are not given.");
+  const tb=add("table","pj-ports"), hd=add("tr","",null,tb);
+  ["Pin","Net name","Chips it reaches"].forEach(h=>add("th","",h,hd));
+  for(let i=1;i<=n;i++){
+    const j=wjoin(ref,String(i)), tr=add("tr","",null,tb);
+    add("td","pn",String(i),tr);
+    let net="", chips="";
+    if(j.st==="nc")net="Shown as not connected";
+    else if(j.st==="single")net="Nothing else joined to it";
+    else if(j.st==="none")net="Not in the schematic";
+    else{
+      net=wnetLabel(j.net);
+      if(j.power)chips=wrail(j.net)+": "+j.mem.filter(m=>wkind(m[0])==="chip").length+" chip pins";
+      else{
+        const d=j.direct.filter(m=>wkind(m[0])==="chip").map(wpinText);
+        j.hops.forEach(h=>{if(h.chips.length)d.push("through "+h.via+": "+h.chips.map(wpinText).join(", "));});
+        chips=d.join("; ")||"none";
+      }
+    }
+    add("td","",net,tr);add("td","",chips,tr);
+  }
+}
+
+/* ---------- Legs: every pin of every chip, drawn where it really is ---------- */
+// Which end of each chip carries the notch, in the drawing's own orientation (the way the board is drawn here), read by eye from the owner's photo
+// (board-top.jpg). With the notch at the LEFT, pin 1 is at the bottom left and the numbers run left to right along the bottom, then right to left along
+// the top. With the notch at the BOTTOM, pin 1 is at the bottom right and the numbers run up the right side, then down the left side.
+// sure:false means the end could not be read from the photo. Those chips are drawn with the "unsure" dashed legs and a "?", and a checklist item covers them.
+const LEGDIR={};
+[["left",["cpu","romh","l32b"]],
+ ["bottom",["clk","roml","ram","mux","dec","vdp","v0","v1","v2","v3","v4","v5","v6","v7","g0","g1","g2","snd","l156","l04a","l04b","l32a","l00a","l00b","l00c","l74","l194","l367a","l367b","l03","l04c","l244"]]
+].forEach(g=>g[1].forEach(id=>{LEGDIR[id]={notch:g[0],sure:true,why:"Read from the owner's photo: the notch is at the "+g[0]+" end of the chip, as the board is drawn here."};}));
+LEGDIR.s9901={notch:"bottom",sure:false,why:"The printed text reads the other way up from the notch slot and the corner dot, so which end is pin 1 is not confirmed. Drawn with the notch at the bottom as a first guess."};
+["op","til1","til2"].forEach(id=>{LEGDIR[id]={notch:"bottom",sure:false,why:"Only a corner dot is visible and no notch can be read, so which end is pin 1 is not confirmed. Drawn with the notch at the bottom as a first guess."};});
+const INCH=64.43, PITCH=INCH/10;                     // drawing units per inch, and the 0.1 inch gap between legs
+// Distance between the two rows of legs: 0.3 inch up to 20 pins, 0.6 inch for 24 and 40 pins, 0.9 inch for the 64-pin processor
+const rowGap=n=>(n>=64?0.9:n>20?0.6:0.3)*INCH;
+// Where leg `pin` of chip `rectIndex` of part `partId` is, as {x, y, side} in drawing units. side is the edge of the chip it sits on. Pure: no page state.
+function legPos(partId,rectIndex,pin){
+  const p=P[partId], r=rr(p)[rectIndex], N=p.pins, n=N/2, cx=r[0]+r[2]/2, cy=r[1]+r[3]/2, R=rowGap(N), half=(n-1)/2*PITCH;
+  const first=pin<=n, k=first?pin-1:pin-n-1;
+  if(LEGDIR[partId].notch==="left")return first?{x:cx-half+k*PITCH,y:cy+R/2,side:"bottom"}:{x:cx+half-k*PITCH,y:cy-R/2,side:"top"};
+  return first?{x:cx+R/2,y:cy+half-k*PITCH,side:"right"}:{x:cx-R/2,y:cy-half+k*PITCH,side:"left"};
+}
+const legNote=id=>{const d=LEGDIR[id];return "Pin 1 is drawn at the "+(d.notch==="left"?"bottom left":"bottom right")+" of the chip on the board, with the notch at the "+d.notch+" end. "+(d.sure?d.why:"? Not confirmed. "+d.why);};
+// Every leg of every chip on the board: [{id, rect, pin, x, y, side}] (tests/dump.js writes this out so it can be laid over the photo)
+function allLegSpecs(){
+  const out=[];
+  PARTS.forEach(p=>{if(p.kind!=="chip"||!LEGDIR[p.id])return;rr(p).forEach((r,ri)=>{for(let pin=1;pin<=p.pins;pin++){const q=legPos(p.id,ri,pin);out.push({id:p.id,rect:ri,pin:pin,x:q.x,y:q.y,side:q.side});}});});
+  return out;
+}
+// How the chips of a part map to schematic references (see wiringOf): one chip, several drawn as one part, a number range nobody knows, or the three converter chips
+function legKind(p){
+  if(!WR)return null;
+  const refs=wrefsOf(p);if(!refs)return null;
+  if(p.id==="mux")return "mux";
+  if(/^One of /.test(p.ref)||/\bor\b|,/.test(p.ref))return "unknown";
+  return refs.length>1?"several":"one";
+}
+function legRefOf(p,ri){                             // the schematic reference of one chip of a part, or null when it is not known
+  const k=legKind(p);if(!k)return null;
+  const refs=wrefsOf(p);
+  if(k==="one")return refs[0];
+  if(k==="several")return refs[ri]||null;
+  if(k==="mux"){const m=MUXCHIPS[ri];return (m&&refs.find(r=>WR.parts[r].value===m[1]))||null;}
+  return null;
+}
+function rectOfRef(id,ref){                          // which chip of a part a schematic reference is
+  const p=P[id], k=legKind(p);
+  if(k==="mux")return Math.max(0,MUXCHIPS.findIndex(m=>m[1]===WR.parts[ref].value));
+  if(k==="several")return Math.max(0,wrefsOf(p).indexOf(ref));
+  return 0;
+}
+function targetsOf(m){const ids=REFPARTS[m[0]]||[];return ids.map(id=>({id:id,ri:rectOfRef(id,m[0]),amb:ids.length>1}));}
+function padPos(id,ri,pin){
+  const p=P[id];
+  if(!p||!LEGDIR[id]||!Number.isInteger(pin)||pin<1||pin>p.pins||ri<0||ri>=rr(p).length)return null;
+  return legPos(id,ri,pin);
+}
+
+const LEGS=[], LEGKEY=Object.create(null), LEGIDX=Object.create(null), PARTLEGS=Object.create(null);
+let POUT=null;                                       // the pinout drawing in the pop-up: {rects: pin -> rect element, cls: pin -> last class}
+const RAILKEY={"+5V":"p5","+12V":"p12","-5V":"m5","GND":"gnd"};
+const STATEWORD={H:"high",L:"low",P:"pulsing",Z:"floating",N:"not modelled"};
+const LIVEKEY=[["H","High"],["L","Low"],["P","Pulsing"],["Z","Floating"],["N","Not modelled"],["p5","+5 V"],["p12","+12 V"],["m5","-5 V"],["gnd","Ground"]];
+const legKeyOf=(id,ri,pin)=>id+":"+ri+":"+pin;
+function legChipName(p,ri){return p.title+(p.labels?" "+p.labels[ri]:p.rects&&p.rects.length>1?" chip "+(ri+1):"");}
+function buildLegs(){
+  const layer=el("g",{id:"legs"},flip), ctx={};
+  allLegSpecs().forEach(sp=>{
+    const p=P[sp.id], ck=sp.id+":"+sp.rect;
+    let c=ctx[ck];
+    if(!c){
+      const key=p.id==="mux"?MUXCHIPS[sp.rect][0]:PINCHIP[p.id], data=window.PINS&&window.PINS[key], by={};
+      if(data)data.list.forEach(e=>{by[e[0]]=e;});
+      c=ctx[ck]={by:by,ref:legRefOf(p,sp.rect),chip:legChipName(p,sp.rect),R:rowGap(p.pins),horiz:LEGDIR[p.id].notch==="left"};
+    }
+    const e=c.by[sp.pin], name=e?e[1]:"", type=e?e[3]:"none", unsure=!LEGDIR[p.id].sure;
+    const label=c.chip+" pin "+sp.pin+(name?" "+name:"")+(unsure?". ? Which end is pin 1 is not confirmed for this chip.":"");
+    const g=el("g",{id:"leg-"+sp.id+"-"+sp.rect+"-"+sp.pin,class:"leg",tabindex:"-1",role:"button","aria-label":label,"data-leg":legKeyOf(sp.id,sp.rect,sp.pin)},layer);
+    el("title",{},g,label);
+    el("rect",{class:"hit",x:sp.x-3.2,y:sp.y-3.2,width:6.4,height:6.4},g);
+    el("rect",{class:"pad",x:sp.x-2.2,y:sp.y-2.2,width:4.4,height:4.4,rx:1},g);
+    el("text",{class:"pn",x:sp.x,y:sp.y+1.15,"text-anchor":"middle","font-size":3.3},g,String(sp.pin));
+    if(name){                                        // the name sits just inside the body; chips lying on their side get it turned so it reads along the leg
+      const fs=Math.max(1.5,Math.min(3.4,(c.R/2-3.3)/(0.6*name.length)));
+      if(c.horiz){const bottom=sp.side==="bottom";turnedText(el("text",{class:"pname",x:0,y:fs*.35,"text-anchor":bottom?"start":"end","font-size":fs},g,name),sp.x,sp.y+(bottom?-3:3),true);}
+      else{const right=sp.side==="right";el("text",{class:"pname",x:sp.x+(right?-3:3),y:sp.y+fs*.35,"text-anchor":right?"end":"start","font-size":fs},g,name);}
+    }
+    const rec={key:legKeyOf(sp.id,sp.rect,sp.pin),part:sp.id,rect:sp.rect,pin:sp.pin,x:sp.x,y:sp.y,side:sp.side,g:g,name:name,type:type,ref:c.ref,unsure:unsure,cls:"leg",st:null,src:"",stU:false,net:undefined,pnet:false,rail:null};
+    if(c.ref&&WR){rec.net=WIDX.pin[c.ref+"."+sp.pin];rec.pnet=!!(rec.net&&wnetPower(rec.net));}
+    const rn=rec.net?RAILKEY[wnetShort(rec.net)]:null;
+    rec.rail=rn||(/^(p5|p12|m5|gnd)$/.test(type)?type:null);   // a supply pin: from the wiring net name, else from pins.js
+    LEGS.push(rec);LEGKEY[rec.key]=rec;
+    ((LEGIDX[sp.id]=LEGIDX[sp.id]||[])[sp.rect]=LEGIDX[sp.id][sp.rect]||{})[sp.pin]=rec;
+    (PARTLEGS[sp.id]=PARTLEGS[sp.id]||[]).push(rec);
+  });
+  const of=t=>{for(let n=t;n;n=n.parentNode){const k=n.getAttribute&&n.getAttribute("data-leg");if(k)return LEGKEY[k]||null;}return null;};
+  layer.addEventListener("click",e=>{const r=of(e.target);if(r&&!dragEnded())pickLeg(r,false);});
+  layer.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const r=of(e.target);if(r){e.preventDefault();pickLeg(r,true);}}});
+  layer.addEventListener("mouseover",e=>hoverLeg(of(e.target)));
+  layer.addEventListener("mouseout",()=>hoverLeg(null));
+  layer.addEventListener("focusin",e=>hoverLeg(of(e.target)));
+  layer.addEventListener("focusout",()=>hoverLeg(null));
+}
+const railOn=k=>k==="gnd"||(ti.powered&&!!ti.rails[k]);
+function liveClass(rec){                             // colour classes for Live mode: a supply by its rail (dim when off), otherwise the leg's state
+  if(rec.rail)return "sup s-"+rec.rail+(railOn(rec.rail)?"":" s-off");
+  return "s-"+(rec.st||"N");
+}
+function legClass(rec){return "leg"+(rec.unsure?" unsure":"")+" "+(S.legmode==="live"?liveClass(rec):S.legmode==="check"?"x-"+xcodeOf(rec):"t-"+rec.type);}
+function paintLegs(){                                // only a leg whose look changed gets its class touched
+  for(let i=0;i<LEGS.length;i++){const r=LEGS[i], c=legClass(r);if(c!==r.cls){r.cls=c;r.g.setAttribute("class",c);}}
+}
+function paintPinoutLive(){                          // the same colours on the pinout drawing in the pop-up
+  if(!POUT)return;
+  const ix=(LEGIDX[S.sel]||[])[S.rect]||{};
+  Object.keys(POUT.rects).forEach(n=>{
+    const rec=ix[n], c="leg"+(S.legmode==="live"&&rec?" live "+liveClass(rec):S.legmode==="check"?" xc x-"+(rec?xcodeOf(rec):"n"):"");
+    if(POUT.cls[n]!==c){POUT.cls[n]=c;POUT.rects[n].setAttribute("class",c);}
+  });
+}
+// Live states. pinStates() reports only pins the emulator really models. Each report is passed to every leg on the same wire (from the schematic, not
+// confirmed). If two reports on one wire disagree, or either is pulsing, pulsing wins; a floating report gives way to a driven one. Nothing is passed
+// through a resistor or any other part, and never across a supply net.
+function mergeState(a,b){if(!a)return b;if(a===b)return a;if(a==="Z")return b;if(b==="Z")return a;return "P";}
+function updateLegs(){
+  if(S.legmode!=="live")return;
+  let rep={};
+  try{if(typeof ti.pinStates==="function")rep=ti.pinStates()||{};}catch(e){rep={};}
+  const direct=Object.create(null), netSt=Object.create(null), uns=rep._unsure||{};
+  Object.keys(rep).forEach(pid=>{
+    const lst=rep[pid], ix=LEGIDX[pid];
+    if(pid==="_unsure"||!lst||typeof lst!=="object"||!ix||!ix[0])return;
+    const u=uns[pid], isU=n=>!!u&&(Array.isArray(u)?u.indexOf(+n)>=0||u.indexOf(String(n))>=0:!!u[n]);
+    Object.keys(lst).forEach(n=>{
+      const rec=ix[0][n], st=lst[n];
+      if(!rec||typeof st!=="string"||!/^[HLPZ]$/.test(st))return;
+      direct[rec.key]={st:st,u:isU(n)};
+      if(rec.net&&!rec.pnet)netSt[rec.net]=mergeState(netSt[rec.net],st);
+    });
+  });
+  for(let i=0;i<LEGS.length;i++){
+    const r=LEGS[i], d=direct[r.key], ns=r.net&&!r.pnet?netSt[r.net]:null;
+    if(ns){r.st=ns;r.src=d&&d.st===ns?"":"wire";r.stU=!!(d&&d.u);}
+    else if(d){r.st=d.st;r.src="";r.stU=d.u;}
+    else{r.st=null;r.src="";r.stU=false;}
+  }
+  paintLegs();paintPinoutLive();updateReadout();
+}
+function buildLegLegend(){
+  const box=$("leglegend"), mk=(group,cls,txt,style)=>{
+    const sp=document.createElement("span");sp.hidden=group!==S.legmode;
+    const i=document.createElement("i");if(cls)i.className=cls;if(style)i.style.background=style;
+    sp.append(i,txt);box.appendChild(sp);LEGLEG.push([group,sp]);return sp;
+  };
+  Object.keys(PINTYPES).forEach(k=>mk("type","",PINTYPES[k][0],PINTYPES[k][1]));
+  mk("type","","No pin data","#6b727a");
+  LIVEKEY.forEach(k=>mk("live","s-"+k[0],k[1]));
+  mk("type","unsure-key","? Chip end not confirmed");mk("live","unsure-key","? Chip end not confirmed");
+  if(XC){
+    const cn=XC.count;
+    XCKEY.forEach(k=>mk("check","x-"+k[0],k[1]+(cn&&cn[k[0]]!=null?" ("+cn[k[0]]+")":"")));
+    mk("check","unsure-key","? Chip end not confirmed");
+    const sp=document.createElement("span");sp.hidden=S.legmode!=="check";sp.textContent=XCSAY;box.appendChild(sp);LEGLEG.push(["check",sp]);
+  }
+}
+const LEGLEG=[];
+const XCKEY=[["a","Two drawings agree"],["d","The drawings differ"],["u","TI's drawing unreadable here"],["n","Not drawn on TI's sheet, or not compared"]];
+const XCSAY="Green means two drawings agree, not that your board has been checked.";
+const LEGNOTE_TEXT="Grey legs are not worked out by the simulation yet. Live colours follow the processor's own pins and everything wired straight to them.";
+const LEGNOTE_XC="Colours show whether TI's own schematic agrees with the wiring list at each pin. This is a comparison of two drawings, not a check on your board.";
+function setLegMode(m){
+  if(m!=="type"&&m!=="live"&&!(m==="check"&&XC))return;
+  const changed=S.legmode!==m;S.legmode=m;
+  $("legmode-type").setAttribute("aria-pressed",m==="type"?"true":"false");
+  $("legmode-live").setAttribute("aria-pressed",m==="live"?"true":"false");
+  $("legmode-check").setAttribute("aria-pressed",m==="check"?"true":"false");
+  $("legnote").textContent=m==="check"?LEGNOTE_XC:LEGNOTE_TEXT;
+  LEGLEG.forEach(x=>{x[1].hidden=x[0]!==m;});
+  paintLegs();paintPinoutLive();updateReadout();
+  if(changed&&S.chosen)render();                     // the pinout's own colour key follows the mode
+}
+// Only the legs of the chosen part can be reached with Tab (about 800 tab stops would trap the keyboard); the rest still take a click or script focus
+function tabLegs(){
+  const want=S.chosen?S.sel:null;
+  if(S.tabPart===want)return;
+  (PARTLEGS[S.tabPart]||[]).forEach(r=>r.g.setAttribute("tabindex","-1"));
+  (PARTLEGS[want]||[]).forEach(r=>r.g.setAttribute("tabindex","0"));
+  S.tabPart=want;
+}
+
+/* ---------- The line under the board ---------- */
+function hoverLeg(rec){if(S.hover===rec)return;S.hover=rec;updateReadout();}
+function pickedRec(){
+  if(S.pin!=null){const ix=(LEGIDX[S.sel]||[])[S.rect];return (ix&&ix[S.pin])||null;}
+  return null;
+}
+function readoutRec(){
+  if(S.hover)return S.hover;
+  return pickedRec();
+}
+// The reference to print for a leg: the schematic reference when it is known, otherwise what the part says (a "?" is added when that is a guess or a range)
+function legRefText(rec){
+  const p=P[rec.part];
+  if(rec.ref)return rec.ref;
+  if(p.id==="mux")return p.labels[rec.rect]+" ("+p.ref+")";
+  return p.rects&&p.rects.length>1?p.ref+", chip "+(rec.rect+1):p.ref;
+}
+function readoutText(rec){
+  const p=P[rec.part], vague=!rec.ref&&(/^One of /.test(p.ref)||/\bor\b|,/.test(p.ref)||p.id==="mux"||(p.rects&&p.rects.length>1));
+  const segs=[legRefText(rec)+" pin "+rec.pin+(rec.name?" "+rec.name:"")+(vague?" (? U number not known)":"")];
+  let wire=null, joined=null;
+  if(WR&&rec.ref){
+    const j=wjoin(rec.ref,String(rec.pin));
+    if(j.st==="net"){
+      wire="wire: "+wnetLabel(j.net);
+      if(j.power)joined="joined to: "+j.mem.length+" pins on this supply";
+      else{
+        const d=j.direct.map(m=>m[0]+" pin "+m[1]);
+        joined="joined to: "+(d.length?d.slice(0,6).join(", ")+(d.length>6?" and "+(d.length-6)+" more":""):"nothing else");
+        j.hops.forEach(h=>{const c=h.chips.map(m=>m[0]+" pin "+m[1]);if(c.length)joined+=" | through "+h.via+": "+c.slice(0,3).join(", ");});
+      }
+    }else wire="wire: "+(j.st==="nc"?"shown as not connected":j.st==="single"?"nothing else joined to it":"not in the schematic");
+  }
+  if(wire)segs.push(wire);
+  if(S.legmode==="live"){
+    if(rec.rail){const nm={p5:"+5 V",p12:"+12 V",m5:"-5 V",gnd:"ground"}[rec.rail];segs.push("live: "+nm+(railOn(rec.rail)?" supply":" supply, switched off"));}
+    else segs.push("live: "+STATEWORD[rec.st||"N"]+(rec.stU?" (? not certain)":"")+(rec.src==="wire"?" (? passed along the wire from the schematic)":""));
+  }else segs.push("type: "+((PINTYPES[rec.type]||["no pin data"])[0]));
+  if(joined)segs.push(joined+" (? from the schematic)");else if(wire)segs[1]+=" (? from the schematic)";
+  if(rec.unsure)segs.push("? which end is pin 1 on this chip is not confirmed");
+  if(XC&&rec.ref){const c=xcodeFor(rec.ref,rec.pin);if(c)segs.push("TI drawing: "+XCODES[c]);}
+  return segs.join("  |  ");
+}
+function updateReadout(){
+  const box=$("pinreadout"), rec=readoutRec(), txt=rec?readoutText(rec):"Hover over a leg on the board, or pick one, to see what it is joined to.";
+  if(box.textContent!==txt)box.textContent=txt;
+  box.classList.toggle("hint",!rec);
+  scopePick();
+}
+
+/* ---------- Pick a leg, open and close the pop-up ---------- */
+function pickLeg(rec,byKey){
+  const p=P[rec.part];
+  if(S.pinPart!==rec.part){S.pinPart=rec.part;S.wref=null;S.mux="SN74LS245";}
+  S.sel=rec.part;S.rect=rec.rect;S.pin=rec.pin;
+  const k=legKind(p);
+  if(k==="mux")S.mux=MUXCHIPS[rec.rect][0];
+  else if(k==="several")S.wref=wrefsOf(p)[rec.rect];  // a part drawn as two chips: the leg says which of the two
+  S.chosen=true;S.open=true;S.opener=rec.g.id;
+  render();
+  if(byKey)focusEl("infobox");
+}
+function openPart(id,opener,byKey){
+  if(!byKey&&dragEnded())return;                     // the end of a drag on the board is not a click
+  S.sel=id;S.chosen=true;S.open=true;S.opener=opener||"c-"+id;
+  render();
+  if(byKey)focusEl("infobox");
+}
+function closePanel(){
+  if(!S.open)return;
+  S.open=false;applyPanel();
+  const o=$(S.opener)||$("c-"+S.sel);if(o&&o.focus)o.focus();   // back to where the reader came from
+}
+function applyPanel(){
+  const pn=$("infopanel");pn.hidden=!S.open;pn.classList.toggle("left",S.dock==="left");
+  $("boardcard").classList.toggle("dockr",S.open&&S.dock==="right");$("boardcard").classList.toggle("dockl",S.open&&S.dock==="left");
+  $("infotitle").textContent=P[S.sel].title;
+  $("infomove").setAttribute("aria-label","Move this panel to the "+(S.dock==="left"?"right":"left")+" side");
+}
+function focusEl(id){const e=$(id);if(!e)return;try{e.setAttribute("tabindex","-1");e.focus({preventScroll:true});}catch(err){}}
+function scrollPanelTo(id){                          // scroll inside the pop-up only, never the page
+  const b=$("info"), e=$(id);
+  if(b&&e&&typeof e.offsetTop==="number")b.scrollTop=Math.max(0,e.offsetTop-8);
+}
+function scrollToBoard(){const b=$("boardcard");if(b&&b.scrollIntoView)b.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});}
+
+/* ---------- Zoom and pan. The view is the SVG's viewBox, always the board's own shape, so the photo, wires, rails, trace and legs move together. ---------- */
+const VB={w:1000,h:410,margin:20,maxZoom:12}, V={x:0,y:0,w:1000};
+const viewH=()=>V.w*VB.h/VB.w;
+function setView(x,y,w){                             // the one place the viewBox is set: clamps the zoom and keeps the view on the board (a small margin when zoomed in)
+  w=Math.max(VB.w/VB.maxZoom,Math.min(VB.w,w));
+  const h=w*VB.h/VB.w, z=VB.w/w, m=VB.margin*(1-1/z);
+  V.x=Math.max(-m,Math.min(VB.w-w+m,x));V.y=Math.max(-m,Math.min(VB.h-h+m,y));V.w=w;
+  svg.setAttribute("viewBox",V.x+" "+V.y+" "+w+" "+h);
+  const lvl=z>=5?"z3":z>=2.5?"z2":"z1";              // detail by zoom, see the z2 and z3 CSS
+  ["z1","z2","z3"].forEach(c=>svg.classList.toggle(c,c===lvl));
+  $("zoomread").textContent=(Math.round(z*10)/10)+"x";
+}
+function zoomAt(f,cx,cy){                            // zoom by a factor about a point in drawing units
+  const w=Math.max(VB.w/VB.maxZoom,Math.min(VB.w,V.w/f)), k=w/V.w;
+  setView(cx-(cx-V.x)*k,cy-(cy-V.y)*k,w);
+}
+function zoomCentre(f){zoomAt(f,V.x+V.w/2,V.y+viewH()/2);}
+function fitBoard(){setView(0,0,VB.w);}
+function zoomToPart(id){
+  const b=box(P[id]);let x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.h;
+  (PARTLEGS[id]||[]).forEach(r=>{x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x);y1=Math.max(y1,r.y);});
+  if(S.under){const t=y0;y0=mirrorY(y1);y1=mirrorY(t);}   // the view is in view units, so in the underside the chip's box is upside down
+  const pad=10, w=Math.max(x1-x0+2*pad,(y1-y0+2*pad)*VB.w/VB.h);
+  setView((x0+x1)/2-w/2,(y0+y1)/2-w*VB.h/VB.w/2,w);
+}
+function showOnBoard(x,y){                           // bring a point (in drawing units) into view without zooming out if the reader is already zoomed in further
+  y=vy(y);
+  const z=VB.w/V.w, mx=V.w*.12, my=viewH()*.12;
+  if(z>=3&&x>V.x+mx&&x<V.x+V.w-mx&&y>V.y+my&&y<V.y+viewH()-my)return;
+  const w=VB.w/Math.max(z,4);
+  setView(x-w/2,y-w*VB.h/VB.w/2,w);
+}
+const dragEnded=()=>!!S.dragAt&&Date.now()-S.dragAt<350;
+function wireBoard(){
+  const ptrs=new Map();let drag=null,pinch=0;
+  const rect=()=>{const r=svg.getBoundingClientRect?svg.getBoundingClientRect():{left:0,top:0,width:VB.w};return {left:r.left||0,top:r.top||0,k:V.w/(r.width||VB.w)};};
+  const dist=()=>{const q=[...ptrs.values()];return Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);};
+  svg.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const r=rect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode===1?.05:.0015)),V.x+(e.clientX-r.left)*r.k,V.y+(e.clientY-r.top)*r.k);
+  },{passive:false});
+  svg.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1)drag={moved:false,x:e.clientX,y:e.clientY};else if(drag){drag.moved=true;pinch=dist();}
+  });
+  svg.addEventListener("pointermove",e=>{
+    const q=ptrs.get(e.pointerId);if(!q||!drag)return;
+    if(ptrs.size===2){
+      q.x=e.clientX;q.y=e.clientY;const d=dist(), r=rect(), c=[...ptrs.values()], mx=(c[0].x+c[1].x)/2, my=(c[0].y+c[1].y)/2;
+      if(pinch&&d)zoomAt(d/pinch,V.x+(mx-r.left)*r.k,V.y+(my-r.top)*r.k);
+      pinch=d;drag.moved=true;return;
+    }
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;   // a click that wobbles a little is still a click
+    if(!drag.moved){drag.moved=true;svg.classList.add("panning");try{svg.setPointerCapture(e.pointerId);}catch(err){}}
+    const k=rect().k;setView(V.x-(e.clientX-q.x)*k,V.y-(e.clientY-q.y)*k,V.w);q.x=e.clientX;q.y=e.clientY;
+  });
+  const end=e=>{
+    if(!ptrs.delete(e.pointerId))return;
+    if(drag&&drag.moved)S.dragAt=Date.now();
+    pinch=0;if(!ptrs.size){svg.classList.remove("panning");drag=null;}
+  };
+  svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+  svg.addEventListener("keydown",e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const k=e.key, st=V.w*.12;
+    if(k==="+"||k==="=")zoomCentre(1.5);else if(k==="-"||k==="_")zoomCentre(1/1.5);else if(k==="0")fitBoard();
+    else if(k==="ArrowLeft")setView(V.x-st,V.y,V.w);else if(k==="ArrowRight")setView(V.x+st,V.y,V.w);
+    else if(k==="ArrowUp")setView(V.x,V.y-st,V.w);else if(k==="ArrowDown")setView(V.x,V.y+st,V.w);
+    else return;
+    e.preventDefault();
+  });
+  $("zoomin").addEventListener("click",()=>zoomCentre(1.5));
+  $("zoomout").addEventListener("click",()=>zoomCentre(1/1.5));
+  $("zoomfit").addEventListener("click",fitBoard);
+  $("zoomchip").addEventListener("click",()=>{if(S.chosen)zoomToPart(S.sel);});
+}
+
+/* ---------- Render the parts that change on a click ---------- */
+function render(){
+  const act=activeParts();
+  PARTS.forEach(p=>{
+    const g=$("c-"+p.id);
+    const mine=S.chosen&&S.sel===p.id;               // nothing is highlighted until the first click
+    g.classList.toggle("sel",mine);
+    g.classList.toggle("live",act.has(p.id)&&!mine);
+    g.classList.toggle("pulled",pulled(p.id));
+    g.classList.toggle("nopower",!!p.pull&&!pulled(p.id)&&ti.P[p.id]===false);
+  });
+  drawWires();
+  if(S.legmode==="check")paintLegs();               // the chosen candidate for an unknown U number can change the colours
+  const rbtn=$("railbtn");if(rbtn)rbtn.setAttribute("aria-pressed",S.rails?"true":"false");
+  const p=P[S.sel], out=pulled(p.id), info=$("info");
+  const keepScroll=S.pinPart===S.sel?info.scrollTop:0;   // re-drawing the same part keeps the pop-up where the reader had scrolled it
+  if(S.pinPart!==S.sel){S.pinPart=S.sel;S.pin=null;S.wref=null;S.mux="SN74LS245";S.rect=0;}   // a different chip: forget the picked pin, the chip choices and the picked chip
+  info.textContent="";POUT=null;
+  const add=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;(parent||info).appendChild(e);return e;};
+  add("div","ref",p.ref);add("h3","",p.title);add("div","part",p.part);add("p","",p.what);
+  const dl=add("dl");p.facts.forEach(f=>{add("dt","",f[0],dl);add("dd","",f[1],dl);});
+  const open=openChecks(p.id);
+  if(open.length){
+    const tc=add("div","tocheck");
+    const tb=add("button","linkish",open.length+(open.length===1?" thing":" things")+" to confirm on this "+(p.kind==="chip"?"chip":"part"),tc);
+    tb.id="tocheck-btn";tb.onclick=()=>goTo("checkcard");
+  }
+  drawPinout(add,p);
+  drawPortPins(add,p);
+  drawTrace();                                       // clears the lines when no pin is picked or the part has no pinout
+  const t=TP[p.id];
+  if(t){
+    if(t.pw.length){add("h4","","Power pins");const d2=add("dl");t.pw.forEach(f=>{add("dt","",f[0],d2);add("dd","",f[1],d2);});}
+    if(t.tp.length)add("h4","","Where to probe");
+    const tb=t.tp.length?add("table"):null;t.tp.forEach(r=>{const tr=add("tr","",null,tb);add("td","",r[0].length<14?"Pin "+r[0]:r[0],tr);const c=add("td","",null,tr);const b=add("b","",r[1]+". ",c);b.style.fontWeight="600";c.appendChild(document.createTextNode(r[2]));add("td","tool",r[3],tr);});
+  }
+  if(p.id==="pwr"){
+    add("h4","","Switch a supply off");
+    const row=add("div","row");row.style.marginBottom="10px";
+    RAILS.forEach(r=>{const b=add("button","",r[1]+(ti.rails[r[0]]?" on":" off"),row);b.id="rail-"+r[0];b.setAttribute("aria-pressed",ti.rails[r[0]]?"false":"true");b.onclick=()=>{ti.setRail(r[0],!ti.rails[r[0]]);S.rails=true;render();};});
+  }
+  if(p.dead){const d=add("div","dead");add("b","","With it missing: ",d);d.appendChild(document.createTextNode(p.dead));}
+  if(p.pull){const b=add("button",out?"primary":"",out?"Put this chip back":"Pull this chip out");b.id="pullbtn";b.style.marginBottom="10px";b.onclick=()=>{ti.setPresent(p.id,out);render();};}
+  const l=add("dl");l.id="livedl";
+  info.scrollTop=keepScroll;
+  $("fixall").disabled=!TI99.PARTS.some(pulled)&&RAILS.every(r=>ti.rails[r[0]]);
+  drawRails();
+  document.querySelectorAll("button.net").forEach(b=>{b.setAttribute("aria-pressed",S.scen==null&&S.nets.has(b.dataset.n)?"true":"false");b.disabled=S.scen!=null;});
+  document.querySelectorAll("#scens button").forEach((b,i)=>b.setAttribute("aria-pressed",S.scen===i?"true":"false"));
+  const sb=$("stepbox");sb.textContent="";
+  if(S.scen==null){
+    const n=[...S.nets], pEl=document.createElement("p");
+    pEl.textContent=n.length?NETS[n[n.length-1]].label+": "+NETS[n[n.length-1]].note:"Pick a walkthrough above to step through what the board does, one stage at a time.";
+    sb.appendChild(pEl);
+  }else{
+    const sc=SCENS[S.scen];
+    const nn=document.createElement("div");nn.className="n";nn.textContent=sc.name.toUpperCase()+"  STEP "+(S.step+1)+" OF "+sc.steps.length;
+    const pEl=document.createElement("p");pEl.textContent=sc.steps[S.step].t;sb.append(nn,pEl);
+  }
+  $("prev").disabled=S.scen==null||S.step===0;
+  $("next").disabled=S.scen==null||S.step===SCENS[S.scen].steps.length-1;
+  $("stop").disabled=S.scen==null;
+  applyPanel();tabLegs();updateReadout();
+  $("zoomchip").disabled=!S.chosen;
+  updateStatus();
+}
+
+/* ---------- Live readings ---------- */
+function pill(name,val,ok){const d=document.createElement("div");d.className="pill "+(ok?"ok":"no");const s=document.createElement("span");s.textContent=name;const b=document.createElement("b");b.textContent=val;d.append(s,b);return d;}
+let hasSignal=false;
+function updateStatus(){
+  const ck=$("checks");ck.textContent="";
+  const st=ti.state(), hx=v=>">"+v.toString(16).toUpperCase().padStart(4,"0");
+  const pic=!ti.powered?"Off":!hasSignal?"No signal":(ti.vreg[1]&0x40)?"Showing":"Blank";
+  const tones=[0,1,2,3].filter(i=>ti.satt[i]<15).length;
+  const snd=!ti.powered?"Off":(!ti.P.snd||!ti.videoClock())?"Dead":tones?tones+" channel"+(tones>1?"s":""):"Quiet";
+  ck.append(pill("Processor",st,st==="Running"),pill("Program at",ti.powered?hx(ti.PC):"-",st==="Running"),pill("Picture",pic,pic==="Showing"),pill("Sound chip",snd,snd!=="Dead"&&snd!=="Off"));
+  let why="";
+  if(ti.powered){
+    if(st==="Stuck waiting")why=ti.hung+". The video chip supplies that clock.";
+    else if(st==="No clock")why="The processor has no clock, so it has stopped.";
+    else if(st==="No processor")why="The processor socket is empty.";
+    else if(st==="Processor unpowered")why="The processor is missing one of its three supplies.";
+    const gone=TI99.PARTS.filter(pulled).map(id=>P[id].title);
+    if(gone.length)why+=(why?" ":"")+"Pulled: "+gone.join(", ")+".";
+    const off=RAILS.filter(r=>!ti.rails[r[0]]).map(r=>r[1]);
+    if(off.length)why+=(why?" ":"")+"Supply off: "+off.join(", ")+". Chips that need it are treated as dead.";
+  }
+  $("why").textContent=why;
+  const l=$("livedl");
+  if(l){l.textContent="";ti.live(S.sel).forEach(f=>{const a=document.createElement("dt");a.textContent=f[0];const b=document.createElement("dd");b.textContent=f[1];l.append(a,b);});}
+}
+
+/* ---------- The scope ----------
+   Shows one leg's signal over time, drawn from the history that core.js keeps (ti.traceWave). A leg shows a signal only when the history can produce it:
+   the processor's own pins, the clock driver's four outputs, and anything on the same wire as one of those (the same rule as the live leg colours: from the
+   schematic, not confirmed, and never through a resistor or any other part). Any other leg says "Not worked out by the simulation yet" and draws nothing.
+   Recording is switched on only while a channel holds a signal the history can produce, and not while the scope is held. */
+const SC_NOTWORKED="Not worked out by the simulation yet";
+const SC_COL={A:"#ffb53d",B:"#5ec8ff"};
+function scopeOwn(rec){                              // the signal a leg itself carries, if it is a pin of the processor or the clock driver
+  if(!rec||rec.rail||rec.rect!==0||typeof ti.traceSignalOf!=="function")return null;
+  const chip=rec.part==="cpu"?"cpu":rec.part==="clk"?"clk":null;
+  if(!chip)return null;
+  const sig=ti.traceSignalOf(chip,rec.pin);
+  return sig?{sig:sig,chip:chip}:null;
+}
+function scopeNetLegs(){                             // legs by wire, not counting supply wires
+  if(SC.net)return SC.net;
+  const m=Object.create(null);
+  LEGS.forEach(r=>{if(r.net&&!r.pnet)(m[r.net]=m[r.net]||[]).push(r);});
+  return (SC.net=m);
+}
+function scopeSignalOf(rec){
+  const own=scopeOwn(rec);
+  if(own)return own;
+  if(!rec||!rec.net||rec.pnet)return null;
+  let found=null;
+  const list=scopeNetLegs()[rec.net]||[];
+  for(let i=0;i<list.length;i++){
+    const o=scopeOwn(list[i]);
+    if(!o)continue;
+    if(!found)found=o;else if(found.sig!==o.sig||found.chip!==o.chip)return null;   // two different signals claim the wire: say nothing
+  }
+  return found;
+}
+function scopePinInSpec(spec,pin){                   // "8, 9, 25, 28" or "10 to 24" or "7, 9 to 15"
+  if(!/^\d+( to \d+)?(, \d+( to \d+)?)*$/.test(spec))return false;
+  return spec.split(", ").some(p=>{const q=p.split(" to ");return q.length===1?+q[0]===pin:pin>=+q[0]&&pin<=+q[1];});
+}
+function scopeHealthy(rec){                          // the "Where to probe" note for this leg's own chip, when it has a row for this pin
+  const t=TP[rec.part];if(!t)return "";
+  for(let i=0;i<t.tp.length;i++){
+    const r=t.tp[i];
+    if(scopePinInSpec(r[0],rec.pin))return r[1]+". "+r[2]+(/[.!?]$/.test(r[2])?"":".");
+  }
+  return "";
+}
+function scopeLabel(rec,s){                          // a leg that carries a signal only along the wire says so
+  return legRefText(rec)+" pin "+rec.pin+(rec.name?" "+rec.name:"")+(s&&!scopeOwn(rec)?" (on the same wire as the "+(s.chip==="cpu"?"processor's ":"clock driver's ")+s.sig+")":"");
+}
+function scopeSet(ch,rec){
+  if(!rec)return;
+  const s=scopeSignalOf(rec);
+  SC[ch]={rec:rec,sig:s?s.sig:null,chip:s?s.chip:null,label:scopeLabel(rec,s),health:s?scopeHealthy(rec):""};
+  scopeChanged();
+}
+function scopeClear(ch){SC[ch]=null;scopeChanged();}
+function scopeWant(){return !!((SC.A&&SC.A.sig)||(SC.B&&SC.B.sig))&&!SC.hold;}
+function scopeSync(){                                // recording only while it is wanted
+  if(typeof ti.traceOn==="function"){const w=scopeWant();if(ti.tr!==w)ti.traceOn(w);}
+}
+function scopeDirty(){SC.dirty=true;SC.idle=true;}
+function scopeChanged(){scopeSync();scopeTexts();scopeDirty();}
+function scopePick(){                                // called whenever the readout is refreshed: a newly picked leg goes on channel A when A is empty
+  if(!SC.els.sendA)return;
+  const rec=pickedRec(), key=rec?rec.key:null;
+  if(key!==SC.seen){SC.seen=key;if(rec&&!SC.A)scopeSet("A",rec);}
+  SC.els.sendA.disabled=!rec;SC.els.sendB.disabled=!rec;
+}
+function scopeMs(us){return us<1000?us+(us===1?" microsecond":" microseconds"):(us/1000)+(us===1000?" millisecond":" milliseconds");}
+function scopeTexts(){                               // the parts of the card that are plain text
+  ["A","B"].forEach(ch=>{
+    const c=SC[ch], n=SC.els["name"+ch], k=ch.toLowerCase();
+    n.textContent=c?c.label+(c.sig?"":". "+SC_NOTWORKED+"."):"Empty. Pick a leg, then send it here.";
+    n.classList.toggle("empty",!c);
+    SC.els["clear"+ch].disabled=!c;
+    SC.els["health"+ch].textContent=c&&c.health?"What the notes say to expect ("+ch+"): "+c.health:"";
+    if(!c)SC.els["read"+ch].textContent="";
+  });
+}
+function scopeFmtRate(v){return v>=1e6?(v/1e6).toFixed(2)+" million":v>=1e4?Math.round(v/1e3)+" thousand":v>=1e3?(v/1e3).toFixed(1)+" thousand":String(Math.round(v));}
+function scopeFmtHz(f){return f>=1e6?(f/1e6).toFixed(2)+" MHz":f>=1e3?(f/1e3).toFixed(2)+" kHz":f.toFixed(1)+" Hz";}
+function scopeReadText(ch,w,st){
+  if(!w||w.level0==null&&!w.edges.length)return "No history yet.";
+  let hasDrive=false;if(w.level0==="H"||w.level0==="L")hasDrive=true;w.edges.forEach(e=>{if(e[1]!=="Z")hasDrive=true;});
+  if(w.periodic)hasDrive=true;
+  if(!hasDrive)return "Not driven (floating) in this window.";
+  const parts=[];
+  parts.push("High for "+(st.high==null?"-":Math.round(st.high*100))+"% of the time");
+  parts.push(st.rising?scopeFmtRate(st.perSec)+" pulses a second (counted in this window)":"no pulses in this window");
+  if(st.freq!=null)parts.push("regular: "+scopeFmtHz(st.freq));
+  return parts.join(". ")+".";
+}
+function scopeWindow(){                              // {t0, W, note}: the stretch of time on screen
+  const R=ti.traceRange(), W=Math.round(SC_TDIV[SC.tdiv]*30*1000)/1000, newest=R.newest;
+  let t0=newest-W, note="";
+  const a=SC.A;
+  if(SC.trig!=="off"){
+    if(!a||!a.sig)note="The trigger works on channel A, which has no signal.";
+    else{
+      const want=SC.trig==="rise"?"H":"L";
+      let hi=newest-W, chunk=W, found=null;
+      while(hi>R.oldest&&found==null){
+        const lo=Math.max(R.oldest,hi-chunk), w=ti.traceWave(a.sig,lo,hi,{chip:a.chip,maxEdges:60000});
+        if(!w)break;
+        if(w.periodic){                              // a very fast clock: its edges repeat exactly, so take the latest one
+          const p=w.periodic, k=Math.floor((hi-p.offset-(want==="H"?0:p.width))/p.period), e=p.offset+(want==="H"?0:p.width)+k*p.period;
+          if(e>lo&&e<=hi)found=e;
+        }else{
+          let prev=w.level0;const ed=w.edges;
+          const prevAt=i=>i>0?ed[i-1][1]:w.level0;
+          for(let i=ed.length-1;i>=0;i--){if(ed[i][1]===want&&prevAt(i)===(want==="H"?"L":"H")){found=ed[i][0];break;}}
+        }
+        hi=lo;chunk*=2;
+      }
+      if(found!=null)t0=found;else note="No matching edge with a full screen after it yet, so this is the latest screen.";
+    }
+  }
+  return {t0:t0,W:W,note:note,oldest:R.oldest,newest:newest};
+}
+/* Drawing */
+function scopeLayout(){
+  const cv=SC.cv;if(!cv||!SC.ctx)return false;
+  const w=Math.max(200,Math.round(cv.clientWidth||310)), h=Math.round(w*0.8), dpr=window.devicePixelRatio||1;
+  if(w!==SC.w||h!==SC.h||dpr!==SC.dpr){
+    SC.w=w;SC.h=h;SC.dpr=dpr;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+"px";
+    if(SC.ctx.setTransform)SC.ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  return true;
+}
+const SC_G={gut:26,top:4,right:4,bot:4};            // left gutter holds the channel labels
+function scopeGrid(ctx,msg){
+  const W=SC.w, H=SC.h, x0=SC_G.gut, x1=W-SC_G.right, y0=SC_G.top, y1=H-SC_G.bot, dw=(x1-x0)/10, dh=(y1-y0)/8;
+  ctx.fillStyle="#0a0f0c";ctx.fillRect(0,0,W,H);
+  ctx.lineWidth=1;ctx.strokeStyle="#1f3a2c";ctx.beginPath();
+  for(let i=0;i<=10;i++){const x=Math.round(x0+i*dw)+.5;ctx.moveTo(x,y0);ctx.lineTo(x,y1);}
+  for(let j=0;j<=8;j++){const y=Math.round(y0+j*dh)+.5;ctx.moveTo(x0,y);ctx.lineTo(x1,y);}
+  ctx.stroke();
+  ctx.strokeStyle="#2f5b46";ctx.beginPath();                       // centre lines
+  ctx.moveTo(Math.round(x0+5*dw)+.5,y0);ctx.lineTo(Math.round(x0+5*dw)+.5,y1);ctx.moveTo(x0,Math.round(y0+4*dh)+.5);ctx.lineTo(x1,Math.round(y0+4*dh)+.5);
+  ctx.stroke();
+  ctx.strokeStyle="#2f5b46";ctx.strokeRect(x0+.5,y0+.5,x1-x0-1,y1-y0-1);
+  if(msg){
+    ctx.font="500 13px 'IBM Plex Sans',system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle="#e8e6df";
+    const words=msg.split(" "), lines=[];let cur="";
+    words.forEach(wd=>{const t=cur?cur+" "+wd:wd;if(ctx.measureText&&ctx.measureText(t).width>x1-x0-24&&cur){lines.push(cur);cur=wd;}else cur=t;});
+    lines.push(cur);
+    lines.forEach((ln,i)=>ctx.fillText(ln,(x0+x1)/2,(y0+y1)/2+(i-(lines.length-1)/2)*18));
+    ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  }
+  return {x0:x0,x1:x1,y0:y0,y1:y1,dw:dw,dh:dh};
+}
+function scopeTrace(ctx,g,lane,col,w,win,ch){
+  const top=g.y0+lane*4*g.dh, yH=top+0.7*g.dh, yL=top+3.2*g.dh, yZ=(yH+yL)/2, pw=g.x1-g.x0, W=win.W;
+  const X=t=>g.x0+(t-win.t0)/W*pw, Y={H:yH,L:yL,Z:yZ};
+  // the label at the left edge: a letter in a box, at the trace's resting height
+  ctx.fillStyle=col;ctx.fillRect(2,yL-8,18,16);ctx.fillStyle="#14161a";ctx.font="700 13px 'IBM Plex Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(ch,11,yL+.5);
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  if(!w||w.level0==null&&!w.edges.length&&!w.periodic)return;
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;ctx.lineJoin="miter";
+  const from=Math.max(w.from,win.t0), to=Math.min(w.to,win.t0+W);
+  if(!(to>from))return;
+  // segments [start, end, level]
+  const segs=[];
+  if(w.periodic){segs.push([from,to,"B"]);}
+  else{let t=from,lv=w.level0;for(const e of w.edges){if(e[0]>to)break;if(e[0]>t||lv!==e[1]){if(e[0]>t)segs.push([t,e[0],lv]);}t=Math.max(t,e[0]);lv=e[1];}segs.push([t,to,lv]);}
+  const dense=w.periodic||w.edges.length>pw*1.5;
+  if(dense){                                        // more edges than pixels: for each pixel column say whether the line was high, low or both
+    const cols=Math.max(1,Math.floor(pw)), hasH=new Uint8Array(cols), hasL=new Uint8Array(cols), hasZ=new Uint8Array(cols);
+    segs.forEach(sg=>{
+      const c0=Math.max(0,Math.min(cols-1,Math.floor((X(sg[0])-g.x0)))), c1=Math.max(0,Math.min(cols-1,Math.floor((X(sg[1])-g.x0)-1e-6)));
+      for(let c=c0;c<=c1;c++){if(sg[2]==="H"||sg[2]==="B")hasH[c]=1;if(sg[2]==="L"||sg[2]==="B")hasL[c]=1;if(sg[2]==="Z")hasZ[c]=1;}
+    });
+    for(let c=0;c<cols;c++){
+      const x=g.x0+c;
+      if(hasH[c]&&hasL[c])ctx.fillRect(x,yH-1,1,yL-yH+2);else if(hasH[c])ctx.fillRect(x,yH-1,1,2);else if(hasL[c])ctx.fillRect(x,yL-1,1,2);else if(hasZ[c])ctx.fillRect(x,yZ-1,1,1);
+    }
+    return;
+  }
+  ctx.beginPath();let pen=null;                     // a stepped line for high and low; not driven is a dashed line half way up
+  const zs=[];
+  segs.forEach(sg=>{
+    if(sg[2]==="Z"){zs.push(sg);pen=null;return;}
+    const xa=X(sg[0]), xb=X(sg[1]), y=Y[sg[2]];
+    if(pen==null)ctx.moveTo(xa,y);else{ctx.lineTo(xa,pen);ctx.lineTo(xa,y);}
+    ctx.lineTo(xb,y);pen=y;
+  });
+  ctx.stroke();
+  if(zs.length){ctx.save();if(ctx.setLineDash)ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.beginPath();zs.forEach(sg=>{ctx.moveTo(X(sg[0]),yZ);ctx.lineTo(X(sg[1]),yZ);});ctx.stroke();ctx.restore();}
+}
+function scopeSay(txt){if(SC.els.status.textContent!==txt)SC.els.status.textContent=txt;}   // the status line is a live region: only touch it when the words change
+function scopeDrawIdle(){
+  if(!scopeLayout())return;
+  const msg=!ti.powered?"Switch the console on to see signals":"Pick a leg on the board and its signal will appear here.";
+  const g=scopeGrid(SC.ctx,msg);
+  scopeSay(msg);
+  SC.cv.setAttribute("aria-label","Scope screen. "+msg+".");
+}
+function scopeDraw(){
+  if(!scopeLayout())return;
+  const ctx=SC.ctx;
+  const chans=["A","B"].map(ch=>SC[ch]);
+  if(!ti.powered){const g=scopeGrid(ctx,"Switch the console on to see signals");scopeSay("Switch the console on to see signals");SC.cv.setAttribute("aria-label","Scope screen. Switch the console on to see signals.");["A","B"].forEach((ch,i)=>{if(chans[i])scopeTrace(ctx,g,i,SC_COL[ch],null,{t0:0,W:1},ch);});return;}
+  const win=scopeWindow(), g=scopeGrid(ctx,null);
+  const info=[];
+  ["A","B"].forEach((ch,i)=>{
+    const c=chans[i];
+    if(!c){SC.els["read"+ch].textContent="";return;}
+    if(!c.sig){scopeTrace(ctx,g,i,SC_COL[ch],null,win,ch);
+      ctx.fillStyle="#9aa1a9";ctx.font="500 12px 'IBM Plex Sans',system-ui,sans-serif";ctx.fillText(SC_NOTWORKED,g.x0+8,g.y0+i*4*g.dh+2*g.dh);
+      SC.els["read"+ch].textContent=ch+": "+SC_NOTWORKED+".";info.push(ch+" "+SC_NOTWORKED);return;}
+    const w=ti.traceWave(c.sig,win.t0,win.t0+win.W,{chip:c.chip});
+    if(!w){scopeTrace(ctx,g,i,SC_COL[ch],null,win,ch);
+      ctx.fillStyle="#9aa1a9";ctx.font="500 12px 'IBM Plex Sans',system-ui,sans-serif";ctx.fillText(SC_NOTWORKED,g.x0+8,g.y0+i*4*g.dh+2*g.dh);
+      SC.els["read"+ch].textContent=ch+": "+SC_NOTWORKED+" (the chip is not in its socket).";info.push(ch+" "+SC_NOTWORKED);return;}
+    scopeTrace(ctx,g,i,SC_COL[ch],w,win,ch);
+    const st=TI99.waveStats(w), txt=scopeReadText(ch,w,st);
+    SC.els["read"+ch].textContent="";
+    const b=document.createElement("b");b.textContent=ch;SC.els["read"+ch].append(b,document.createTextNode(" "+txt));
+    info.push(ch+" "+c.label+". "+txt);
+  });
+  ctx.fillStyle="#9aa1a9";ctx.font="500 12px 'IBM Plex Mono',monospace";ctx.textAlign="right";
+  ctx.fillText(scopeMs(SC_TDIV[SC.tdiv])+" per division",g.x1-4,g.y1-5);ctx.textAlign="left";
+  let st="";
+  if(SC.hold)st="Held. The screen shows what was captured when you pressed Hold. Press Run for a fresh capture.";
+  else if(win.oldest>win.t0)st="Collecting history: the left part of the screen has not happened yet.";
+  else st="Running.";
+  if(win.note)st=win.note+" "+st;
+  if(SC.trig!=="off"&&!win.note&&SC.A&&SC.A.sig)st="Triggered on channel A. "+st;
+  scopeSay(st);
+  SC.cv.setAttribute("aria-label","Scope screen, "+scopeMs(SC_TDIV[SC.tdiv])+" per division. "+info.join(" "));
+}
+function scopeFrame(){                               // called once per animation frame
+  if(!SC.cv)return;
+  if(!SC.A&&!SC.B){if(SC.idle){SC.idle=false;SC.dirty=false;scopeDrawIdle();}return;}
+  const stamp=[ti.powered?1:0,ti.traceRange().newest,ti.sock.cpu?1:0,ti.P.clk?1:0,ti.P.x12?1:0,ti.P.s9901?1:0,SC.tdiv,SC.trig,SC.hold?1:0,SC.cv.clientWidth||0].join("|");
+  if(!SC.dirty&&stamp===SC.stamp)return;               // nothing new to show (held, or the machine is off)
+  SC.stamp=stamp;SC.dirty=false;SC.idle=false;
+  scopeDraw();
+}
+function buildScope(){
+  const card=$("scopecard");
+  const mk=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;(parent||card).appendChild(e);return e;};
+  try{
+    const v=parseFloat(localStorage.getItem("ti99-scope-tdiv")), i=SC_TDIV.indexOf(v);if(i>=0)SC.tdiv=i;
+    const g=localStorage.getItem("ti99-scope-trig");if(g==="off"||g==="rise"||g==="fall")SC.trig=g;
+  }catch(e){}
+  const E=SC.els;
+  mk("p","note","Pick a leg on the board, or in a pinout, and it goes on channel A. Pick another and press Send to channel B to see the two together.").id="scope-help";
+  ["A","B"].forEach(ch=>{
+    const row=mk("div","sc-chan"), k=ch.toLowerCase();
+    const tag=mk("span","sc-tag "+k,ch,row);tag.setAttribute("aria-hidden","true");
+    E["name"+ch]=mk("span","sc-name empty","",row);E["name"+ch].id="scope-chan-"+k;
+    const cl=mk("button","","Clear",row);cl.id="scope-clear-"+k;cl.setAttribute("aria-label","Clear channel "+ch);cl.addEventListener("click",()=>scopeClear(ch));E["clear"+ch]=cl;
+  });
+  const send=mk("div","row sc-send");
+  E.sendA=mk("button","","Send to channel A",send);E.sendA.id="scope-send-a";E.sendA.addEventListener("click",()=>{const r=pickedRec();if(r)scopeSet("A",r);});
+  E.sendB=mk("button","","Send to channel B",send);E.sendB.id="scope-send-b";E.sendB.addEventListener("click",()=>{const r=pickedRec();if(r)scopeSet("B",r);});
+  E.sendA.disabled=true;E.sendB.disabled=true;
+  const cv=mk("canvas","");cv.id="scopecanvas";cv.setAttribute("role","img");cv.setAttribute("aria-label","Scope screen");
+  SC.cv=cv;try{SC.ctx=cv.getContext("2d");}catch(e){SC.ctx=null;}
+  E.status=mk("p","sc-status","");E.status.id="scope-status";E.status.setAttribute("role","status");E.status.setAttribute("aria-live","polite");
+  const ctl=mk("div","sc-ctl");
+  const l1=mk("label","","Time per division",ctl);l1.setAttribute("for","scope-tdiv");
+  const sel=mk("select","",null,ctl);sel.id="scope-tdiv";
+  SC_TDIV.forEach((us,i)=>{const o=mk("option","",scopeMs(us),sel);o.value=String(us);});
+  sel.value=String(SC_TDIV[SC.tdiv]);
+  sel.addEventListener("change",()=>{const i=SC_TDIV.indexOf(parseFloat(sel.value));if(i<0)return;SC.tdiv=i;try{localStorage.setItem("ti99-scope-tdiv",String(SC_TDIV[i]));}catch(e){}scopeDirty();});
+  E.tdiv=sel;
+  const hb=mk("button","","Hold",ctl);hb.id="scope-hold";hb.setAttribute("aria-label","Hold the capture");
+  hb.addEventListener("click",()=>{SC.hold=!SC.hold;hb.textContent=SC.hold?"Run":"Hold";hb.setAttribute("aria-label",SC.hold?"Run: start a fresh capture":"Hold the capture");scopeSync();scopeDirty();});
+  E.hold=hb;
+  const l2=mk("label","","Trigger",ctl);l2.setAttribute("for","scope-trig");
+  const tg=mk("select","",null,ctl);tg.id="scope-trig";
+  [["off","Off"],["rise","Rising edge on A"],["fall","Falling edge on A"]].forEach(o=>{const op=mk("option","",o[1],tg);op.value=o[0];});
+  tg.value=SC.trig;
+  tg.addEventListener("change",()=>{const v=tg.value;if(v!=="off"&&v!=="rise"&&v!=="fall")return;SC.trig=v;try{localStorage.setItem("ti99-scope-trig",v);}catch(e){}scopeDirty();});
+  E.trig=tg;
+  ["A","B"].forEach(ch=>{const r=mk("p","sc-read","");r.id="scope-read-"+ch.toLowerCase();E["read"+ch]=r;});
+  ["A","B"].forEach(ch=>{const r=mk("p","sc-health","");r.id="scope-health-"+ch.toLowerCase();E["health"+ch]=r;});
+  const n=mk("p","note","About these shapes. The edges are drawn as perfect squares, and a real scope shows rounded edges, some ringing and the real voltages. Timing comes from the simulation's simplified clock counting, so the order of events and the rough gaps between them are right, but the exact widths are not. Accesses that follow straight on from each other are drawn as one long stretch. The simulated console draws 60 frames a second and a UK console draws 50, so signals that happen once a frame, such as the interrupt line, repeat a little faster here. Data pins are drawn holding their last value between accesses, where the real pins are not driven then. Levels are drawn as plain high and low (about 5 V for most signals; the processor's four clock inputs swing to about 12 V, from the SAMS guide).");
+  n.id="scope-honesty";
+  if(window.addEventListener)window.addEventListener("resize",scopeDirty);
+  scopeTexts();
+  scopeDirty();
+}
+
+/* ---------- The running machine ---------- */
+const cv=$("tv"), ctx=cv.getContext("2d"), img=ctx.createImageData(320,240), px=new Uint32Array(img.data.buffer);
+const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last=0, ticks=0, speed=1, snowDrawn=false;
+function snow(){for(let i=0;i<px.length;i++){const v=(Math.random()*90)|0;px[i]=0xFF000000|(v<<16)|(v<<8)|v;}}
+function tick(ts){
+  requestAnimationFrame(tick);
+  const dt=Math.min(50,ts-last||16);last=ts;
+  if(ti.powered){
+    ti.clearAct();
+    ti.run(Math.max(12,Math.round(dt*3000*speed)));
+    const run=ti.cpuRuns()?1:0;ti.act.clk=run;ti.act.x12=run;ti.act.x10=ti.videoClock()?1:0;
+    hasSignal=ti.render(px);
+    if(!hasSignal){if(!still||!snowDrawn){snow();snowDrawn=true;}}else snowDrawn=false;
+    ctx.putImageData(img,0,0);
+  }
+  PARTS.forEach(p=>{                       // chips glow when they are used, then fade
+    if(!p.pull)return;
+    const n=ti.powered&&!pulled(p.id)?ti.act[p.id]:0, t=n?Math.min(.6,.22+Math.log10(1+n)/9):0;
+    const v=Math.max(t,p.lvl*.8);
+    if(Math.abs(v-p.lvl)>.01){p.lvl=v<.02?0:v;p.glow.style.opacity=p.lvl;}
+  });
+  updateAudio();
+  scopeFrame();                            // at most once a frame, and only when the scope has a channel set
+  if(++ticks%8===0){updateStatus();updateLegs();}   // about 8 times a second
+}
+function setPower(on){
+  ti.powerOn(on);
+  $("power").textContent=on?"Switch off":"Switch on";
+  $("power").setAttribute("aria-pressed",on?"true":"false");
+  if(!on){px.fill(0xFF060505);ctx.putImageData(img,0,0);hasSignal=false;}
+  showMsg();updateStatus();scopeDirty();
+  if(S.legmode!=="check")setLegMode(on?"live":"type");   // follows the switch; the reader can still override with the buttons, and Drawings compared is left alone
+}
+function showMsg(){
+  const m=$("tvmsg");
+  m.hidden=ti.romsReady();
+  $("power").disabled=!ti.romsReady();
+}
+
+/* ---------- ROM files ---------- */
+function b64(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);}
+function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function takeFiles(fileList){
+  const files=[];
+  for(const f of fileList)files.push({name:f.name,data:new Uint8Array(await f.arrayBuffer())});
+  let got=[];
+  try{got=await ti.loadFiles(files);}catch(e){got=[];}
+  if(ti.romsReady()){
+    try{localStorage.setItem("ti99-console-roms",b64(ti.rom)+"|"+b64(ti.grom));}catch(e){}
+    setPower(true);$("tvbox").focus();
+  }else{
+    const h=ti.have, miss=[["romh","ROM high bytes"],["roml","ROM low bytes"],["g0","GROM 0"],["g1","GROM 1"],["g2","GROM 2"]].filter(x=>!h[x[0]]).map(x=>x[1]);
+    $("tvmsg").querySelector("span").textContent=(got.length?"Found "+got.join(", ")+". ":"Those files were not recognised. ")+"Still missing: "+miss.join(", ")+". Try ti99_4a.zip from your MAME roms folder.";
+  }
+}
+function restoreRoms(){
+  try{
+    const s=localStorage.getItem("ti99-console-roms");if(!s)return;
+    const parts=s.split("|"), r=unb64(parts[0]), g=unb64(parts[1]);
+    if(r.length!==0x2000||g.length!==0x6000)return;
+    ti.rom.set(r);ti.grom.set(g);Object.keys(ti.have).forEach(k=>ti.have[k]=true);
+  }catch(e){}
+}
+
+/* ---------- Keyboard ---------- */
+const SYM={"Backspace":["FCTN","S"],"ArrowLeft":["FCTN","S"],"ArrowRight":["FCTN","D"],"ArrowUp":["FCTN","E"],"ArrowDown":["FCTN","X"],"Escape":["FCTN","9"],
+ '"':["FCTN","P"],"'":["FCTN","O"],"?":["FCTN","I"],"_":["FCTN","U"],"+":["SHIFT","="],"-":["SHIFT","/"],"*":["SHIFT","8"],"(":["SHIFT","9"],")":["SHIFT","0"],
+ ":":["SHIFT",";"],"!":["SHIFT","1"],"@":["SHIFT","2"],"#":["SHIFT","3"],"$":["SHIFT","4"],"%":["SHIFT","5"],"^":["SHIFT","6"],"&":["SHIFT","7"],"<":["SHIFT",","],">":["SHIFT","."]};
+const held={};
+function keyNames(e){
+  const k=e.key;
+  if(SYM[k])return {exact:true,keys:SYM[k]};
+  if(k==="Enter")return {keys:["ENTER"]};
+  if(k==="Shift")return {keys:["SHIFT"]};
+  if(k==="Control")return {keys:["CTRL"]};
+  if(k==="Alt")return {keys:["FCTN"]};
+  if(k.length===1){const u=k.toUpperCase();if(/[A-Z0-9 =.,\/;]/.test(u))return {keys:[u]};}
+  return null;
+}
+function syncKeys(){
+  const list=Object.values(held), exact=list.filter(h=>h.exact), use=exact.length?exact:list, out={};
+  use.forEach(h=>h.keys.forEach(k=>out[k]=true));
+  ti.keys=out;
+}
+function wireKeys(){
+  const box=$("tvbox");
+  box.addEventListener("keydown",e=>{const m=keyNames(e);if(!m)return;e.preventDefault();held[e.code]=m;syncKeys();});
+  box.addEventListener("keyup",e=>{delete held[e.code];if(e.key==="Shift"||e.key==="Alt"||e.key==="Control")Object.keys(held).forEach(c=>{if(held[c].exact)delete held[c];});syncKeys();});
+  box.addEventListener("blur",()=>{Object.keys(held).forEach(c=>delete held[c]);syncKeys();});
+  box.addEventListener("dragover",e=>e.preventDefault());
+  box.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)takeFiles(e.dataTransfer.files);});
+}
+
+/* ---------- Sound ---------- */
+let audio=null;
+function toggleSound(){
+  try{
+    if(!audio){
+      const AC=window.AudioContext||window.webkitAudioContext, c=new AC(), master=c.createGain();
+      master.gain.value=.05;master.connect(c.destination);
+      audio={c:c,osc:[],gain:[],on:false};
+      for(let i=0;i<3;i++){const o=c.createOscillator(),g=c.createGain();o.type="square";g.gain.value=0;o.connect(g);g.connect(master);o.start();audio.osc.push(o);audio.gain.push(g);}
+    }
+    audio.on=!audio.on;if(audio.on)audio.c.resume();
+    $("sound").setAttribute("aria-pressed",audio.on?"true":"false");
+  }catch(e){$("sound").disabled=true;}
+}
+function updateAudio(){
+  if(!audio)return;
+  for(let i=0;i<3;i++){
+    const hz=ti.toneHz(i), ok=audio.on&&ti.powered&&ti.P.snd&&ti.videoClock()&&ti.satt[i]<15&&hz>30&&hz<12000;
+    audio.gain[i].gain.value=ok?Math.pow(10,-ti.satt[i]/10):0;
+    if(ok)audio.osc[i].frequency.value=hz;
+  }
+}
+
+/* ---------- The "To confirm on a real board" card. Built once; render() and updateStatus() never touch it. ---------- */
+function buildChecklist(){
+  const card=$("checkcard");card.textContent="";
+  const mk=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;(parent||card).appendChild(e);return e;};
+  mk("h2","","To confirm on a real board");
+  mk("p","intro","Some facts in this tool are not confirmed, so check them on your own console and record what you find here (it is saved in this browser only). Do continuity and resistance checks only with the console unplugged; for voltage checks keep the black lead on ground and take care not to touch two pins at once.");
+  const prog=mk("p","");prog.id="chk-progress";prog.setAttribute("aria-live","polite");
+  const rows={};
+  const paintRow=id=>{const r=rows[id], s=chkStatus(id);r.row.className="chk"+(s==="ok"?" ok":s==="diff"?" diff":"");CHECK_STATUS.forEach(x=>{r.radios[x[0]].checked=x[0]===s;});};
+  const paintProgress=()=>{prog.textContent=checkedCount()+" of "+CHECKS.length+" checked";};
+  const summary=()=>{
+    const lines=["TI-99/4A Motherboard Explorer: my checks ("+checkedCount()+" of "+CHECKS.length+" checked)"];
+    CHECKS.forEach(c=>{const r=CHK[c.id];lines.push(c.id+" | "+STATUS_NAME[r?r.s:"none"]+" | "+((r&&r.n)||"(no note)"));});
+    return lines.join("\n");
+  };
+  const out={ta:null};
+  const syncOut=()=>{if(out.ta&&!out.ta.hidden)out.ta.value=summary();};
+  const setStatus=(id,s)=>{chkRec(id).s=s;saveChecks();paintRow(id);paintProgress();syncOut();render();};   // render() redraws the pin marks in the notes card only
+  CHECKS.forEach(c=>{
+    const row=mk("div","chk");row.id="chk-"+c.id;
+    const head=mk("div","chk-head",null,row);
+    const tb=mk("button","chk-title",c.title,head);tb.id="chk-title-"+c.id;tb.setAttribute("title","Show this part on the board");
+    tb.addEventListener("click",()=>{openPart(c.part,"c-"+c.part,true);scrollToBoard();});
+    mk("span","chk-tag",CHECK_KINDS[c.kind],head);
+    mk("span","chk-meta",P[c.part].title+" ("+P[c.part].ref+")"+(c.pins?", pin"+(c.pins.length>1?"s ":" ")+c.pins.join(", "):""),head);
+    const dl=mk("dl","",null,row);
+    [["Why",c.why],["How",c.how],["Expect",c.expect]].forEach(x=>{mk("dt","",x[0],dl);mk("dd","",x[1],dl);});
+    const grp=mk("div","chk-opts",null,row);grp.setAttribute("role","radiogroup");grp.setAttribute("aria-label","Result for "+c.title);
+    const radios={};
+    CHECK_STATUS.forEach(s=>{
+      const lab=mk("label","opt",null,grp), rid="chk-"+c.id+"-"+s[0];lab.setAttribute("for",rid);
+      const r=mk("input","",null,lab);r.type="radio";r.name="chk-"+c.id;r.value=s[0];r.id=rid;
+      lab.appendChild(document.createTextNode(s[1]));
+      r.addEventListener("change",()=>{if(r.checked)setStatus(c.id,s[0]);});
+      radios[s[0]]=r;
+    });
+    const nl=mk("label","chk-note-label","What you found",row);nl.setAttribute("for","chk-"+c.id+"-note");
+    const ni=mk("input","",null,row);ni.type="text";ni.id="chk-"+c.id+"-note";ni.setAttribute("maxlength",String(NOTE_MAX));ni.setAttribute("autocomplete","off");
+    ni.value=CHK[c.id]?CHK[c.id].n:"";
+    ni.addEventListener("input",()=>{chkRec(c.id).n=ni.value.slice(0,NOTE_MAX);saveChecks();syncOut();});   // storage only: no redraw while typing
+    rows[c.id]={row:row,radios:radios,note:ni};
+    paintRow(c.id);
+  });
+  paintProgress();
+  const bar=mk("div","row");bar.style.marginTop="12px";
+  const cp=mk("button","primary","Copy my results",bar);cp.id="chk-copy";
+  const cl=mk("button","","Clear my results",bar);cl.id="chk-clear";
+  const msg=mk("span","note","",bar);msg.id="chk-msg";msg.setAttribute("role","status");msg.style.margin="0";
+  const ta=mk("textarea","chk-out");ta.id="chk-out";ta.readOnly=true;ta.hidden=true;ta.setAttribute("readonly","readonly");ta.setAttribute("rows","14");ta.setAttribute("aria-label","My results as plain text, to copy by hand");
+  out.ta=ta;
+  cp.addEventListener("click",()=>{
+    const txt=summary();ta.value=txt;ta.hidden=false;
+    const done=()=>{msg.textContent="Copied. The same text is shown below.";};
+    const refused=()=>{msg.textContent="The browser would not copy it. Select the text below and copy it by hand.";try{ta.focus();ta.select();}catch(e){}};
+    try{
+      const cb=typeof navigator!=="undefined"?navigator.clipboard:null;
+      if(!cb||!cb.writeText){refused();return;}
+      const pr=cb.writeText(txt);
+      if(pr&&pr.then)pr.then(done,refused);else done();
+    }catch(e){refused();}
+  });
+  let armed=false, timer=null;
+  const disarm=()=>{armed=false;cl.textContent="Clear my results";if(timer){clearTimeout(timer);timer=null;}};
+  cl.addEventListener("click",()=>{
+    if(!armed){armed=true;cl.textContent="Click again to clear";msg.textContent="This removes every answer and note. Click the button again to go ahead.";timer=setTimeout(()=>{disarm();msg.textContent="";},6000);if(timer&&timer.unref)timer.unref();return;}
+    disarm();
+    Object.keys(CHK).forEach(k=>delete CHK[k]);saveChecks();
+    CHECKS.forEach(c=>{rows[c.id].note.value="";paintRow(c.id);});
+    paintProgress();ta.value="";ta.hidden=true;msg.textContent="Your results are cleared.";
+    render();
+  });
+  cl.addEventListener("blur",()=>{if(armed){disarm();msg.textContent="";}});
+}
+
+/* ---------- Board photo ---------- */
+// S.photo is what the reader asked for (and is remembered). The photo only shows while S.photoOk is also true, i.e. the file loaded.
+const PHOTO_KEY="ti99-board-photo", SEE_KEY="ti99-board-see";
+function loadPhotoPrefs(){
+  try{
+    if(localStorage.getItem(PHOTO_KEY)==="0")S.photo=false;
+    const v=parseInt(localStorage.getItem(SEE_KEY),10);
+    if(v>=0&&v<=100)S.see=v;
+  }catch(e){}                                        // no storage: keep the defaults (photo on, 60)
+}
+function savePhotoPrefs(){try{localStorage.setItem(PHOTO_KEY,S.photo?"1":"0");localStorage.setItem(SEE_KEY,String(S.see));}catch(e){}}
+function applyPhoto(){
+  const show=S.photo&&S.photoOk, st=svg.style, v=String(S.see/100);
+  svg.classList.toggle("photo",show);
+  if(st.setProperty)st.setProperty("--see",v);else st["--see"]=v;
+  const b=$("photobtn");b.setAttribute("aria-pressed",show?"true":"false");b.disabled=!S.photoOk;
+  const sl=$("seethru");sl.disabled=!show;sl.value=String(S.see);sl.setAttribute("aria-valuetext",S.see+" percent");
+  $("seethruval").textContent=S.see+"%";
+  $("photonote").textContent=S.photoOk?"":"Board photo not available";
+}
+// Show the top side or the underside. Keeps the same bit of board in view. Nothing about the legs changes except how the group is drawn.
+function setUnder(on){
+  on=!!on;
+  const was=!!S.under, h=viewH();
+  S.under=on;
+  svg.classList.toggle("under",on);
+  flip.setAttribute("transform",on?UNDER_FLIP:TOP_FLIP);
+  const ph=$("boardphoto");ph.setAttribute("href",on?"board-bottom.jpg":"board-top.jpg");
+  S.photoOk=!S.badPhoto[on?"bottom":"top"];
+  TURNED.forEach(r=>{r.el.setAttribute("transform",on?r.under:r.top);if(r.aTop)r.el.setAttribute("text-anchor",on?r.aUnder:r.aTop);});
+  $("sidetop").setAttribute("aria-pressed",on?"false":"true");$("sideunder").setAttribute("aria-pressed",on?"true":"false");
+  const n=$("undernote");n.hidden=!on;
+  n.textContent=on?"Seen from below: top and bottom are swapped compared with the top view, as if the board were turned over like a page (the edge connector stays on the right). Probe the solder pads here. "
+    +"The photo lines up with the drawing well: half of the pads are within about "+UNDERFIT.median+" unit (1 unit is 1/64 inch) of their dots and nine in ten within "+UNDERFIT.p90+" units, though a few chips are 2 to 3 units out. "
+    +"Parts of the board are under the foil shield, so some pads (most of the video chip and the 9901) were not measured, only checked by eye.":"";
+  applyPhoto();
+  if(was!==on)setView(V.x,VB.h-V.y-h,V.w);          // the same part of the board stays on screen
+}
+
+/* ---------- Controls ---------- */
+function build(){
+  drawBoard();
+  fitBoard();
+  buildLegLegend();paintLegs();
+  loadPhotoPrefs();
+  $("photobtn").addEventListener("click",()=>{if(!S.photoOk)return;S.photo=!S.photo;savePhotoPrefs();applyPhoto();});
+  $("seethru").addEventListener("input",e=>{const v=Math.round(+$("seethru").value);S.see=v>=0&&v<=100?v:60;savePhotoPrefs();applyPhoto();});
+  applyPhoto();
+  $("sidetop").addEventListener("click",()=>setUnder(false));
+  $("sideunder").addEventListener("click",()=>setUnder(true));
+  const nb=$("nets");
+  Object.keys(NETS).forEach(k=>{
+    const b=document.createElement("button");b.className="net";b.dataset.n=k;b.id="net-"+k;
+    const i=document.createElement("i");i.style.background=NETS[k].col;b.append(i,document.createTextNode(NETS[k].label));
+    b.onclick=()=>{if(S.nets.has(k))S.nets.delete(k);else S.nets.add(k);render();};
+    nb.appendChild(b);
+  });
+  const rb=document.createElement("button");rb.id="railbtn";rb.textContent="Power rails";rb.style.marginLeft="10px";rb.setAttribute("aria-pressed","false");
+  rb.onclick=()=>{S.rails=!S.rails;rb.setAttribute("aria-pressed",S.rails?"true":"false");render();};nb.appendChild(rb);
+  const sc=$("scens");
+  SCENS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.id="scen-"+i;b.onclick=()=>{S.scen=i;S.step=0;render();};sc.appendChild(b);});
+  $("prev").onclick=()=>{if(S.step>0){S.step--;render();}};
+  $("next").onclick=()=>{if(S.scen!=null&&S.step<SCENS[S.scen].steps.length-1){S.step++;render();}};
+  $("stop").onclick=()=>{S.scen=null;render();};
+  $("fixall").onclick=()=>{TI99.PARTS.forEach(id=>ti.setPresent(id,true));["p5","p12","m5"].forEach(k=>ti.setRail(k,true));render();};
+  $("power").onclick=()=>setPower(!ti.powered);
+  $("speed").onchange=e=>{speed=parseFloat(e.target.value)||1;};
+  $("sound").onclick=toggleSound;
+  $("loadbtn").onclick=()=>$("romfile").click();
+  $("romfile").onchange=e=>{if(e.target.files.length)takeFiles(e.target.files);};
+  const mp=$("map");
+  MAP.forEach((m,i)=>{
+    const b=document.createElement("button");b.id="map-"+i;b.className=m.k;b.style.flex=m.f+" 1 0";b.title=m.a+" "+m.l;b.textContent=m.l;
+    b.onclick=()=>{mp.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("mapnote").textContent=m.a+": "+m.t;openPart(m.id,"c-"+m.id,false);scrollToBoard();};
+    mp.appendChild(b);
+  });
+  $("legmode-type").addEventListener("click",()=>setLegMode("type"));
+  $("legmode-live").addEventListener("click",()=>setLegMode("live"));
+  $("legmode-check").hidden=!XC;
+  $("legmode-check").addEventListener("click",()=>setLegMode("check"));
+  $("xcnote").hidden=!XC;
+  if(XC){const c=XC.count||{};$("xcnote").textContent="Wiring compared with TI's own drawing: "+c.a+" pins agree, "+c.d+" differ, "+c.u+" could not be read.";}
+  wireBoard();
+  $("infoclose").addEventListener("click",closePanel);
+  $("infomove").addEventListener("click",()=>{S.dock=S.dock==="left"?"right":"left";applyPanel();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.open&&!(e.target&&e.target.id==="tvbox"))closePanel();});   // Escape belongs to the TV when it has focus
+  wireKeys();
+  buildChecklist();
+  buildScope();
+  restoreRoms();
+  px.fill(0xFF060505);ctx.putImageData(img,0,0);
+  showMsg();
+  if(ti.romsReady())setPower(true);
+  render();
+  requestAnimationFrame(tick);
+}
+build();
+</script>
+</body>
+</html>

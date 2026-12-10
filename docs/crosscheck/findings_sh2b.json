@@ -1,0 +1,1317 @@
+{
+ "sheet": "2b",
+ "refmap": [
+  {
+   "ti": "U602,U603,U604,U605,U606,U607,U612,U613,U507,U508",
+   "ours": "same",
+   "why": "same package types and supply table; TI prints 5 and 6 with nearly identical glyphs, so OR gates printed 'U606' are U605 (74LS32 per supply table) and ours agrees by connections"
+  }
+ ],
+ "unmapped": [],
+ "pins": [
+  {
+   "ref": "U602",
+   "pin": "1",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "inverter 1>2, input from CPU DBIN (pin 29) line",
+   "ours": "N$U600.29 (U600.29)",
+   "crop": "b_32.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "2",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "output 2 = ~DBIN line (to U603.9, U614 DIR)",
+   "ours": "~{DBIN}",
+   "crop": "b_32.jpg b_08.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "3",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "inverter 3>4: input 3 from U603.11 (NAND output)",
+   "ours": "N$U602.3 (U603.11)",
+   "crop": "b_28.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "4",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "output 4 to CPU READY (pin 62) line",
+   "ours": "READY (U600.62)",
+   "crop": "b_28.jpg b_01.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "5",
+   "ti_ref": "U602",
+   "verdict": "differ",
+   "ti": "input 5 fed by long wire that runs to U608 R/W (pin 15) only. Crosses CPU WE (pin 61)/U609 R/W line near sheet px (2469,2798) with NO junction dot; so TI does not visibly join it to WE",
+   "ours": "~{WE} net (U600.61, U608.16, U609.16)",
+   "crop": "b_39a.jpg b_37.jpg b_33.jpg b_36.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "6",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "inverter 5>6 output to U606 gate pin 2",
+   "ours": "N$U602.6 (U606.2)",
+   "crop": "b_04.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "8",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "inverter 9>8 output = A15 line (to U603.10, U606.10, U613.2, 373 LE, SH4 U505 5/6)",
+   "ours": "A15",
+   "crop": "b_03.jpg b_13.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "9",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "input 9 from QC (U613.13) junction",
+   "ours": "N$U602.9 (QC net)",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "10",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "inverter 11>10 output = DBIN (label 'SH4 U506 4 & GROM PORT 25', and U603.4)",
+   "ours": "DBIN",
+   "crop": "b_04.jpg b_42.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "11",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "input 11 from ~DBIN line",
+   "ours": "~{DBIN}",
+   "crop": "b_08.jpg b_16.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "12",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "inverter 13>12 output to oval -CRUCLK, far end text 'SH6 U610 16' (glyph 5=6, so probably SH5 U510 15 = ours; cannot settle 15/16)",
+   "ours": "GROM-IO-Port/~{CRUCLK} (J500.4, U510.15)",
+   "crop": "b_19.jpg b_22.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "13",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "input 13 from CRUCLK line (CPU 60; label SH3 U300 3)",
+   "ours": "CRUCLK (U300.3, U600.60)",
+   "crop": "b_19.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "7",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U602",
+   "pin": "14",
+   "ti_ref": "U602",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "1",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "NAND 1,2>3: input 1 from U612 pin 6",
+   "ours": "N$U603.1 (U612.6)",
+   "crop": "b_02.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "2",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "input 2 to junction with U604 pin 2 and U613 pin 1 (CL)",
+   "ours": "N$U603.2 (U604.2, U613.1)",
+   "crop": "b_02.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "3",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "output 3 to pin 12 of the 11/12/13 gate",
+   "ours": "N$U603.3 (U603.12)",
+   "crop": "b_02.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "4",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "4,5>6 gate: pin 4 from U602 pin 10 (DBIN)",
+   "ours": "DBIN",
+   "crop": "b_04.jpg b_14.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "5",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "pin 5 from QC line (U613.13), not A15 (checked no dot at crossing)",
+   "ours": "N$U602.9 (QC)",
+   "crop": "b_14.jpg b_15.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "6",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "output DING to 373 pin 1 (OC); wire to bottom of 373",
+   "ours": "8Bit16BitSwitch/~{LSBEN} (U615.1)",
+   "crop": "b_14.jpg b_17.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "8",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "9,10>8 output DOG to 244 pins 1 and 19",
+   "ours": "N$U603.8 (U616.1, U616.19)",
+   "crop": "b_04.jpg b_08.jpg b_16.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "9",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "pin 9 from ~DBIN line",
+   "ours": "~{DBIN}",
+   "crop": "b_04.jpg b_08.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "10",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "pin 10 from A15 (QC-bar) line",
+   "ours": "A15",
+   "crop": "b_04.jpg b_15.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "11",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "11 is NAND output (drawn left, bubble) to U602 pin 3",
+   "ours": "N$U602.3 (U602.3)",
+   "crop": "b_01.jpg b_28.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "12",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "input 12 from gate 1,2>3 output",
+   "ours": "N$U603.3",
+   "crop": "b_28.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "13",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "input 13 to SNYCHD/READY line (U607.9, U613.9)",
+   "ours": "N$U603.13 (U607.9, U613.9)",
+   "crop": "b_28.jpg b_01.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "7",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U603",
+   "pin": "14",
+   "ti_ref": "U603",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U604",
+   "pin": "1",
+   "ti_ref": "U604",
+   "verdict": "agree",
+   "ti": "inverter 1>2 input = START line (U605.11, U613.10)",
+   "ours": "N$U604.1",
+   "crop": "b_02.jpg b_09.jpg"
+  },
+  {
+   "ref": "U604",
+   "pin": "2",
+   "ti_ref": "U604",
+   "verdict": "agree",
+   "ti": "output 2 to U603.2 / U613.1",
+   "ours": "N$U603.2",
+   "crop": "b_02.jpg"
+  },
+  {
+   "ref": "U604",
+   "pin": "3",
+   "ti_ref": "U604",
+   "verdict": "agree",
+   "ti": "inverter 3>4 input from MEMEN line",
+   "ours": "~{MEMEN}",
+   "crop": "b_08.jpg b_04.jpg"
+  },
+  {
+   "ref": "U604",
+   "pin": "4",
+   "ti_ref": "U604",
+   "verdict": "agree",
+   "ti": "output 4 to U605 pin 10 (printed on OR gate)",
+   "ours": "N$U604.4 (U605.10)",
+   "crop": "b_04.jpg b_07.jpg"
+  },
+  {
+   "ref": "U604",
+   "pin": "5",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "6",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "8",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "9",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "10",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "11",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "12",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "13",
+   "ti_ref": "U604",
+   "verdict": "not_drawn",
+   "ti": "only 2 inverters of U604 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U604",
+   "pin": "7",
+   "ti_ref": "U604",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U604",
+   "pin": "14",
+   "ti_ref": "U604",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "1",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "OR 1,2>3: pin 1 to ground",
+   "ours": "GND",
+   "crop": "b_27.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "2",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "pin 2 from CPU MEMEN (pin 63) line with R607 4.7K",
+   "ours": "N$R607.2 (R607.2, U600.63)",
+   "crop": "b_27.jpg b_32.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "3",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "output 3 = -MEMEN line (U604.3, U605.12, SH4 U504 4, I/O port 32)",
+   "ours": "~{MEMEN}",
+   "crop": "b_28.jpg b_27.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "4",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "OR 4,5>6: pin 4 from CPU 5 HOLDA line",
+   "ours": "HOLDA (U600.5)",
+   "crop": "b_29.jpg b_27.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "5",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "pin 5 from CPU 7 IAQ line",
+   "ours": "IAQ (U600.7)",
+   "crop": "b_29.jpg b_27.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "6",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "differ",
+   "ti": "output 6 runs straight to oval IAQHA (I/O PORT #41 SH6); no resistor drawn on this sheet. Ours has R526 100R in series",
+   "ours": "N$R526.1 (R526.1; R526.2 to J501.41)",
+   "crop": "b_31.jpg b_16.jpg b_42.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "8",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "OR 9,10>8 output to U606 pin 9",
+   "ours": "N$U605.8 (U606.9)",
+   "crop": "b_06.jpg b_07.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "9",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "pin 9 from CRUOUT line (junction up to CRUOUT, SH3 U300 2)",
+   "ours": "CRUOUT (U300.2, U600.30)",
+   "crop": "b_07.jpg b_08.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "10",
+   "ti_ref": "U606 (as printed; supply table lists U605 74LS32)",
+   "verdict": "agree",
+   "ti": "pin 10 from U604 inverter pin 4",
+   "ours": "N$U604.4",
+   "crop": "b_07.jpg b_04.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "11",
+   "ti_ref": "U605",
+   "verdict": "agree",
+   "ti": "OR 12,13>11 output = START line",
+   "ours": "N$U604.1 (U604.1, U613.10)",
+   "crop": "b_09.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "12",
+   "ti_ref": "U605",
+   "verdict": "agree",
+   "ti": "pin 12 from -MEMEN (gate 1,2>3 output)",
+   "ours": "~{MEMEN}",
+   "crop": "b_09.jpg b_10.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "13",
+   "ti_ref": "U605",
+   "verdict": "agree",
+   "ti": "pin 13 from U606 NAND output pin 11",
+   "ours": "N$U605.13 (U606.11)",
+   "crop": "b_10.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "7",
+   "ti_ref": "U605",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U605",
+   "pin": "14",
+   "ti_ref": "U605",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "1",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "NAND 1,2>3: pin 1 from U607 Q (pin 5)",
+   "ours": "N$U606.1 (U607.5)",
+   "crop": "b_04.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "2",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 2 from U602 inverter output 6",
+   "ours": "N$U602.6",
+   "crop": "b_04.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "3",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "output 3 = -WE oval (SH4 U507/U607 pin 6 & U510 11; SH5 U511 6; glyph 5=6 so likely U507.5, U511.5)",
+   "ours": "~{mWE}",
+   "crop": "b_04.jpg b_06.jpg b_42.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "4",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "4,5>6: pin 4 from QC line",
+   "ours": "N$U602.9 (QC)",
+   "crop": "b_14.jpg b_15.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "5",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 5 from -CS VDP R line (SH4 U505 13)",
+   "ours": "~{CSR} (U100.15, U505.13)",
+   "crop": "b_14.jpg b_11.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "6",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "output DIOG to 245 pin 19 (EN)",
+   "ours": "~{MSBEN} (U614.19)",
+   "crop": "b_14.jpg b_18.jpg b_16.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "8",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "9,10>8 output to U612 pin 12",
+   "ours": "N$U606.8 (U612.12)",
+   "crop": "b_06.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "9",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 9 from OR gate output (U605.8)",
+   "ours": "N$U605.8",
+   "crop": "b_06.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "10",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 10 from A15 line",
+   "ours": "A15",
+   "crop": "b_06.jpg b_04.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "11",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "11,12,13 gate: output 11 to U605 pin 13",
+   "ours": "N$U605.13",
+   "crop": "b_10.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "12",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 12 from U507 OR output pin 8 (~RAM line, to RAM CS pins)",
+   "ours": "~{RAM} (U507.8, U608.11, U609.11)",
+   "crop": "b_10.jpg b_36.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "13",
+   "ti_ref": "U606",
+   "verdict": "differ",
+   "ti": "pin 13 from line ROMEN, label 'SH4 R527 2'. Ours has R527 pin 1 on this net (pin 2 goes to U504.15); resistor ends swapped. Far end to ROM pins not traced",
+   "ours": "~{ROM} (R527.1, U610.20, U611.20)",
+   "crop": "b_11.jpg b_10.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "7",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U606",
+   "pin": "14",
+   "ti_ref": "U606",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "1",
+   "ti_ref": "U607",
+   "verdict": "differ",
+   "ti": "CLR of first flip-flop (CK3,D2,Q5,PR4,CLR1) goes to a terminal printed '-5V' (minus sign checked at 6x); ours +5V",
+   "ours": "+5V",
+   "crop": "b_23.jpg b_04.jpg b_03.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "2",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "D from QC line (U613.13)",
+   "ours": "N$U602.9 (QC)",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "3",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "CK from clock line phi4-bar (U601 pin 6; line order checked by y)",
+   "ours": "~{\u00d84} (U601.6)",
+   "crop": "b_03.jpg b_05.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "4",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "PR from U613 QB (pin 14)",
+   "ours": "N$U607.4 (U613.14)",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "5",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "Q output to U606 pin 1",
+   "ours": "N$U606.1",
+   "crop": "b_04.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "6",
+   "ti_ref": "U607",
+   "verdict": "not_drawn",
+   "ti": "Q-bar outputs not drawn",
+   "ours": "NOT CONNECTED in redraw",
+   "crop": ""
+  },
+  {
+   "ref": "U607",
+   "pin": "8",
+   "ti_ref": "U607",
+   "verdict": "not_drawn",
+   "ti": "Q-bar outputs not drawn",
+   "ours": "NOT CONNECTED in redraw",
+   "crop": ""
+  },
+  {
+   "ref": "U607",
+   "pin": "9",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "second FF Q to SNYCHD/READY line (U603.13, U613.9)",
+   "ours": "N$U603.13",
+   "crop": "b_01.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "10",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "PR to +5V",
+   "ours": "+5V",
+   "crop": "b_01.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "11",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "CK from phi2-bar line (U601 pin 15)",
+   "ours": "~{\u00d82} (U601.15)",
+   "crop": "b_01.jpg b_05.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "12",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "D from SYSRDY (SH4 R508)",
+   "ours": "READY_~{HOLD} (R508.2, U506.3, U511.4, J501.12)",
+   "crop": "b_01.jpg b_11.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "13",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "CLR tied to PR line, +5V",
+   "ours": "+5V",
+   "crop": "b_01.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "7",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U607",
+   "pin": "14",
+   "ti_ref": "U607",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "1",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "gate 1,2>3: pin 1 to +5V terminal (plus sign checked)",
+   "ours": "+5V",
+   "crop": "b_24.jpg b_03.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "2",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 2 from U613 QA (pin 15)",
+   "ours": "N$U612.2 (U613.15)",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "3",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "output 3 to pin 4",
+   "ours": "N$U612.3",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "4",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 4 from gate output 3",
+   "ours": "N$U612.3",
+   "crop": "b_02.jpg b_03.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "5",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 5 from QC line",
+   "ours": "N$U602.9 (QC)",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "6",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "4,5>6 output to U603 pin 1",
+   "ours": "N$U603.1",
+   "crop": "b_02.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "8",
+   "ti_ref": "U612",
+   "verdict": "not_drawn",
+   "ti": "gate 8,9,10 not drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U612",
+   "pin": "9",
+   "ti_ref": "U612",
+   "verdict": "not_drawn",
+   "ti": "gate 8,9,10 not drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U612",
+   "pin": "10",
+   "ti_ref": "U612",
+   "verdict": "not_drawn",
+   "ti": "gate 8,9,10 not drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U612",
+   "pin": "11",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "output to A15 CRU oval (SH6/5 U510 13, GROM PORT 8)",
+   "ours": "GROM-IO-Port/A15-CRUOUT (J500.8, U510.13)",
+   "crop": "b_06.jpg b_42.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "12",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 12 from U606 NAND output 8",
+   "ours": "N$U606.8",
+   "crop": "b_06.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "13",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 13 to +5V terminal",
+   "ours": "+5V",
+   "crop": "b_06.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "7",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U612",
+   "pin": "14",
+   "ti_ref": "U612",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "1",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "CL-bar to U603.2/U604.2 junction",
+   "ours": "N$U603.2",
+   "crop": "b_02.jpg b_03.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "2",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "SR (pin 2) to A15 line junction at U602 pin 8 output",
+   "ours": "A15",
+   "crop": "b_03.jpg b_13.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "3",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "P inputs tied to ground (3,4,5 on common ground bar)",
+   "ours": "GND",
+   "crop": "b_25.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "4",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "P inputs tied to ground (3,4,5 on common ground bar)",
+   "ours": "GND",
+   "crop": "b_25.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "5",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "P inputs tied to ground (3,4,5 on common ground bar)",
+   "ours": "GND",
+   "crop": "b_25.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "6",
+   "ti_ref": "U613",
+   "verdict": "not_drawn",
+   "ti": "pin not drawn",
+   "ours": "NOT CONNECTED in redraw",
+   "crop": ""
+  },
+  {
+   "ref": "U613",
+   "pin": "7",
+   "ti_ref": "U613",
+   "verdict": "not_drawn",
+   "ti": "pin not drawn",
+   "ours": "NOT CONNECTED in redraw",
+   "crop": ""
+  },
+  {
+   "ref": "U613",
+   "pin": "12",
+   "ti_ref": "U613",
+   "verdict": "not_drawn",
+   "ti": "pin not drawn",
+   "ours": "NOT CONNECTED in redraw",
+   "crop": ""
+  },
+  {
+   "ref": "U613",
+   "pin": "8",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "GND symbol",
+   "ours": "GND",
+   "crop": "b_09.jpg b_25.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "9",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "S0 to READY/SNYCHD line",
+   "ours": "N$U603.13 (U603.13, U607.9)",
+   "crop": "b_02.jpg b_09.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "10",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "S1 to START line",
+   "ours": "N$U604.1",
+   "crop": "b_09.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "11",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "CK from phi1-bar line (U601 pin 14)",
+   "ours": "~{\u00d81} (U601.14)",
+   "crop": "b_03.jpg b_05.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "13",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "QC to junction (U607.2, U612.5, U602.9, U603.5, U606.4)",
+   "ours": "N$U602.9",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "14",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "QB to U607 PR (pin 4)",
+   "ours": "N$U607.4",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "15",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "QA to U612 pin 2",
+   "ours": "N$U612.2",
+   "crop": "b_03.jpg"
+  },
+  {
+   "ref": "U613",
+   "pin": "16",
+   "ti_ref": "U613",
+   "verdict": "agree",
+   "ti": "VCC to +5V terminal",
+   "ours": "+5V",
+   "crop": "b_13.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "1",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "OR 1,2>3 pin 1 from CPU A4 line (pin 20)",
+   "ours": "A4",
+   "crop": "b_36.jpg b_41.jpg b_38.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "2",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "pin 2 from CPU A3 line (pin 21)",
+   "ours": "A3",
+   "crop": "b_36.jpg b_41.jpg b_38.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "3",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "output 3 to pin 13 of 12,13>11 gate",
+   "ours": "N$U507.3 (U507.13)",
+   "crop": "b_36.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "4",
+   "ti_ref": "U507",
+   "verdict": "not_drawn",
+   "ti": "gate 4,5,6 not drawn on sheet 2 (its mWE link is on sheet 4)",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U507",
+   "pin": "5",
+   "ti_ref": "U507",
+   "verdict": "not_drawn",
+   "ti": "gate 4,5,6 not drawn on sheet 2 (its mWE link is on sheet 4)",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U507",
+   "pin": "6",
+   "ti_ref": "U507",
+   "verdict": "not_drawn",
+   "ti": "gate 4,5,6 not drawn on sheet 2 (its mWE link is on sheet 4)",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U507",
+   "pin": "8",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "9,10>8 output to U606.12 and RAM CS (~RAM)",
+   "ours": "~{RAM}",
+   "crop": "b_10.jpg b_36.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "9",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "pin 9 from MB4 line (SH4 U504 11)",
+   "ours": "N$U504.11 (U504.11, U505.4)",
+   "crop": "b_10.jpg b_11.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "10",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "pin 10 from RAMBLK line (to SH3 U300 6; glyph 5=6 so ours U300.5)",
+   "ours": "RAMBLK (U300.5, U507.11)",
+   "crop": "b_10.jpg b_09.jpg b_12.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "11",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "12,13>11 output goes down into RAMBLK line",
+   "ours": "RAMBLK",
+   "crop": "b_36.jpg b_10.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "12",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "pin 12 from CPU A5 line (pin 19)",
+   "ours": "A5",
+   "crop": "b_36.jpg b_41.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "13",
+   "ti_ref": "U507 (printed 'U 507')",
+   "verdict": "agree",
+   "ti": "pin 13 from gate 1,2>3 output",
+   "ours": "N$U507.3",
+   "crop": "b_36.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "7",
+   "ti_ref": "U507",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U507",
+   "pin": "14",
+   "ti_ref": "U507",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U508",
+   "pin": "3",
+   "ti_ref": "U508",
+   "verdict": "agree",
+   "ti": "inverter 3>4 input from -RST9918 line (SH1 U100 34, SH3 U300 1)",
+   "ours": "~{RESET}",
+   "crop": "b_19.jpg"
+  },
+  {
+   "ref": "U508",
+   "pin": "4",
+   "ti_ref": "U508",
+   "verdict": "agree",
+   "ti": "4 to 5 directly",
+   "ours": "N$U508.4",
+   "crop": "b_19.jpg"
+  },
+  {
+   "ref": "U508",
+   "pin": "5",
+   "ti_ref": "U508",
+   "verdict": "agree",
+   "ti": "5 from 4",
+   "ours": "N$U508.4",
+   "crop": "b_19.jpg"
+  },
+  {
+   "ref": "U508",
+   "pin": "6",
+   "ti_ref": "U508",
+   "verdict": "agree",
+   "ti": "output 6 to oval DLYRST, I/O PORT #3 SH5",
+   "ours": "GROM-IO-Port/~{IO_RESET} (J501.3)",
+   "crop": "b_19.jpg b_42.jpg"
+  },
+  {
+   "ref": "U508",
+   "pin": "1",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "2",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "8",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "9",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "10",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "11",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "12",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "13",
+   "ti_ref": "U508",
+   "verdict": "not_drawn",
+   "ti": "only inverters 3>4 and 5>6 drawn on sheet 2",
+   "ours": "",
+   "crop": ""
+  },
+  {
+   "ref": "U508",
+   "pin": "7",
+   "ti_ref": "U508",
+   "verdict": "agree",
+   "ti": "pin 7 to ground in supply table",
+   "ours": "GND",
+   "crop": "b_26.jpg"
+  },
+  {
+   "ref": "U508",
+   "pin": "14",
+   "ti_ref": "U508",
+   "verdict": "agree",
+   "ti": "pin 14 to +5V in supply table",
+   "ours": "+5V",
+   "crop": "b_26.jpg"
+  }
+ ],
+ "values": [
+  {
+   "what": "U607 pin 1 (CLR, first flip-flop)",
+   "ti": "terminal printed -5V (minus sign)",
+   "ours": "+5V"
+  },
+  {
+   "what": "clock lines",
+   "ti": "3.00 MHZ printed on each of phi3-bar, phi4-bar, phi1-bar, phi2-bar",
+   "ours": "U601 outputs, no frequency"
+  },
+  {
+   "what": "supply table",
+   "ti": "U612,U606,U603 74LS00; U605,U507 74LS32; U604,U508,U602 74LS04; pin 7 ground, pin 14 +5V each",
+   "ours": "same types; pins 7/14 on GND/+5V"
+  }
+ ],
+ "notes": [
+  "Signal names: SNYCHD, READY, START, DING, DOG, DIOG, QC, QC-bar",
+  "-CS VDP R",
+  "TI 5 and 6 glyphs look the same; pin numbers settled by gate structure",
+  "DOG wire joins 244 pins 1 and 19; DING goes to 373 OC (pin 1)",
+  "U606.13 line is named ROMEN, label SH4 R527 2",
+  "No visible junction dot where U608 R/W vertical crosses the WE line (to confirm on board)"
+ ],
+ "coverage": "All gates drawn on sheet 2 of U602,U603,U604,U605,U606,U607,U612,U613,U507,U508 checked pin by pin. Not drawn: U604 gates 5/6, 8-13; U612 gate 8-10; U507 gate 4-6; U508 gates 1,2,8-13. Far ends beyond sheet not traced: ROM CS (ROMEN), SH4/5/6 chip pins. Wire-follow done by eye over crops; long runs crossed without dots treated as no connection."
+}
