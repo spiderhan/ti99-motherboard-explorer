@@ -1,5 +1,7 @@
 # TI-99/4A Motherboard Explorer
 
+[![Tests](https://github.com/spiderhan/ti99-motherboard-explorer/actions/workflows/tests.yml/badge.svg)](https://github.com/spiderhan/ti99-motherboard-explorer/actions/workflows/tests.yml)
+
 An interactive, clickable picture of a real TI-99/4A motherboard, for learning how the console works and for fault-finding with a multimeter and an oscilloscope.
 
 **Try it in your browser:** https://spiderhan.github.io/ti99-motherboard-explorer/
@@ -48,7 +50,7 @@ You need [Node.js](https://nodejs.org/) version 22 or newer. In the project fold
 node tests/run-all.js
 ```
 
-It checks the page script, the pin data, the wiring list, the emulator's pin states, the scope, the gate drawings and the underside view. It should end with `ALL CHECKS PASSED`. The tests do not need the console ROMs.
+It checks the page script, the pin data, the wiring list, the emulator's pin states, the scope, the gate drawings and the underside view. It should end with `ALL CHECKS PASSED`. The tests do not need the console ROMs. GitHub runs the same checks on every push and pull request; the badge at the top shows the latest result.
 
 `tests/nets_test.js` can also rebuild the wiring list from Rob Krenicki's KiCad files and compare it with `nets.js`. Put his repository in `ref/TI99-Motherboard` (or pass the folder as an argument) to turn that part on. Without it, that part is skipped.
 

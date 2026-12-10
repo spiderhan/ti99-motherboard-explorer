@@ -3,6 +3,7 @@
 /*
 !/.gitignore
 !/.nojekyll
+!/.github/
 !/README.md
 !/LICENSE
 !/NOTICE.md

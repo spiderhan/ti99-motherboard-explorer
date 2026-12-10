@@ -1,0 +1,23 @@
+# Runs every check on each push and pull request.
+# It passes only when tests/run-all.js ends with "ALL CHECKS PASSED".
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run all checks
+        run: |
+          node tests/run-all.js | tee test-output.txt
+          tail -n 1 test-output.txt | grep -qx "ALL CHECKS PASSED"
