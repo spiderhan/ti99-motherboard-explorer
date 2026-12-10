@@ -26,8 +26,8 @@ global.__draw=[];
 global.__scopeCtx=new Proxy({},{get(t,k){if(k==="measureText")return s=>({width:String(s).length*7});if(k in t)return t[k];return (...a)=>{global.__draw.push([k,...a]);};},set(t,k,v){t[k]=v;global.__draw.push(["set:"+String(k),v]);return true;}});
 global.document={getElementById:id=>byId[id]||(byId[id]=Object.assign(new El("div"),{_id:id})),createElement:t=>new El(t),createElementNS:(n,t)=>new El(t),createTextNode:t=>new TextNode(t),querySelectorAll:()=>[],
   addEventListener(t,f){(docH[t]=docH[t]||[]).push(f);},fire(t,ev){const e=Object.assign({key:"",preventDefault(){}},ev||{});(docH[t]||[]).forEach(f=>f(e));}};
-global.requestAnimationFrame=()=>{};const store={};global.localStorage={getItem:k=>(k in store?store[k]:null),setItem(k,v){store[k]=String(v);}};
-Object.defineProperty(global,"navigator",{value:{clipboard:{writeText:()=>Promise.resolve()}},configurable:true,writable:true});global.matchMedia=()=>({matches:false});
+global.__resize=[];global.addEventListener=(t,f)=>{if(t==='resize')global.__resize.push(f);};global.requestAnimationFrame=()=>{};const store={};global.localStorage={getItem:k=>(k in store?store[k]:null),setItem(k,v){store[k]=String(v);},removeItem(k){delete store[k];}};
+Object.defineProperty(global,"navigator",{value:{clipboard:{writeText:()=>Promise.resolve()}},configurable:true,writable:true});global.__wide=true;global.innerWidth=1400;global.innerHeight=900;global.matchMedia=q=>({matches:/min-width:901px/.test(q)?global.__wide:false});   // a wide window unless a test says otherwise
 require(__dirname+'/../pins.js');
 global.TI99=require(__dirname+'/../core.js');
 require(__dirname+'/../nets.js');
@@ -225,7 +225,7 @@ t(!/min-width:820px/.test(fs_html)&&/touch-action:none/.test(fs_html),"the board
  board.fire("pointerup",{pointerId:1,pointerType:"touch"});board.fire("pointerup",{pointerId:2,pointerType:"touch"});S.dragAt=0;fitBoard();}
 
 // ---- the pop-up
-t(["infoclose","infomove","infotitle","infobox"].every(id=>document.getElementById(id)),"the pop-up has a title, Close and Move");
+t(["infoclose","infotitle","infobox","infobar"].every(id=>document.getElementById(id)),"the pop-up has a title, a title bar and Close");
 S.open=true;applyPanel();
 document.getElementById("infoclose").fire("click");t(S.open===false&&pn.hidden===true,"Close shuts the pop-up");
 {document.getElementById("c-clk").fire("keydown",{key:"Enter"});
@@ -239,9 +239,52 @@ document.getElementById("infoclose").fire("click");t(S.open===false&&pn.hidden==
  document.fire("keydown",{key:"Escape"});}
 {leg("clk",0,4).fire("keydown",{key:"Enter"});t(S.open===true&&S.pin===4&&document.getElementById("infobox").focused===true,"Enter on a focused pad picks it and moves focus into the pop-up");
  document.getElementById("infoclose").fire("click");t(document.getElementById("leg-clk-0-4").focused===true,"closing returns focus to the pad it was opened from");}
-t(pn.classList.contains("left")===false,"the pop-up starts on the right");
-document.getElementById("infomove").fire("click");t(pn.classList.contains("left")&&S.dock==="left","Move puts it on the left");
-document.getElementById("infomove").fire("click");t(!pn.classList.contains("left"),"Move again puts it back");
+// the pop-up is moved by dragging its title bar
+{const bar=document.getElementById("infobar"), box=document.getElementById("infobox");
+ pn.getBoundingClientRect=()=>({left:0,top:0,width:400,height:500});bar.getBoundingClientRect=()=>({left:0,top:0,width:400,height:40});
+ document.getElementById("boardarea").getBoundingClientRect=()=>({left:20,top:100,right:1000,width:980,height:410});
+ const at=()=>[parseFloat(pn.style.left),parseFloat(pn.style.top)];
+ const KEY="ti99.popupPos";
+ t(!/infomove/.test(fs_html)&&!/id="infomove"/.test(fs_html)&&!/S\.dock|dockr|dockl/.test(fs_html),"there is no Move button and no left/right docking left");
+ t(/id="infobar" tabindex="0" aria-label="Move the details panel[^"]*" title="[^"]*Double-click/.test(fs_html),"the title bar is focusable, labelled, and has a hint");
+ S.open=false;applyPanel();delete store[KEY];S.pos=null;
+ S.open=true;applyPanel();
+ t(at()[0]===590&&at()[1]===110,"first open: top-right of the board area ("+at()+")");
+ // a drag
+ bar.fire("pointerdown",{pointerId:7,pointerType:"mouse",clientX:300,clientY:120,button:0});
+ bar.fire("pointermove",{pointerId:7,clientX:100,clientY:420});
+ bar.fire("pointerup",{pointerId:7});
+ t(at()[0]===390&&at()[1]===410,"dragging the bar moves the pop-up ("+at()+")");
+ t(JSON.parse(store[KEY]).left===390&&JSON.parse(store[KEY]).top===410,"the new spot is stored");
+ t(S.dragAt>0,"a drag is not taken as a click on the board");S.dragAt=0;
+ // a press on a button does not start a drag
+ {const x=at();document.getElementById("infoclose").fire("pointerdown",{pointerId:8,clientX:5,clientY:5});bar.fire("pointermove",{pointerId:8,clientX:200,clientY:200});t(at()[0]===x[0]&&at()[1]===x[1],"pointer events from a button do not drag (no capture started)");}
+ // a different chip, still open: stays put
+ document.getElementById("c-clk").fire("click");t(S.sel==="clk"&&S.open&&at()[0]===390&&at()[1]===410,"opening a different part while it is open does not move it");
+ // shut and open again: remembered
+ S.open=false;applyPanel();S.pos=null;S.open=true;applyPanel();t(at()[0]===390&&at()[1]===410,"after closing, and even after a reload (memory cleared), it opens at the remembered spot");
+ // keyboard
+ bar.fire("keydown",{key:"ArrowRight"});t(at()[0]===410&&at()[1]===410,"Arrow right moves it 20px");
+ bar.fire("keydown",{key:"ArrowUp",shiftKey:true});t(at()[1]===350,"Shift+arrow moves it 60px");
+ t(JSON.parse(store[KEY]).left===410&&JSON.parse(store[KEY]).top===350,"the keyboard move is remembered");
+ {const e=bar.fire("keydown",{key:"ArrowDown",target:document.getElementById("infoclose")});t(at()[1]===350,"arrow keys on a button do not move it");}
+ // keeping it on screen
+ bar.fire("pointerdown",{pointerId:9,clientX:0,clientY:0,button:0});bar.fire("pointermove",{pointerId:9,clientX:5000,clientY:5000});bar.fire("pointerup",{pointerId:9});
+ t(at()[0]===1000&&at()[1]===700,"dragged far away: it stays inside the window with at least 200px of it in view ("+at()+")");
+ bar.fire("pointerdown",{pointerId:9,clientX:0,clientY:0,button:0});bar.fire("pointermove",{pointerId:9,clientX:-5000,clientY:-5000});bar.fire("pointerup",{pointerId:9});
+ t(at()[0]===0&&at()[1]===0,"dragged off the top left: it stops at the corner");
+ // a window that gets smaller: shown spot is clamped, stored one is not overwritten
+ bar.fire("pointerdown",{pointerId:9,clientX:0,clientY:0,button:0});bar.fire("pointermove",{pointerId:9,clientX:900,clientY:700});bar.fire("pointerup",{pointerId:9});
+ {global.innerWidth=800;global.innerHeight=500;(global.__resize||[]).forEach(f=>f());
+  t(at()[0]===400&&at()[1]===300,"smaller window: what is shown is clamped ("+at()+")");
+  t(JSON.parse(store[KEY]).left===900&&JSON.parse(store[KEY]).top===700,"the stored spot is not overwritten by a resize");
+  global.innerWidth=1400;global.innerHeight=900;(global.__resize||[]).forEach(f=>f());t(at()[0]===900&&at()[1]===700,"window large again: back where the user left it");}
+ // double-click puts it back
+ bar.fire("dblclick");t(!(KEY in store),"double-click forgets the stored spot");t(at()[0]===590&&at()[1]===110,"double-click returns it to the default spot");
+ // phone layout: no inline position
+ global.__wide=false;S.open=false;applyPanel();S.open=true;applyPanel();t(pn.style.left===""&&pn.style.top==="","narrow window: no inline left/top (the bottom sheet CSS rules)");
+ bar.fire("keydown",{key:"ArrowRight"});t(pn.style.left==="","narrow window: arrow keys do nothing");
+ global.__wide=true;S.open=false;applyPanel();delete store[KEY];S.pos=null;}
 t(/#infopanel\{[^}]*pointer-events:none/.test(fs_html)&&/\.infobox\{[^}]*pointer-events:auto/.test(fs_html)&&!/backdrop|modal-bg/.test(fs_html),"CSS: the pop-up lets clicks through to the board (no backdrop)");
 t(/@media \(max-width:900px\)\{[^@]*#infopanel[^@]*height:60vh/.test(fs_html)&&/\.stage,\.lower\{grid-template-columns:1fr\}/.test(fs_html),"CSS: under 900px the pop-up is a bottom sheet 60% high and the columns stack");
 t(/\.stage\{display:grid;grid-template-columns:minmax\(0,1fr\) 340px/.test(fs_html),"CSS: wide screens have the board column and a 340px column");

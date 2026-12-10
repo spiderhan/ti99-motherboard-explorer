@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TI-99/4A Motherboard Explorer</title>
+<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Click a chip for a draggable notes pop-up with its pinout and probe points; trace pins, see live leg colours and a scope view while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -238,16 +239,18 @@ textarea.chk-out{display:block;margin-top:10px;min-height:200px;font:400 12px va
 textarea.chk-out[hidden]{display:none}
 .chk input:focus-visible,textarea.chk-out:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #chk-msg{margin:0}
-/* Chip notes pop-up. It floats over the right edge of the board (from the top of the board down, so the controls above stay clear), and the board stays clickable behind it. */
+/* Chip notes pop-up. It is fixed to the browser window, so it stays in view when the page scrolls. The script sets its left and top (it starts at the top-right of the board and can be dragged by its title bar); the board stays clickable around it. */
 .boardarea{position:relative}
-#infopanel{position:absolute;top:0;right:0;width:400px;max-width:100%;pointer-events:none;z-index:5}
-#infopanel.left{right:auto;left:0}
+#infopanel{position:fixed;left:0;top:0;width:400px;max-width:calc(100vw - 20px);pointer-events:none;z-index:5}
 #infopanel[hidden]{display:none}
-.infobox{margin:10px;pointer-events:auto;display:flex;flex-direction:column;max-height:min(calc(100vh - 40px),760px);background:var(--panel);border:1px solid var(--alu);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.infobox{margin:0;pointer-events:auto;display:flex;flex-direction:column;max-height:min(calc(100vh - 40px),760px);background:var(--panel);border:1px solid var(--alu);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 .infobox:focus{outline:none}
 .infobox:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.infobar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.infobar{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
 .infobar strong{flex:1;min-width:0;font:600 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--alu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.infobar.dragging{cursor:grabbing}
+.infobar:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.infobar button{cursor:pointer}
 #info{position:relative;overflow:auto;padding:12px 14px 14px;flex:1;min-height:0}
 /* Leg colour and zoom controls, the readout under the board */
 .legbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
@@ -299,15 +302,11 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
 #trace .tr-ring.amb{opacity:.45}
 #trace .tr-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:3.6px;fill:#ffe2ab;stroke:#0b0c0d;stroke-width:.8px;paint-order:stroke;pointer-events:none}
 @media (prefers-reduced-motion:reduce){g.leg,g.leg .pad{transition:none}}
-@media (min-width:901px){                            /* the readout and notes under the board keep clear of the pop-up */
-  #boardcard.dockr #pinreadout,#boardcard.dockr #raillegend,#boardcard.dockr>.note{margin-right:410px}
-  #boardcard.dockl #pinreadout,#boardcard.dockl #raillegend,#boardcard.dockl>.note{margin-left:410px}
-}
 @media (max-width:900px){
   .stage,.lower{grid-template-columns:1fr}
-  #infopanel,#infopanel.left{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:60vh}
+  #infopanel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:60vh}
   .infobox{position:static;margin:0;height:100%;max-height:none;border-radius:10px 10px 0 0}
-  #infomove{display:none}
+  .infobar{cursor:default;touch-action:auto}
 }
 </style>
 </head>
@@ -357,9 +356,8 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
       <div class="boardscroll"><svg id="board" viewBox="0 0 1000 410" role="group" tabindex="0" aria-label="Diagram of the TI-99/4A motherboard. Plus and minus zoom, the arrow keys move the view, 0 fits the whole board."></svg></div>
       <div id="infopanel" role="dialog" aria-modal="false" aria-labelledby="infotitle" hidden>
         <div class="infobox" id="infobox" tabindex="-1">
-          <div class="infobar">
+          <div class="infobar" id="infobar" tabindex="0" aria-label="Move the details panel: arrow keys" title="Drag here to move. Double-click to put it back.">
             <strong id="infotitle">Part details</strong>
-            <button id="infomove" aria-label="Move this panel to the left side">Move</button>
             <button id="infoclose">Close</button>
           </div>
           <div id="info" aria-live="off"></div>
@@ -815,7 +813,7 @@ function goTo(id){                                   // scroll to a card and mov
 /* ---------- State ---------- */
 // sel is always a real part (the code below relies on that), but nothing counts as chosen, and the pop-up stays shut, until the first click (chosen, open).
 // rect is which of a part'"'"'s chips is picked (the part has several rects when it stands for several chips). legmode is "type" or "live".
-const S={sel:"cpu",chosen:false,open:false,dock:"right",opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false}};
+const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false}};
 const svg=$("board");
 const pulled=id=>ti.sock[id]===false;
 // The scope. A and B are the two channels: null, or {rec:the leg, sig:signal name or null, chip:"cpu"|"clk", label, health}. tdiv is an index into SC_TDIV.
@@ -1820,10 +1818,82 @@ function closePanel(){
   const o=$(S.opener)||$("c-"+S.sel);if(o&&o.focus)o.focus();   // back to where the reader came from
 }
 function applyPanel(){
-  const pn=$("infopanel");pn.hidden=!S.open;pn.classList.toggle("left",S.dock==="left");
-  $("boardcard").classList.toggle("dockr",S.open&&S.dock==="right");$("boardcard").classList.toggle("dockl",S.open&&S.dock==="left");
+  const pn=$("infopanel"), wasHidden=pn.hidden;
+  pn.hidden=!S.open;
+  if(S.open&&wasHidden)placePanel();                 // only when it opens: picking another chip never moves it
   $("infotitle").textContent=P[S.sel].title;
-  $("infomove").setAttribute("aria-label","Move this panel to the "+(S.dock==="left"?"right":"left")+" side");
+}
+/* ---------- Moving the pop-up by hand (wide windows only) ---------- */
+const POS_KEY="ti99.popupPos";
+const popupWide=()=>!!(window.matchMedia&&window.matchMedia("(min-width:901px)").matches);
+function loadPopupPos(){                              // the remembered spot, or null if none
+  try{const o=JSON.parse(localStorage.getItem(POS_KEY)||"null");if(o&&isFinite(o.left)&&isFinite(o.top))return {left:+o.left,top:+o.top};}catch(e){}
+  return null;
+}
+function savePopupPos(){try{if(S.pos)localStorage.setItem(POS_KEY,JSON.stringify(S.pos));else localStorage.removeItem(POS_KEY);}catch(e){}}
+function winSize(){const d=document.documentElement;return {w:(d&&d.clientWidth)||window.innerWidth||1000,h:(d&&d.clientHeight)||window.innerHeight||700};}
+function clampPopup(pos){                             // keep the whole title bar inside the window
+  const pn=$("infopanel"), bar=$("infobar"), w=winSize();
+  const pw=pn.getBoundingClientRect().width||400, bh=bar.getBoundingClientRect().height||40;
+  return {left:Math.round(Math.max(0,Math.min(pos.left,w.w-pw))),top:Math.round(Math.max(0,Math.min(pos.top,w.h-Math.max(bh,200))))};   // at least 200px of it stays in view
+}
+function defaultPopupPos(){                           // top-right of the board area, as it was when docked
+  const r=$("boardarea").getBoundingClientRect(), pw=$("infopanel").getBoundingClientRect().width||400;
+  return {left:r.right-pw-10,top:r.top+10};
+}
+function showPopupAt(pos){const c=clampPopup(pos), st=$("infopanel").style;st.left=c.left+"px";st.top=c.top+"px";
+  $("infobox").style.maxHeight=Math.min(760,winSize().h-c.top-10)+"px";   // shrink to fit, so its foot is never below the window
+  return c;}
+function placePanel(){                                // put the pop-up where it belongs (or clear it for the phone layout)
+  const st=$("infopanel").style;
+  if(!popupWide()){st.left="";st.top="";$("infobox").style.maxHeight="";return;}
+  if(!S.pos)S.pos=loadPopupPos();
+  showPopupAt(S.pos||defaultPopupPos());
+}
+function wirePopupMove(){
+  const bar=$("infobar"), pn=$("infopanel");
+  const onButton=t=>!!(t&&t.closest&&t.closest("button"));
+  const shown=()=>({left:parseFloat(pn.style.left)||0,top:parseFloat(pn.style.top)||0});
+  let drag=null;
+  bar.addEventListener("pointerdown",e=>{
+    if(!popupWide()||onButton(e.target)||(e.button!=null&&e.button>0))return;
+    const at=shown();
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:at.left,top:at.top,moved:false};
+    try{bar.setPointerCapture(e.pointerId);}catch(err){}
+    bar.classList.add("dragging");
+  });
+  bar.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<3)return;     // a tiny wobble is still a click
+    drag.moved=true;
+    if(e.preventDefault)e.preventDefault();
+    S.pos=showPopupAt({left:drag.left+dx,top:drag.top+dy});
+  });
+  const finish=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    bar.classList.remove("dragging");
+    try{bar.releasePointerCapture(e.pointerId);}catch(err){}
+    if(drag.moved){savePopupPos();S.dragAt=Date.now();}      // remember it; the drag is not a click on the board
+    drag=null;
+  };
+  bar.addEventListener("pointerup",finish);
+  bar.addEventListener("pointercancel",finish);
+  bar.addEventListener("dblclick",e=>{                // back to the default spot, and forget the old one
+    if(!popupWide()||onButton(e.target))return;
+    S.pos=null;savePopupPos();placePanel();
+  });
+  bar.addEventListener("keydown",e=>{
+    if(e.target!==bar||!popupWide())return;
+    const step=e.shiftKey?60:20, d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+    if(!d)return;
+    e.preventDefault();
+    const at=shown();
+    S.pos=showPopupAt({left:at.left+d[0],top:at.top+d[1]});savePopupPos();
+  });
+  if(window.addEventListener)window.addEventListener("resize",()=>{   // re-fit what is shown; the remembered spot is left alone
+    if(S.open)placePanel();else $("infopanel").style.left=$("infopanel").style.top="";
+  });
 }
 function focusEl(id){const e=$(id);if(!e)return;try{e.setAttribute("tabindex","-1");e.focus({preventScroll:true});}catch(err){}}
 function scrollPanelTo(id){                          // scroll inside the pop-up only, never the page
@@ -2564,7 +2634,7 @@ function build(){
   if(XC){const c=XC.count||{};$("xcnote").textContent="Wiring compared with TI's own drawing: "+c.a+" pins agree, "+c.d+" differ, "+c.u+" could not be read.";}
   wireBoard();
   $("infoclose").addEventListener("click",closePanel);
-  $("infomove").addEventListener("click",()=>{S.dock=S.dock==="left"?"right":"left";applyPanel();});
+  wirePopupMove();
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.open&&!(e.target&&e.target.id==="tvbox"))closePanel();});   // Escape belongs to the TV when it has focus
   wireKeys();
   buildChecklist();
