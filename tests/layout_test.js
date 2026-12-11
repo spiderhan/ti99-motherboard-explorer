@@ -202,7 +202,7 @@ SC.A=null;SC.seen=null;$e("leg-cpu-0-7").fire("click");t($e("scopemark").hidden=
 
 // ---- 5. the checklist, one line each
 {const ids=CHECKS.map(c=>c.id);
- t(ids.length===19&&ids.every(id=>$e("chk-"+id)&&$e("chk-title-"+id)&&$e("chk-more-"+id)&&$e("chk-body-"+id)&&$e("chk-state-"+id)),"all 19 items have their line parts: title, Details toggle, folded body and result");
+ t(ids.length===20&&ids.every(id=>$e("chk-"+id)&&$e("chk-title-"+id)&&$e("chk-more-"+id)&&$e("chk-body-"+id)&&$e("chk-state-"+id)),"all 20 items have their line parts: title, Details toggle, folded body and result");
  t(ids.every(id=>$e("chk-body-"+id).hidden===true&&$e("chk-more-"+id).attrs["aria-expanded"]==="false"&&$e("chk-more-"+id).attrs["aria-controls"]==="chk-body-"+id),"first load: every item is folded, and each Details button says so with aria-expanded and aria-controls");
  t(ids.every(id=>$e("chk-state-"+id).textContent==="Not checked"),"every line shows its result: Not checked");
  t(ids.every(id=>{const row=$e("chk-"+id), body=$e("chk-body-"+id);return body.find(e=>e.tag==="dl").length===1&&body.find(e=>e.tag==="input"&&e.type==="radio").length===3&&body.find(e=>e.tag==="input"&&e.type==="text").length===1&&row.find(e=>e.className==="chk-head")[0].find(e=>e.tag==="input"||e.tag==="dl").length===0;}),"Why / How / Expect, the three choices and the note box are inside the folded part, not in the line");
@@ -232,7 +232,7 @@ const T="const t=__t;";
 run("layout",T+main);
 const reload=String.raw`
 const $e=id=>document.getElementById(id);
-t($e("chk-progress").textContent==="2 of 19 checked","reload: saved results load as before -> "+$e("chk-progress").textContent);
+t($e("chk-progress").textContent==="2 of 20 checked","reload: saved results load as before -> "+$e("chk-progress").textContent);
 t($e("chk-state-ram-selects").textContent==="Confirmed"&&$e("chk-state-pwr-order").textContent==="Different"&&$e("chk-state-wiring-list").textContent==="Not checked","reload: each line shows its saved result");
 t($e("chk-ram-selects-ok").checked===true&&$e("chk-pwr-order-diff").checked===true&&$e("chk-ram-selects-note").value==="kept"&&$e("chk-wiring-list-note").value==="only a note","reload: choices and notes are in their boxes");
 t(CHECKS.every(c=>$e("chk-body-"+c.id).hidden===true),"reload: items with results are still one line each until opened");
