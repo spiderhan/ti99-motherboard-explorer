@@ -251,7 +251,7 @@ t(d7.mark.children.length===2&&d7.mark.children[0].tag==="circle"&&d7.mark.child
 t(LEGS.filter(r=>r.brk).length===1&&LEGS.filter(r=>r.mark).length===1,"only that one leg is marked (no marks are built for the other legs)");
 t($e("brkwrap").hidden===false&&txt("menu-brk")==="Broken pins: 1","the red toolbar button shows with the count");
 t(/Processor \(CPU\), pin 48 D7: shorted to ground/.test(txt("brklist")),"the menu lists the chip, the pin number and name, and what was done: "+txt("brklist"));
-t(/Breaks are not saved\. Reloading the page mends them all\./.test(fs_html),"the menu says breaks are not saved (one short line)");
+t(/Broken pins are kept when you close the page\. Mend all puts everything back\./.test(fs_html),"the menu says breaks are kept (one short line)");
 t(/Broken pins: 1\./.test(txt("why"))||true,"status text is fine");
 // the hover and picked look is untouched: the pad keeps its own class and hovering still works
 hoverLeg(d7);t(S.hover===d7,"hovering a broken leg still works");hoverLeg(null);

@@ -539,7 +539,7 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
           <p class="menuhead">Broken pins</p>
           <div class="brklist" id="brklist"></div>
           <div class="row"><button id="brk-all">Mend all</button></div>
-          <p class="note" style="margin:8px 0 0">Breaks are not saved. Reloading the page mends them all.</p>
+          <p class="note" style="margin:8px 0 0">Broken pins are kept when you close the page. Mend all puts everything back.</p>
         </div>
       </span>
       <div class="tb-group" id="zoombar">
@@ -592,6 +592,7 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
           <div class="menupanel wide" id="panel-key" role="group" aria-label="Key and notes" hidden>
             <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them. Pick a leg, then use Break this pin to lift it or short it, and watch what the TV does.</p>
             <p class="note" id="drawnote">Bare board (H) hides every label, chip outline and leg number so you can see the photo on its own. Draw (D) lets you click along a copper track to leave a coloured line: double-click or press Enter to finish it. Your lines are kept in this browser.</p>
+            <p class="note" id="freshnote"><button id="freshbtn">Start fresh</button> Clears the saved view, Bench, Bare board, pen and broken pins. Your drawn lines and checklist are kept.</p>
             <p class="menuhead">Leg colours</p>
             <div class="legend" id="leglegend"></div>
             <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
@@ -2063,6 +2064,7 @@ function setLegMode(m){
   $("legnote").textContent=m==="check"?LEGNOTE_XC:LEGNOTE_TEXT;
   LEGLEG.forEach(x=>{x[1].hidden=x[0]!==m;});
   paintLegs();paintPinoutLive();updateReadout();
+  sesSoon();
   if(changed&&S.chosen)render();                     // the pinout's own colour key follows the mode
 }
 // Only the legs of the chosen part can be reached with Tab (about 800 tab stops would trap the keyboard); the rest still take a click or script focus
@@ -2126,7 +2128,7 @@ function updateReadout(){
 
 /* ---------- Broken pins ----------
    The reader can lift a leg, or short it to ground or to +5 V (Break this pin, in the pop-up). The list is S.breaks; breaks.js turns it into faults and
-   a plain-English line, and ti.setFaults() (core.js) makes the running console obey them. Breaks are not saved: a reload mends everything.
+   a plain-English line, and ti.setFaults() (core.js) makes the running console obey them. Breaks are kept with the rest of the session (see "Pick up where you left off"); Mend all clears them.
    A video RAM chip has no known U number, so its legs are known to breaks.js as "v0" to "v7" (the bit). If breaks.js is missing, none of this shows. */
 const BK=window.BREAKS&&window.BREAKS.plan&&window.BREAKS.explain?window.BREAKS:null;
 const BRK_BTN={open:"Lift the leg",low:"Short to ground",high:"Short to +5 V"};
@@ -2246,7 +2248,7 @@ function openPart(id,opener,byKey){
 }
 function closePanel(){
   if(!S.open)return;
-  S.open=false;applyPanel();
+  S.open=false;applyPanel();sesSoon();
   releaseSlide();
   const o=$(S.opener)||$("c-"+S.sel);if(o&&o.focus)o.focus();   // back to where the reader came from
 }
@@ -2359,6 +2361,7 @@ function setView(x,y,w,slide){                       // the one place the viewBo
   svg.setAttribute("viewBox",V.x+" "+V.y+" "+w+" "+h);
   const lvl=BENCH.on?(z>=3?"z3":z>=1.5?"z2":"z1"):(z>=5?"z3":z>=2.5?"z2":"z1");   // detail by zoom, see the z2 and z3 CSS (bench mode shows pin numbers and names sooner)
   ["z1","z2","z3"].forEach(c=>svg.classList.toggle(c,c===lvl));
+  sesSoon();
   $("zoomread").textContent=(Math.round(z*10)/10)+"x";
   const bz=$("benchzoom");if(bz)bz.textContent=(Math.round(z*10)/10)+"x";   // the same reading on the floating bench toolbar
 }
@@ -2549,6 +2552,7 @@ function benchEnter(){
   BENCH.on=true;
   body.classList.add("bench");
   $("benchbtn").setAttribute("aria-pressed","true");
+  sesSoon();
   benchInert(true);
   S.pos=null;                                         // the pop-up uses its own remembered place in bench mode
   benchSyncLive();
@@ -2566,6 +2570,7 @@ function benchExit(){
   const sv=BENCH.saved||{html:"",body:""};
   root.style.overflow=sv.html;body.style.overflow=sv.body;BENCH.saved=null;   // put the page's scrolling back
   benchInert(false);
+  sesSoon();
   $("benchbtn").setAttribute("aria-pressed","false");
   S.pos=null;                                         // back to the normal page's remembered place
   fitBoard();                                         // the normal layout is back, so fit the board again
@@ -2631,7 +2636,7 @@ function buildBench(){
 
 /* ---------- Bare board and Draw ----------
    Bare board: one class (bare) on the board svg hides every drawn layer except the photo and the user's own lines (see the CSS). Nothing is deleted or redrawn.
-   It is never remembered, so a reload always starts with the labels back.
+   It is kept with the session (see "Pick up where you left off"); the status line says while it is on, so labels never seem lost.
    Draw: click along a copper track to make a line. The lines are kept in localStorage ("ti99.userlines") as [{side,colour,pts:[[x,y],...]}] in drawing units, and are
    drawn in the group #userlines, the top layer of the board. Each line remembers the side it was drawn on; the other side's lines show dashed and faint. */
 const BARE={on:false};
@@ -2644,6 +2649,7 @@ function bareSet(on){
   const b=$("barebtn");if(b)b.setAttribute("aria-pressed",BARE.on?"true":"false");
   const bb=$("benchbare");if(bb)bb.setAttribute("aria-pressed",BARE.on?"true":"false");
   applyPhoto();                                        // shows the photo for the duration, and writes the status line
+  sesSoon();
 }
 function drawLoad(){                                   // tolerate bad saved data: anything odd is dropped
   let a=[];
@@ -2671,10 +2677,11 @@ function drawLinesRender(){                            // redraws every finished
     if(l.side!==side){gl.setAttribute("opacity",".45");gl.setAttribute("stroke-dasharray","6 5");}
     drawLineEls(gl,l.pts,l.colour);
   });
-  drawDraftRender();
+  drawDraftRender();sesSoon();
   if(flip&&flip.lastChild!==DR.g)flip.appendChild(DR.g);   // always the top layer
 }
 function drawDraftRender(){                            // the line being drawn, with a rubber band from the last point to the mouse
+  sesSoon();
   const g=DR.draft;if(!g)return;
   g.textContent="";DR.rub=null;
   if(!DR.pts.length)return;
@@ -2750,9 +2757,15 @@ function drawSet(on){
   const a=$("drawbtn");if(a)a.setAttribute("aria-pressed",on?"true":"false");
   const b=$("benchdraw");if(b)b.setAttribute("aria-pressed",on?"true":"false");
   if(!on)drawConfirmReset();
-  drawLayout();
+  drawLayout();sesSoon();
 }
 function drawConfirmReset(){const b=$("drawclear");if(b)b.textContent="Clear side";if(DR.confirmT){clearTimeout(DR.confirmT);DR.confirmT=0;}}
+function drawSetColour(c){
+  if(!DR_COLOURS.some(x=>x[0]===c))return;
+  DR.colour=c;
+  DR_COLOURS.forEach(x=>{const b=$("drawcol-"+x[0].slice(1));if(b)b.setAttribute("aria-pressed",x[0]===c?"true":"false");});
+  drawDraftRender();
+}
 function drawKey(e){                                   // H, D, Escape, Enter and Ctrl+Z; runs before the other key handlers so Escape belongs to drawing first
   if(e.target&&insideNode($("tvbox"),e.target))return;   // the TV box takes every key for the emulated computer
   if(e.key==="Escape"){
@@ -2789,7 +2802,7 @@ function buildDraw(){
   DR_COLOURS.forEach(c=>{
     const b=mk("button","dsw",null,bar);b.id="drawcol-"+c[0].slice(1);b.setAttribute("aria-label",c[1]);b.title=c[1];b.style.background=c[0];
     b.setAttribute("aria-pressed",c[0]===DR.colour?"true":"false");
-    b.addEventListener("click",()=>{DR.colour=c[0];sw.forEach(x=>x[0].setAttribute("aria-pressed",x[1]===DR.colour?"true":"false"));drawDraftRender();});
+    b.addEventListener("click",()=>drawSetColour(c[0]));
     sw.push([b,c[0]]);
   });
   const ub=mk("button","","Undo",bar);ub.id="drawundo";ub.title="Take back the last point or line (Ctrl+Z)";ub.addEventListener("click",drawUndo);
@@ -2827,8 +2840,87 @@ function buildDraw(){
   drawLinesRender();
 }
 
+/* ---------- Pick up where you left off ----------
+   One localStorage key, "ti99.session" (JSON with a version number), holds the working state: the side shown, the view, Bench, Bare board, Draw (on, colour and a
+   half-drawn line), the open chip and picked leg, broken pins, wires and rails, leg colour mode and an open walkthrough step. The photo setting, bench text size,
+   pop-up place, right-hand tab, fault guide, checklist and finished lines each keep their own older keys. It is saved a moment after each change and when the page is
+   hidden or closed, and put back once the board is built. Bad or old data is ignored. Start fresh (Key menu) removes it. */
+const SES_KEY="ti99.session", SES_VER=1;
+const SES={ready:false,off:false,t:0,confirmT:0};
+function sesCollect(){
+  const o={v:SES_VER,under:!!S.under,view:{x:V.x,y:V.y,w:V.w},slid:!!S.slid,bench:!!BENCH.on,bare:!!BARE.on,legmode:S.legmode,rails:!!S.rails,nets:[...S.nets],
+    draw:{on:!!DR.on,colour:DR.colour,side:S.under?"under":"top",pts:DR.pts.map(q=>[q[0],q[1]])},
+    breaks:S.breaks.map(b=>({ref:b.ref,pin:b.pin,mode:b.mode,part:b.part,rect:b.rect,name:b.name||""}))};
+  if(S.open&&S.chosen)o.open={part:S.sel,rect:S.rect,pin:S.pin==null?null:S.pin};
+  if(S.scen!=null)o.scen={i:S.scen,step:S.step};
+  return o;
+}
+function sesSave(){
+  if(!SES.ready||SES.off)return;
+  if(SES.t){clearTimeout(SES.t);SES.t=0;}
+  try{localStorage.setItem(SES_KEY,JSON.stringify(sesCollect()));}catch(e){}
+}
+function sesSoon(){
+  if(!SES.ready||SES.off||SES.t||!window.setTimeout)return;
+  SES.t=setTimeout(()=>{SES.t=0;sesSave();},300);
+}
+const sesNum=n=>typeof n==="number"&&isFinite(n);
+function sesRestore(){
+  let o=null;
+  try{o=JSON.parse(localStorage.getItem(SES_KEY)||"null");}catch(e){o=null;}
+  if(o&&typeof o==="object"&&o.v===SES_VER){
+    try{sesApply(o);}catch(e){}
+  }
+  SES.ready=true;
+  if(window.addEventListener)window.addEventListener("pagehide",sesSave);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sesSave();});
+}
+function sesApply(o){
+  if(typeof o.under==="boolean")setUnder(o.under);
+  if(o.bench===true)benchEnter();
+  if(o.legmode==="type"||o.legmode==="live"||o.legmode==="check")setLegMode(o.legmode);
+  if(Array.isArray(o.nets))o.nets.forEach(k=>{if(NETS[k])S.nets.add(k);});
+  if(o.rails===true)S.rails=true;
+  const rb=$("railbtn");if(rb)rb.setAttribute("aria-pressed",S.rails?"true":"false");
+  if(o.scen&&sesNum(o.scen.i)&&SCENS[o.scen.i]&&!FG.on){S.scen=o.scen.i;S.step=Math.max(0,Math.min(SCENS[o.scen.i].steps.length-1,o.scen.step|0));}
+  if(BK&&Array.isArray(o.breaks)){                      // each one goes in through the same list the pop-up uses, then the console model is told once
+    o.breaks.forEach(b=>{
+      if(!b||typeof b.ref!=="string"||!sesNum(+b.pin)||!P[b.part]||!BK.MODES||BK.MODES.indexOf(b.mode)<0)return;
+      if(brFind(b.ref,b.pin)<0)S.breaks.push({kind:"pin",ref:b.ref,pin:+b.pin,mode:b.mode,part:b.part,rect:b.rect|0,name:String(b.name||"")});
+    });
+    if(S.breaks.length)brApply();
+  }
+  render();
+  if(o.open&&P[o.open.part]){
+    const rec=o.open.pin!=null&&LEGIDX[o.open.part]&&LEGIDX[o.open.part][o.open.rect|0]?LEGIDX[o.open.part][o.open.rect|0][o.open.pin]:null;
+    if(rec)pickLeg(rec,false);else openPart(o.open.part,null,false);
+  }
+  if(o.bare===true)bareSet(true);
+  if(o.draw&&typeof o.draw==="object"){
+    if(typeof o.draw.colour==="string")drawSetColour(o.draw.colour);
+    if(o.draw.on===true)drawSet(true);
+    if(Array.isArray(o.draw.pts)&&o.draw.pts.every(q=>Array.isArray(q)&&sesNum(q[0])&&sesNum(q[1]))){DR.pts=o.draw.pts.map(q=>[q[0],q[1]]);drawDraftRender();}
+  }
+  const v=o.view;
+  if(v&&sesNum(v.x)&&sesNum(v.y)&&sesNum(v.w))setView(v.x,v.y,v.w,o.slid===true);   // last, so nothing above moves it
+}
+function sesStartFresh(){
+  SES.off=true;if(SES.t){clearTimeout(SES.t);SES.t=0;}
+  try{localStorage.removeItem(SES_KEY);}catch(e){}
+  if(window.location&&location.reload)location.reload();
+}
+function sesWireFresh(){
+  const b=$("freshbtn");if(!b)return;
+  b.addEventListener("click",()=>{                      // two steps, in the page: the button turns into "Really start fresh?" for 3 seconds
+    if(SES.confirmT){clearTimeout(SES.confirmT);SES.confirmT=0;sesStartFresh();return;}
+    b.textContent="Really start fresh?";
+    SES.confirmT=setTimeout(()=>{SES.confirmT=0;b.textContent="Start fresh";},3000);
+  });
+}
+
 /* ---------- Render the parts that change on a click ---------- */
 function render(){
+  sesSoon();
   const act=activeParts();
   PARTS.forEach(p=>{
     const g=$("c-"+p.id);
@@ -3465,6 +3557,7 @@ function setUnder(on){
     +"The photo lines up with the drawing well: half of the pads are within about "+UNDERFIT.median+" unit (1 unit is 1/64 inch) of their dots and nine in ten within "+UNDERFIT.p90+" units, though a few chips are 2 to 3 units out. "
     +"Parts of the board are under the foil shield, so some pads (most of the video chip and the 9901) were not measured, only checked by eye.":"";
   applyPhoto();
+  sesSoon();
   drawLinesRender();                                  // lines of the side now shown are solid, the other side's are dashed
   if(PL.open)plRender("");                            // the Place parts panel warns when the underside is showing
   if(was!==on&&PAGEFLIP)setView(V.x,VB.h-V.y-h,V.w);   // page mode: the same part of the board stays on screen (lined mode leaves the view alone)
@@ -4155,6 +4248,7 @@ function build(){
   wireMenus();
   wirePlace();
   wireFaults();
+  sesWireFresh();
   buildDraw();                                        // after every other layer exists, so the user's lines sit on top
   $("infoclose").addEventListener("click",closePanel);
   wirePopupMove();
@@ -4172,6 +4266,7 @@ function build(){
   if(ti.romsReady())setPower(true);
   render();
   faultRestore();
+  sesRestore();
   requestAnimationFrame(tick);
 }
 build();
