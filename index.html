@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TI-99/4A Motherboard Explorer</title>
-<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
+<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -403,6 +403,64 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
   .infobox{position:static;margin:0;height:100%;max-height:none;border-radius:10px 10px 0 0}
   .infobar{cursor:default;touch-action:auto}
 }
+/* Find a fault (step-by-step guide): the strip above the board, the rings on the marked legs. All the code is in the "Find a fault" block of the script. */
+#faultstrip{border-left-color:#00d4e6;align-items:flex-start}
+#fg-box{flex:1 1 440px;min-width:0}
+#fg-box .n{font:500 12px var(--f-mono);color:#7fe9f4}
+#fg-box .n b{font:600 13px var(--f-body);color:var(--ink);margin-left:2px}
+#fg-box p{margin:2px 0 0;max-width:100ch;font-size:13.5px;line-height:1.35}
+#fg-box .fg-tool{display:inline-block;padding:0 6px;border-radius:3px;font:600 11px var(--f-mono);margin:0 6px;color:#0b0c0d;background:#c9ced4}
+#fg-box .fg-tool.meter{background:#ffd47a}#fg-box .fg-tool.scope{background:#7fd4ff}#fg-box .fg-tool.look{background:#b9e6a6}
+#fg-box .fg-uk{font-size:12.5px;color:#ffe2ab}
+#fg-box .fg-uk i{font:700 12px var(--f-mono);font-style:normal;color:var(--amber);margin-right:4px}
+#fg-box .fg-setup{margin:2px 0 0;padding-left:16px;font-size:12.5px;line-height:1.3}
+#fg-box details.fg-src{margin:2px 0 0;font-size:11.5px;color:var(--dim)}
+#fg-box details.fg-src summary{cursor:pointer;display:inline}
+#fg-box details.fg-src span{display:block;max-width:100ch}
+#fg-box .fg-src-line{font-size:11.5px;color:var(--dim)}
+#fg-btns{display:grid;grid-template-columns:repeat(2,minmax(84px,auto));gap:5px;flex:none}
+#fg-btns button{padding:4px 10px}
+#fg-msg{grid-column:1/-1;font-size:11.5px;color:var(--dim);margin:0}
+#fg-out{grid-column:1/-1;width:100%;font:400 11px var(--f-mono);background:#14161a;color:var(--ink);border:1px solid var(--line)}
+#faultmarks .fg-halo{fill:none;stroke:#0b0c0d;stroke-width:5px;vector-effect:non-scaling-stroke;pointer-events:none}
+#faultmarks .fg-ring{fill:none;stroke:#00f0ff;stroke-width:2.6px;vector-effect:non-scaling-stroke;pointer-events:none}
+#faultmarks .fg-mark{animation:fgpulse 1.1s ease-in-out infinite}
+#faultmarks .fg-mark.amb .fg-ring{stroke-dasharray:3 2}
+@keyframes fgpulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){#faultmarks .fg-mark{animation:none}}
+@media (max-width:900px){#fg-btns{grid-template-columns:repeat(auto-fit,minmax(84px,1fr));width:100%}}
+
+/* Bench mode: the board area fills the whole window (a class on <body>), with big floating controls. Nothing is moved in the page; the strips and the readout are only re-positioned with CSS. --bt is the bench text scale (1 to 1.75). */
+#benchbar{display:none}
+body.bench{--bt:1}
+body.bench #boardarea{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#0b0c0d}
+body.bench .boardscroll{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:0;background:#0b0c0d}
+body.bench svg#board{width:100%;height:100%;background:#0b0c0d}
+body.bench svg#board:focus-visible{outline-offset:-3px}
+body.bench svg#board .pn{font-size:3.9px}
+body.bench svg#board .comp text.lbl{font-size:calc(var(--fs) * 1.25)}
+body.bench #benchbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:fixed;left:10px;top:10px;z-index:70;max-width:calc(100vw - 20px);box-sizing:border-box;background:rgba(14,16,19,.88);border:1px solid var(--alu);border-radius:8px;padding:8px}
+body.bench #benchbar button{min-height:calc(48px * var(--bt));min-width:calc(52px * var(--bt));padding:4px calc(12px * var(--bt));font-size:calc(21px * var(--bt));font-weight:600;line-height:1.1}
+body.bench #benchbar button[aria-disabled="true"]{opacity:.4}
+body.bench #benchbar button#benchexit{background:var(--amber);border-color:var(--amber);color:#201a0c}
+body.bench #benchbar button#benchexit:focus-visible{outline-color:#fff}
+body.bench #benchbar output{font:500 calc(17px * var(--bt)) var(--f-mono);color:var(--amber);min-width:4ch;text-align:center}
+body.bench #pinreadout{position:fixed;left:10px;bottom:10px;z-index:60;margin:0;width:min(calc(100vw - 20px),calc(820px * var(--bt)));font-size:calc(17px * var(--bt));background:rgba(14,16,19,.9);border-color:var(--alu);border-left-color:var(--amber)}
+body.bench #pinreadout.hint{border-left-color:var(--line)}
+body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchtop,80px));z-index:60;margin:0;box-sizing:border-box;width:min(760px,calc(100vw - 20px));max-height:34vh;overflow:auto;background:rgba(28,31,35,.95)}
+@media (min-width:901px){
+  body.bench .walkstrip{width:min(760px,calc(100vw - 450px * var(--bt)))}
+  body.bench #benchbar{max-width:max(340px,calc(100vw - 30px - 400px * var(--bt)))}   /* leave the pop-up's corner free */
+  body.bench #pinreadout{width:min(calc(820px * var(--bt)),max(360px,calc(100vw - 40px - 400px * var(--bt))))}
+  body.bench #infopanel{width:calc(400px * var(--bt));max-width:min(calc(100vw - 20px),60vw)}
+  body.bench #infobox{zoom:var(--bt);max-height:calc(min(100vh - 40px,760px) / var(--bt))}
+}
+@media (max-width:900px){
+  body.bench #infobox{zoom:var(--bt)}
+  body.bench #benchbar{max-width:calc(100vw - 20px)}
+  body.bench #pinreadout{bottom:auto;top:var(--benchtop,80px)}
+  body.bench #boardarea:has(#infopanel:not([hidden])) ~ #pinreadout{display:none}   /* the bottom sheet covers the lower part, so the readout steps aside while it is open (the pinout in the sheet says the same) */
+}
 </style>
 </head>
 <body>
@@ -441,6 +499,9 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
         </span>
         <output id="zoomread" aria-label="Zoom level">1x</output>
       </div>
+      <div class="tb-group" id="benchgroup">
+        <button id="benchbtn" aria-pressed="false" title="Fill the whole screen with the board, for use at a real bench. Press B to switch it on or off, Esc to leave.">Bench</button>
+      </div>
       <div class="tb-group tb-menus" id="menubar">
         <span class="menuwrap">
           <button class="menubtn" id="menu-walk" aria-expanded="false" aria-controls="panel-walk">Walkthroughs</button>
@@ -448,6 +509,9 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
             <p class="menuhead">Step through what the board does</p>
             <div class="row" id="scens"></div>
           </div>
+        </span>
+        <span class="menuwrap" id="faultwrap">
+          <button id="menu-fault" title="Step-by-step guide for a console with a black screen">Find a fault</button>
         </span>
         <span class="menuwrap">
           <button class="menubtn" id="menu-wires" aria-expanded="false" aria-controls="panel-wires">Wires (0)</button>
@@ -494,6 +558,10 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
         <button id="next" class="primary">Next step</button>
         <button id="stop">Close walkthrough</button>
       </div>
+    </div>
+    <div class="walkstrip" id="faultstrip" role="region" aria-label="Find a fault" hidden>
+      <div id="fg-box" aria-live="polite"></div>
+      <div id="fg-btns"></div>
     </div>
     <div class="boardarea" id="boardarea">
       <div class="boardscroll"><svg id="board" viewBox="0 0 1000 410" role="group" tabindex="0" aria-label="Diagram of the TI-99/4A motherboard. Plus and minus zoom, the arrow keys move the view, 0 fits the whole board."></svg></div>
@@ -578,6 +646,7 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
 <script src="crosscheck.js"></script>
 <script src="sams.js"></script>
 <script src="guides.js"></script>
+<script src="faults.js"></script>
 <script>
 "use strict";
 const NS="http://www.w3.org/2000/svg";
@@ -915,7 +984,11 @@ const CHECKS=[
  {id:"joy-resistors",part:"joy",kind:"look",title:"Joystick driver resistors R322 and R324",
   why:"TI's own drawing takes these two 1.5 k resistors to filtered +5 V. The wiring list takes them to -5 V. SAMS ComputerFacts (page 11) takes both to -5 V (printed as -5.21 V), so it sides with the wiring list against TI. No drawing is a check of the board.",
   how:"These resistors are not marked on the board, so this cannot be checked yet. Leave it in the list. If you do find them, note which supply their far ends go to.",
-  expect:"Write \"cannot check yet\", or what you found."}
+  expect:"Write \"cannot check yet\", or what you found."},
+ {id:"fg-ukvideo",part:"vdp",pins:[36,37],kind:"meter-on",title:"Video chip pins 36 and 37 on a UK console",
+  why:"The Find a fault guide checks the video chip with readings from SAMS and TI, which describe the US chip (TMS9918A). On the UK chip (TMS9929A) pin 36 carries brightness and sync rather than full colour video, and whether pin 37's GROM clock is exactly 447 kHz on a UK console is not in our sources.",
+  how:"On a working UK console at the title screen, put the scope on video chip pin 37, then pin 36 (10 microseconds per division). Take care not to bridge two pins.",
+  expect:"Write down the frequency on pin 37, and the height (top to bottom) and a few words on the shape of pin 36."}
 ];
 const CHECK_KINDS={"meter-off":"Unplugged, meter","look":"Look at the board","meter-on":"Running, meter"};
 const CHECK_STATUS=[["none","Not checked"],["ok","Confirmed"],["diff","Different"]];
@@ -959,6 +1032,7 @@ function goTo(id){                                   // scroll to a card and mov
 // sel is always a real part (the code below relies on that), but nothing counts as chosen, and the pop-up stays shut, until the first click (chosen, open).
 // rect is which of a part'"'"'s chips is picked (the part has several rects when it stands for several chips). legmode is "type" or "live".
 const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false},slid:false,slideFrom:null,glide:null,tab:"tv"};
+const BENCH={on:false,scale:1,fs:false,saved:null,inert:[]};   // bench mode: on or off, the text scale (1 to 1.75), whether the real full screen was entered, the page scroll settings to put back, and the page parts made inert while it is on
 const svg=$("board");
 const pulled=id=>ti.sock[id]===false;
 // The scope. A and B are the two channels: null, or {rec:the leg, sig:signal name or null, chip:"cpu"|"clk", label, health}. tdiv is an index into SC_TDIV.
@@ -1063,11 +1137,13 @@ function drawPart(p){
   if(!bar)p.glow=el("rect",{class:"glow",x:b.x,y:b.y,width:b.w,height:b.h,rx:p.kind==="xtal"?7:2},g);
   p.lvl=0;
   g.addEventListener("click",()=>openPart(p.id,"c-"+p.id,false));
+  g.addEventListener("dblclick",()=>{if(BENCH.on)benchZoomTo(p.id);});   // bench mode: a double-click zooms to the chip
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPart(p.id,"c-"+p.id,true);}});
 }
 
 function activeNets(){return S.scen!=null?SCENS[S.scen].steps[S.step].n:[...S.nets];}
 function activeParts(){
+  if(FG.live)return new Set(FG.live);                // the Find a fault guide is showing a result: its suspect parts
   if(S.scen!=null)return new Set(SCENS[S.scen].steps[S.step].c);
   const s=new Set();S.nets.forEach(n=>NETS[n].edges.forEach(e=>{s.add(e[0]);s.add(e[1]);}));return s;
 }
@@ -1920,6 +1996,7 @@ function setLegMode(m){
   $("legmode-type").setAttribute("aria-pressed",m==="type"?"true":"false");
   $("legmode-live").setAttribute("aria-pressed",m==="live"?"true":"false");
   $("legmode-check").setAttribute("aria-pressed",m==="check"?"true":"false");
+  benchSyncLive();                                   // the bench toolbar's Live button follows
   $("legnote").textContent=m==="check"?LEGNOTE_XC:LEGNOTE_TEXT;
   LEGLEG.forEach(x=>{x[1].hidden=x[0]!==m;});
   paintLegs();paintPinoutLive();updateReadout();
@@ -2017,13 +2094,14 @@ function applyPanel(){
   $("infotitle").textContent=P[S.sel].title;
 }
 /* ---------- Moving the pop-up by hand (wide windows only) ---------- */
-const POS_KEY="ti99.popupPos";
+const POS_KEY="ti99.popupPos", POS_KEY_BENCH="ti99.popupPosBench";   // bench mode has its own remembered place, because the window layout is so different
+const posKey=()=>BENCH.on?POS_KEY_BENCH:POS_KEY;
 const popupWide=()=>!!(window.matchMedia&&window.matchMedia("(min-width:901px)").matches);
 function loadPopupPos(){                              // the remembered spot, or null if none
-  try{const o=JSON.parse(localStorage.getItem(POS_KEY)||"null");if(o&&isFinite(o.left)&&isFinite(o.top))return {left:+o.left,top:+o.top};}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(posKey())||"null");if(o&&isFinite(o.left)&&isFinite(o.top))return {left:+o.left,top:+o.top};}catch(e){}
   return null;
 }
-function savePopupPos(){try{if(S.pos)localStorage.setItem(POS_KEY,JSON.stringify(S.pos));else localStorage.removeItem(POS_KEY);}catch(e){}}
+function savePopupPos(){try{if(S.pos)localStorage.setItem(posKey(),JSON.stringify(S.pos));else localStorage.removeItem(posKey());}catch(e){}}
 function winSize(){const d=document.documentElement;return {w:(d&&d.clientWidth)||window.innerWidth||1000,h:(d&&d.clientHeight)||window.innerHeight||700};}
 const POPUP_INFO={panel:"infopanel",bar:"infobar",box:"infobox"};   // the ids of one movable pop-up (the Place parts panel has its own set)
 function clampPopup(pos,ids){                         // keep the whole title bar inside the window
@@ -2037,7 +2115,7 @@ function defaultPopupPos(){                           // top-right of the board 
   return {left:r.right-pw-10,top:r.top+10};
 }
 function showPopupAt(pos,ids){ids=ids||POPUP_INFO;const c=clampPopup(pos,ids), st=$(ids.panel).style;st.left=c.left+"px";st.top=c.top+"px";
-  $(ids.box).style.maxHeight=Math.min(760,winSize().h-c.top-10)+"px";   // shrink to fit, so its foot is never below the window
+  $(ids.box).style.maxHeight=Math.min(760,winSize().h-c.top-10)/(ids===POPUP_INFO&&BENCH.on?BENCH.scale:1)+"px";   // (bench mode enlarges the chip pop-up with CSS zoom, which multiplies this, so divide it first)   // shrink to fit, so its foot is never below the window
   return c;}
 function placePanel(){                                // put the pop-up where it belongs (or clear it for the phone layout)
   const st=$("infopanel").style;
@@ -2116,9 +2194,10 @@ function setView(x,y,w,slide){                       // the one place the viewBo
   }
   V.w=w;
   svg.setAttribute("viewBox",V.x+" "+V.y+" "+w+" "+h);
-  const lvl=z>=5?"z3":z>=2.5?"z2":"z1";              // detail by zoom, see the z2 and z3 CSS
+  const lvl=BENCH.on?(z>=3?"z3":z>=1.5?"z2":"z1"):(z>=5?"z3":z>=2.5?"z2":"z1");   // detail by zoom, see the z2 and z3 CSS (bench mode shows pin numbers and names sooner)
   ["z1","z2","z3"].forEach(c=>svg.classList.toggle(c,c===lvl));
   $("zoomread").textContent=(Math.round(z*10)/10)+"x";
+  const bz=$("benchzoom");if(bz)bz.textContent=(Math.round(z*10)/10)+"x";   // the same reading on the floating bench toolbar
 }
 function zoomAt(f,cx,cy){                            // zoom by a factor about a point in drawing units
   const w=Math.max(VB.w/VB.maxZoom,Math.min(VB.w,V.w/f)), k=w/V.w;
@@ -2130,7 +2209,9 @@ function zoomToPart(id){
   const b=box(P[id]);let x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.h;
   (PARTLEGS[id]||[]).forEach(r=>{x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x);y1=Math.max(y1,r.y);});
   if(S.under){const t=y0;y0=mirrorY(y1);y1=mirrorY(t);}   // the view is in view units, so in the underside the chip's box is upside down
-  const pad=10, w=Math.max(x1-x0+2*pad,(y1-y0+2*pad)*VB.w/VB.h);
+  const pad=10;
+  let w=Math.max(x1-x0+2*pad,(y1-y0+2*pad)*VB.w/VB.h);
+  if(BENCH.on)w=Math.max(w,benchWidthFor(x1-x0+2*pad,y1-y0+2*pad));   // the window is bigger than the board's shape: leave room round the chip for the pop-up
   setView((x0+x1)/2-w/2,(y0+y1)/2-w*VB.h/VB.w/2,w);
 }
 function showOnBoard(x,y){                           // bring a point (in drawing units) into view without zooming out if the reader is already zoomed in further
@@ -2159,8 +2240,14 @@ function slideNeeded(R,A,Pp,m){                      // pure sums, all in screen
   });
   return best?{dx:best.dx,dy:best.dy}:false;
 }
+function boardRect(){                                // where the drawn view (the viewBox) sits on screen. Normally that is the whole svg; in bench mode the svg fills the window and the view is centred in it (letterboxed), so work out its real size and place
+  const r=svg.getBoundingClientRect?svg.getBoundingClientRect():{left:0,top:0,width:VB.w,height:VB.h};
+  if(!BENCH.on)return r;
+  const w=r.width||VB.w, h=r.height||w*VB.h/VB.w, vh=viewH(), sc=Math.min(w/V.w,h/vh), dw=V.w*sc, dh=vh*sc;
+  return {left:(r.left||0)+(w-dw)/2,top:(r.top||0)+(h-dh)/2,width:dw,height:dh};
+}
 function partScreenRect(id){                         // where the part's outline is on screen, now
-  const b=box(P[id]), r=svg.getBoundingClientRect(), kx=r.width/V.w, ky=r.height/viewH();
+  const b=box(P[id]), r=boardRect(), kx=r.width/V.w, ky=r.height/viewH();
   const y0=vy(b.y), y1=vy(b.y+b.h), ya=Math.min(y0,y1), yb=Math.max(y0,y1);   // the underside view is upside down
   return {l:r.left+(b.x-V.x)*kx,r:r.left+(b.x+b.w-V.x)*kx,t:r.top+(ya-V.y)*ky,b:r.top+(yb-V.y)*ky};
 }
@@ -2181,16 +2268,16 @@ function glide(x,y,done){                            // move the view to x,y at 
 function keepPartClear(again){
   const id=S.sel;
   if(!S.open||!P[id]||$("infopanel").hidden||!svg.getBoundingClientRect||!$("infobox").getBoundingClientRect)return;
-  const r=svg.getBoundingClientRect(), pr=$("infobox").getBoundingClientRect(), w=winSize();
+  const r=svg.getBoundingClientRect(), q=boardRect(), pr=$("infobox").getBoundingClientRect(), w=winSize();   // r is the whole svg (what is on screen), q is the drawn view inside it (the same thing, except in bench mode)
   const A={l:Math.max(0,r.left),r:Math.min(w.w,r.left+r.width),t:Math.max(0,r.top),b:Math.min(w.h,r.top+r.height)};   // the part of the board that is on screen
   const d=slideNeeded(partScreenRect(id),A,{l:pr.left,r:pr.right,t:pr.top,b:pr.bottom},8);
-  if(d===false&&!again&&!popupWide()&&window.scrollBy&&r.top>16&&r.height<=pr.top-16){   // phone: the bottom sheet hides the board, so bring the board to the top of the screen, above the sheet
+  if(d===false&&!again&&!popupWide()&&!BENCH.on&&window.scrollBy&&r.top>16&&r.height<=pr.top-16){   // phone: the bottom sheet hides the board, so bring the board to the top of the screen, above the sheet
     window.scrollBy(0,r.top-8);keepPartClear(true);return;
   }
   if(!d||(!d.dx&&!d.dy))return;
   if(!S.slid)S.slideFrom={x:V.x,y:V.y,w:V.w};        // where the view was before the first slide, to go back to
   S.slid=true;
-  glide(V.x-d.dx*V.w/r.width,V.y-d.dy*viewH()/r.height);
+  glide(V.x-d.dx*V.w/q.width,V.y-d.dy*viewH()/q.height);
 }
 function releaseSlide(){                             // the pop-up closed: the view goes back to where it was (at 1x zoom: fitting the board)
   if(!S.slid||!S.slideFrom)return;
@@ -2200,7 +2287,7 @@ function releaseSlide(){                             // the pop-up closed: the v
 const dragEnded=()=>!!S.dragAt&&Date.now()-S.dragAt<350;
 function wireBoard(){
   const ptrs=new Map();let drag=null,pinch=0;
-  const rect=()=>{const r=svg.getBoundingClientRect?svg.getBoundingClientRect():{left:0,top:0,width:VB.w};return {left:r.left||0,top:r.top||0,k:V.w/(r.width||VB.w)};};
+  const rect=()=>{const r=boardRect();return {left:r.left||0,top:r.top||0,k:V.w/(r.width||VB.w)};};   // boardRect copes with the letterboxed view in bench mode
   const dist=()=>{const q=[...ptrs.values()];return Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);};
   svg.addEventListener("wheel",e=>{
     e.preventDefault();
@@ -2241,6 +2328,128 @@ function wireBoard(){
   $("zoomout").addEventListener("click",()=>zoomCentre(1/1.5));
   $("zoomfit").addEventListener("click",fitBoard);
   $("zoomchip").addEventListener("click",()=>{if(S.chosen)zoomToPart(S.sel);});
+}
+
+/* ---------- Bench mode ----------
+   For a real board on the bench: the board area fills the browser window (a class on <body>; nothing is moved) with big floating controls, a readout strip along the bottom
+   and the chip pop-up on top. The board keeps its own shape, centred in the window (see boardRect). Pop-up place and text size are remembered separately from the normal page.
+   Bench mode is never remembered: every visit starts in the normal page. The real full screen is tried too, but the page may be in a frame that refuses it; nothing depends on it. */
+const BENCH_SCALES=[1,1.25,1.5,1.75], BENCH_KEY="ti99.benchText";
+function benchLoadScale(){try{const v=parseFloat(localStorage.getItem(BENCH_KEY));if(BENCH_SCALES.indexOf(v)>=0)return v;}catch(e){}return 1;}
+function benchVar(name,val){const st=document.body.style;if(val==null){if(st.removeProperty)st.removeProperty(name);else delete st[name];}else if(st.setProperty)st.setProperty(name,val);else st[name]=val;}
+function benchWidthFor(cw,ch){                       // how wide the view must be (in drawing units) so a chip of this size takes about 45% of the window across or 70% down, leaving room for the pop-up
+  const w=winSize(), a=VB.h/VB.w, wu=Math.max(1,a*w.w/w.h), hu=Math.max(a,w.h/w.w);   // drawing units across and down the window, per unit of view width
+  return Math.max(cw/(0.45*wu),ch/(0.7*hu));
+}
+function benchZoomTo(id){zoomToPart(id);keepPartClear();}   // double-click on a chip: the same as the Zoom to chip button, then keep it clear of the pop-up
+function benchSyncLive(){const b=$("benchlive");if(b)b.setAttribute("aria-pressed",S.legmode==="live"?"true":"false");}
+function benchLayout(){                              // work out where the strips go: just under the floating toolbar (and, on a phone, under the readout, which sits at the top there)
+  const bar=$("benchbar"), r=bar.getBoundingClientRect?bar.getBoundingClientRect():{bottom:0};
+  const top=Math.ceil(r.bottom||0)+8;
+  benchVar("--benchtop",top+"px");
+  const rd=$("pinreadout").getBoundingClientRect?$("pinreadout").getBoundingClientRect():{height:0};
+  benchVar("--benchtop2",popupWide()?top+"px":(top+Math.ceil(rd.height||80)+8)+"px");
+}
+function benchApplyScale(){                          // the text size: one CSS variable, used by the toolbar, the readout and the pop-up
+  if(BENCH.on)benchVar("--bt",String(BENCH.scale));
+  const i=BENCH_SCALES.indexOf(BENCH.scale);
+  $("benchtext").textContent=Math.round(BENCH.scale*100)+"%";
+  $("benchsmaller").setAttribute("aria-disabled",i<=0?"true":"false");
+  $("benchbigger").setAttribute("aria-disabled",i>=BENCH_SCALES.length-1?"true":"false");
+  if(!BENCH.on)return;
+  benchLayout();
+  if(S.open){placePanel();keepPartClear();}   // the pop-up changes size, so fit it to the window again
+}
+function benchStep(d){                               // A- and A+: one step, with limits; the size is remembered
+  const i=BENCH_SCALES.indexOf(BENCH.scale)+d;
+  if(i<0||i>=BENCH_SCALES.length)return;
+  BENCH.scale=BENCH_SCALES[i];
+  try{localStorage.setItem(BENCH_KEY,String(BENCH.scale));}catch(e){}
+  benchApplyScale();
+}
+function benchInert(on){                             // the page behind cannot be tabbed into while the board fills the window
+  if(on){
+    const add=n=>{if(n&&!n.inert){n.inert=true;BENCH.inert.push(n);}};
+    add($("toolbar"));
+    const rc=$("rightcard");add(rc&&rc.parentNode);
+    const col=$("boardcard")&&$("boardcard").parentNode, stage=col&&col.parentNode, wrap=stage&&stage.parentNode;
+    if(wrap&&wrap.children)[...wrap.children].forEach(c=>{if(c!==stage)add(c);});
+  }else{BENCH.inert.forEach(n=>{n.inert=false;});BENCH.inert=[];}
+}
+// Bench mode does not ask the browser for full screen: in testing that stopped the mouse wheel reaching the board. Press F11 for a full screen.
+function benchEnter(){
+  if(BENCH.on)return;
+  closeMenus(false);
+  const root=document.documentElement, body=document.body;
+  BENCH.saved={html:root.style.overflow,body:body.style.overflow};
+  root.style.overflow="hidden";body.style.overflow="hidden";   // the page behind never scrolls
+  BENCH.on=true;
+  body.classList.add("bench");
+  $("benchbtn").setAttribute("aria-pressed","true");
+  benchInert(true);
+  S.pos=null;                                         // the pop-up uses its own remembered place in bench mode
+  benchSyncLive();
+  benchApplyScale();
+  setView(V.x,V.y,V.w);                               // same view, but with the bench detail levels
+  if(S.open){placePanel();keepPartClear();}
+  const b=$("board");if(b&&b.focus)try{b.focus({preventScroll:true});}catch(e){}
+}
+function benchExit(){
+  if(!BENCH.on)return;
+  const root=document.documentElement, body=document.body;
+  BENCH.on=false;
+  body.classList.remove("bench");
+  benchVar("--bt",null);benchVar("--benchtop",null);benchVar("--benchtop2",null);
+  const sv=BENCH.saved||{html:"",body:""};
+  root.style.overflow=sv.html;body.style.overflow=sv.body;BENCH.saved=null;   // put the page's scrolling back
+  benchInert(false);
+  $("benchbtn").setAttribute("aria-pressed","false");
+  S.pos=null;                                         // back to the normal page's remembered place
+  fitBoard();                                         // the normal layout is back, so fit the board again
+  if(S.open){placePanel();keepPartClear();}
+  const b=$("benchbtn");if(b&&b.focus)try{b.focus({preventScroll:true});}catch(e){}
+}
+function benchToggle(){if(BENCH.on)benchExit();else benchEnter();}
+function benchTyping(t){                              // true when the key press is going into something you type in
+  if(!t)return false;
+  const tag=String(t.tagName||t.tag||"").toUpperCase();
+  return tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||t.isContentEditable===true;
+}
+function benchKey(e){                                 // B switches bench mode; Escape leaves it, but only when nothing else wants that Escape (a menu, the pop-up, the fault guide, the Place parts panel)
+  if(e.key==="Escape"){
+    if(!BENCH.on||(e.target&&insideNode($("tvbox"),e.target)))return;
+    if(MENUS.some(menuIsOpen)||S.open||FG.on||PL.tipRef||(PL.open&&insideNode($("placepanel"),e.target)))return;
+    benchExit();
+    return;
+  }
+  if((e.key==="b"||e.key==="B")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){
+    if(benchTyping(e.target)||insideNode($("tvbox"),e.target))return;   // the TV box takes every key for the emulated computer
+    if(e.preventDefault)e.preventDefault();
+    benchToggle();
+  }
+}
+function buildBench(){
+  const mk=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;};
+  BENCH.scale=benchLoadScale();
+  const bar=mk("div","",null,$("boardarea"));
+  bar.id="benchbar";bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Bench controls");
+  const btn=(id,txt,label,fn)=>{const b=mk("button","",txt,bar);b.id=id;b.setAttribute("aria-label",label);b.addEventListener("click",fn);return b;};
+  btn("benchzoomout","−","Zoom out",()=>zoomCentre(1/1.5));
+  btn("benchzoomin","+","Zoom in",()=>zoomCentre(1.5));
+  const zr=mk("output","","1x",bar);zr.id="benchzoom";zr.setAttribute("aria-label","Zoom level");
+  btn("benchfit","Fit","Fit the whole board",fitBoard);
+  const lv=btn("benchlive","Live","Live leg colours",()=>setLegMode(S.legmode==="live"?"type":"live"));
+  lv.setAttribute("aria-pressed","false");
+  btn("benchsmaller","A−","Smaller text",()=>benchStep(-1));
+  btn("benchbigger","A+","Bigger text",()=>benchStep(1));
+  const tr=mk("output","","100%",bar);tr.id="benchtext";tr.setAttribute("aria-label","Text size");
+  btn("benchexit","Exit","Leave bench mode",benchExit);
+  $("benchbtn").addEventListener("click",benchToggle);
+  document.addEventListener("keydown",benchKey);      // wired early in build(), so it sees Escape before the other handlers close anything
+  if(window.addEventListener){
+    window.addEventListener("resize",()=>{if(BENCH.on)benchLayout();});
+  }
+  benchApplyScale();
 }
 
 /* ---------- Render the parts that change on a click ---------- */
@@ -3247,7 +3456,7 @@ function plPhotoSection(b,ref){
 }
 
 /* ---- the small pop-up for a placed marker when the panel is shut ---- */
-function plUnitsToClient(x,y){const r=svg.getBoundingClientRect(),k=(r.width||VB.w)/V.w;return [(r.left||0)+(x-V.x)*k,(r.top||0)+(y-V.y)*k];}
+function plUnitsToClient(x,y){const r=boardRect(),k=(r.width||VB.w)/V.w;return [(r.left||0)+(x-V.x)*k,(r.top||0)+(y-V.y)*k];}
 function hidePlaceTip(){const t=$("placetip");if(t)t.hidden=true;PL.tipRef=null;}
 function showPlaceTip(ref){
   const t=$("placetip"), at=PL.placed[ref];if(!t||!at)return;
@@ -3276,7 +3485,7 @@ function plBoardClick(e){
   if(u[0]<0||u[0]>VB.w||u[1]<0||u[1]>VB.h){PL.msg="That is off the board. Click on the board.";plRender("");return;}
   plPlace(PL.cur,u[0],u[1]);
 }
-function plUnitsAt(cx,cy){const r=svg.getBoundingClientRect?svg.getBoundingClientRect():{left:0,top:0,width:VB.w},k=V.w/(r.width||VB.w);return [V.x+(cx-(r.left||0))*k,V.y+(cy-(r.top||0))*k];}
+function plUnitsAt(cx,cy){const r=boardRect(),k=V.w/(r.width||VB.w);return [V.x+(cx-(r.left||0))*k,V.y+(cy-(r.top||0))*k];}
 function wirePlace(){
   const ok=!!WR;
   $("placebtn").hidden=!ok;$("placeshow").hidden=!ok;
@@ -3306,9 +3515,205 @@ function wirePlace(){
   plDrawMarks();
 }
 
+/* ---------- Find a fault ----------
+   A step-by-step guide for a console that switches on but shows a black screen. The steps are plain data in faults.js (window.FAULTS); this block only shows them.
+   One step at a time in the strip above the board (#faultstrip). For the step on show, every pin to probe gets a bright ring on its chip leg (#faultmarks, inside
+   the flipped group, so it works in the Underside view too) and the view zooms to them. The chip pop-up is never opened. A result screen lights up the suspect parts the
+   way a walkthrough lights chips (FG.live is read by activeParts). Progress is kept in localStorage under "ti99-faultguide".
+   Screens are named "intro", "s:<step id>" and "r:<result id>". FG.path is the screens visited before this one (what Back goes to).
+   If faults.js is missing, FGD is null and the Find a fault button is hidden. */
+const FGD=window.FAULTS&&Array.isArray(window.FAULTS.steps)&&window.FAULTS.steps.length&&window.FAULTS.results&&window.FAULTS.intro?window.FAULTS:null;
+const FG_KEY="ti99-faultguide";
+const FG={on:false,at:"intro",path:[],ans:{},from:null,live:null,view:null,g:null,msg:"",out:""};
+const FG_TOOL={meter:"Meter",scope:"Scope",look:"Look"};
+const fgStepIx=id=>FGD?FGD.steps.findIndex(s=>s.id===id):-1;
+const fgScreenOk=a=>a==="intro"||(typeof a==="string"&&((a.slice(0,2)==="s:"&&fgStepIx(a.slice(2))>=0)||(a.slice(0,2)==="r:"&&!!FGD.results[a.slice(2)])));
+function fgSave(){
+  try{if(FG.on)localStorage.setItem(FG_KEY,JSON.stringify({at:FG.at,path:FG.path,ans:FG.ans,from:FG.from}));else localStorage.removeItem(FG_KEY);}catch(e){}
+}
+function fgHtml(tag,cls,txt,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+// The legs to ring for a list of {ref,pin}: every drawn chip the schematic number could be (a number nobody has matched to a chip marks them all, dashed).
+// A reference that is not drawn, or a pin the chip does not have, gives nothing.
+function fgTargets(where){
+  const out=[], seen=new Set();
+  (where||[]).forEach(w=>{
+    targetsOf([w.ref]).forEach(t=>{
+      const pin=+w.pin, pos=padPos(t.id,t.ri,pin), key=legKeyOf(t.id,t.ri,pin);
+      if(!pos||seen.has(key))return;
+      seen.add(key);out.push({id:t.id,ri:t.ri,pin:pin,amb:t.amb,x:pos.x,y:pos.y,key:key});
+    });
+  });
+  return out;
+}
+// The drawn parts for a list of refs such as U601 or Y600 (refs that are not drawn are skipped)
+function fgParts(refs){
+  const ids=[];
+  (refs||[]).forEach(r=>(REFPARTS[r]||[]).forEach(id=>{if(ids.indexOf(id)<0)ids.push(id);}));
+  return ids;
+}
+// Zoom so every box {x0,y0,x1,y1} (drawing units) is in view; no boxes means the whole board. In the Underside view the drawing is upside down, so the heights are mirrored.
+function fgFrame(boxes,minW){                        // minW: the narrowest view, in board units, so there is always some board around the marks to see where they are
+  if(!boxes.length){fitBoard();return;}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  boxes.forEach(b=>{x0=Math.min(x0,b.x0);y0=Math.min(y0,b.y0);x1=Math.max(x1,b.x1);y1=Math.max(y1,b.y1);});
+  if(S.under){const t=y0;y0=mirrorY(y1);y1=mirrorY(t);}
+  const pad=16, w=Math.max(x1-x0+2*pad,(y1-y0+2*pad)*VB.w/VB.h,minW||300);
+  setView((x0+x1)/2-w/2,(y0+y1)/2-w*VB.h/VB.w/2,w);
+}
+function fgDrawMarks(list){                           // a dark halo and a bright ring on each leg; they pulse (still when the reader prefers less motion)
+  const g=FG.g;if(!g)return;
+  g.textContent="";
+  const r=Math.max(4.2,Math.min(11,V.w/90));
+  list.forEach(t=>{
+    const c=el("g",{class:"fg-mark"+(t.amb?" amb":""),"data-leg":t.key},g);
+    el("circle",{class:"fg-halo",cx:t.x,cy:t.y,r:r},c);
+    el("circle",{class:"fg-ring",cx:t.x,cy:t.y,r:r},c);
+  });
+}
+// Plain text of the answers so far, for "Copy my results"
+function fgSummary(){
+  const lines=["TI-99/4A Find a fault: my results"];
+  FGD.steps.forEach((s,i)=>{if(FG.ans[s.id])lines.push("Step "+(i+1)+" "+s.title+": "+FG.ans[s.id]);});
+  if(FG.at.slice(0,2)==="r:")lines.push("Result: "+FGD.results[FG.at.slice(2)].t);
+  return lines.join("\n");
+}
+function fgCopy(){
+  const txt=FG.out=fgSummary();
+  const ta=$("fg-out"), msg=$("fg-msg");
+  if(ta){ta.value=txt;ta.hidden=true;}
+  const done=()=>{FG.msg="Copied.";if(msg)msg.textContent=FG.msg;};
+  const refused=()=>{FG.msg="The browser would not copy it. Select the text below and copy it by hand.";if(msg)msg.textContent=FG.msg;if(ta){ta.hidden=false;try{ta.focus();ta.select();}catch(e){}}};
+  try{
+    const cb=typeof navigator!=="undefined"?navigator.clipboard:null;
+    if(!cb||!cb.writeText){refused();return;}
+    const pr=cb.writeText(txt);
+    if(pr&&pr.then)pr.then(done,refused);else done();
+  }catch(e){refused();}
+}
+// Move to another screen (the one we leave goes on the Back list)
+function fgGo(at,from){FG.path.push(FG.at);FG.at=at;if(from!==undefined)FG.from=from;fgShow();}
+function fgNextStep(id){const i=fgStepIx(id);return i>=0&&i+1<FGD.steps.length?FGD.steps[i+1]:null;}
+function fgAnswer(kind){                              // kind: good, bad, yes or no, for the step on show
+  const s=FGD.steps[fgStepIx(FG.at.slice(2))];if(!s)return;
+  const nx=fgNextStep(s.id);
+  FG.ans[s.id]={good:"Good",bad:"Bad",yes:"Yes",no:"No"}[kind];
+  if(kind==="bad"&&s.ifBad)fgGo("r:"+s.ifBad,s.id);
+  else if(kind==="yes"&&s.ifYes)fgGo("r:"+s.ifYes,s.id);
+  else if(nx)fgGo("s:"+nx.id,s.id);
+  else if(s.ifGood)fgGo("r:"+s.ifGood,s.id);
+}
+function fgCarryOn(){const nx=fgNextStep(FG.from);if(nx)fgGo("s:"+nx.id);}
+function fgBack(){
+  if(!FG.path.length)return;
+  FG.at=FG.path.pop();
+  if(FG.at.slice(0,2)==="s:")delete FG.ans[FG.at.slice(2)];   // the step is asked again
+  fgShow();
+}
+function fgAgain(){FG.ans={};FG.path=[];FG.at="intro";FG.from=null;fgShow();}
+function fgStart(){                                   // the button in the toolbar: close anything else, then show the first screen
+  if(!FGD)return;
+  closeMenus(false);
+  S.scen=null;                                        // a running walkthrough is closed
+  if(!FG.on)FG.view={x:V.x,y:V.y,w:V.w};
+  if(S.open)closePanel();                             // a chip pop-up would cover the board
+  FG.on=true;FG.at="intro";FG.path=[];FG.ans={};FG.from=null;
+  fgShow();
+}
+function fgClose(giveFocus){
+  if(!FG.on)return;
+  FG.on=false;FG.live=null;FG.msg="";
+  if(FG.g)FG.g.textContent="";
+  $("faultstrip").hidden=true;
+  if(FG.view){setView(FG.view.x,FG.view.y,FG.view.w);FG.view=null;}
+  fgSave();
+  render();
+  const b=$("menu-fault");if(giveFocus&&b&&b.focus)b.focus();
+}
+function faultStop(){fgClose(false);}                // used when a walkthrough starts
+// Build the strip for the current screen, ring the legs, move the view, save, and put focus on the first answer button
+function fgShow(){
+  FG.msg="";
+  const sb=$("fg-box"), btns=$("fg-btns");
+  sb.textContent="";btns.textContent="";
+  $("faultstrip").hidden=false;
+  const btn=(id,txt,cls,fn)=>{const b=fgHtml("button",cls||"",txt,btns);b.id=id;b.onclick=fn;return b;};
+  const src=(txt,parent)=>{if(!txt)return;const d=fgHtml("details","fg-src",null,parent);fgHtml("summary","","Source",d);fgHtml("span","",txt,d);};
+  let first=null, marks=[], boxes=[], live=null;
+  const kind=FG.at.slice(0,2);
+  if(FG.at==="intro"){
+    const I=FGD.intro;
+    fgHtml("p","",I.t,sb);
+    const ul=fgHtml("ul","fg-setup",null,sb);I.setup.forEach(t=>fgHtml("li","",t,ul));
+    src(I.src,sb);
+    first=btn("fg-start","Start","primary",()=>{FG.ans={};FG.path=[];fgGo("s:"+FGD.steps[0].id);});
+    btn("fg-close","Close","",()=>fgClose(true));
+  }else if(kind==="s:"){
+    const i=fgStepIx(FG.at.slice(2)), s=FGD.steps[i];
+    const n=fgHtml("div","n","Step "+(i+1)+" of "+FGD.steps.length,sb);
+    fgHtml("span","fg-tool "+s.tool,FG_TOOL[s.tool]||s.tool,n);
+    fgHtml("b","",s.title,n);
+    const p=fgHtml("p","",s.do+" ",sb);
+    fgHtml("b","",s.ask==="yesno"?"Then: ":"Good reading: ",p);p.appendChild(document.createTextNode(s.good));
+    if(s.ukNote){const u=fgHtml("p","fg-uk",null,sb);fgHtml("i","","?",u);u.appendChild(document.createTextNode(s.ukNote));}
+    src(s.src,sb);
+    const yn=s.ask==="yesno";
+    first=btn(yn?"fg-yes":"fg-good",yn?"Yes":"Good","primary",()=>fgAnswer(yn?"yes":"good"));
+    btn(yn?"fg-no":"fg-bad",yn?"No":"Bad","",()=>fgAnswer(yn?"no":"bad"));
+    btn("fg-back","Back","",fgBack);
+    btn("fg-close","Close","",()=>fgClose(true));
+    marks=fgTargets(s.where);
+    boxes=marks.map(t=>({x0:t.x,y0:t.y,x1:t.x,y1:t.y}));
+  }else{
+    const r=FGD.results[FG.at.slice(2)];
+    const n=fgHtml("div","n","Result ",sb);fgHtml("b","",r.t,n);
+    fgHtml("p","",r.why,sb);
+    src(r.src,sb);
+    live=fgParts(r.sus);
+    live.forEach(id=>{const b=box(P[id]);boxes.push({x0:b.x,y0:b.y,x1:b.x+b.w,y1:b.y+b.h});});
+    if(fgNextStep(FG.from))first=btn("fg-carry","Carry on anyway","primary",fgCarryOn);
+    const bk=btn("fg-back","Back",first?"":"primary",fgBack);if(!first)first=bk;
+    btn("fg-again","Start again","",fgAgain);
+    btn("fg-close","Close","",()=>fgClose(true));
+    btn("fg-copy","Copy my results","",fgCopy);
+    const m=fgHtml("p","",null,btns);m.id="fg-msg";m.setAttribute("role","status");
+    const ta=fgHtml("textarea","",null,btns);ta.id="fg-out";ta.readOnly=true;ta.hidden=true;ta.setAttribute("rows","6");ta.setAttribute("aria-label","My results as plain text, to copy by hand");
+  }
+  FG.live=live;
+  render();                                            // lights the suspect parts and refreshes the rest of the page
+  fgFrame(boxes,live&&live.length?500:300);                 // a result shows its suspects at about 2x; a step zooms to about 3x
+  fgDrawMarks(marks);
+  fgSave();
+  if(first&&first.focus){try{first.focus({preventScroll:true});}catch(e){first.focus();}}
+}
+function faultRestore(){                              // after a reload: back to the same step, with the same answers
+  if(!FGD)return;
+  let o=null;
+  try{o=JSON.parse(localStorage.getItem(FG_KEY)||"null");}catch(e){o=null;}
+  if(!o||typeof o!=="object"||!fgScreenOk(o.at))return;
+  FG.on=true;FG.at=o.at;
+  FG.path=Array.isArray(o.path)?o.path.filter(fgScreenOk):[];
+  FG.ans={};if(o.ans&&typeof o.ans==="object")Object.keys(o.ans).forEach(k=>{if(fgStepIx(k)>=0&&["Good","Bad","Yes","No"].indexOf(o.ans[k])>=0)FG.ans[k]=o.ans[k];});
+  FG.from=fgStepIx(o.from)>=0?o.from:null;
+  FG.view={x:V.x,y:V.y,w:V.w};
+  fgShow();
+}
+function wireFaults(){
+  const b=$("menu-fault"), w=$("faultwrap");
+  if(!FGD){b.hidden=true;if(w)w.hidden=true;$("faultstrip").hidden=true;return;}
+  b.hidden=false;if(w)w.hidden=false;
+  FG.g=el("g",{id:"faultmarks","pointer-events":"none"},flip);   // above the legs and the picked-leg rings
+  b.addEventListener("click",fgStart);
+  document.addEventListener("keydown",e=>{            // Escape closes the guide, unless a menu or the chip pop-up wants it first
+    if(e.key!=="Escape"||!FG.on||(e.target&&e.target.id==="tvbox"))return;
+    if(MENUS.some(menuIsOpen)||S.open)return;
+    fgClose(true);
+  });
+}
+
 /* ---------- Controls ---------- */
 function build(){
   drawBoard();
+  buildBench();
   fitBoard();
   buildLegLegend();paintLegs();
   loadPhotoPrefs();
@@ -3328,7 +3733,7 @@ function build(){
   rb.onclick=()=>{S.rails=!S.rails;rb.setAttribute("aria-pressed",S.rails?"true":"false");render();};nb.appendChild(rb);
   const sc=$("scens");
   SCENS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.name;b.id="scen-"+i;
-    b.onclick=()=>{S.scen=i;S.step=0;render();closeMenus(false);focusEl("next");};   // the menu shuts and keyboard focus lands on Next step
+    b.onclick=()=>{faultStop();S.scen=i;S.step=0;render();closeMenus(false);focusEl("next");};   // the menu shuts and keyboard focus lands on Next step
     sc.appendChild(b);});
   const stepFocus=()=>{if($("next").disabled)focusEl($("prev").disabled?"stop":"prev");else if($("prev").disabled)focusEl("next");};   // keep keyboard focus on a button that still works
   $("prev").onclick=()=>{if(S.step>0){S.step--;render();stepFocus();}};
@@ -3359,6 +3764,7 @@ function build(){
   wireBoard();
   wireMenus();
   wirePlace();
+  wireFaults();
   $("infoclose").addEventListener("click",closePanel);
   wirePopupMove();
   document.addEventListener("keydown",e=>{
@@ -3374,6 +3780,7 @@ function build(){
   showMsg();
   if(ti.romsReady())setPower(true);
   render();
+  faultRestore();
   requestAnimationFrame(tick);
 }
 build();

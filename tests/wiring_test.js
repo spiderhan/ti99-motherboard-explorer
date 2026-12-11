@@ -169,7 +169,7 @@ t(/<script src="pins.js"><\/script>\s*<script src="nets.js"><\/script>/.test(fs_
  console.log("     pins that the schematic does not have: "+(lines.join("; ")||"none"));}
 
 // the two new checklist items
-t(CHECKS.length===19&&CHECKS[12].id==="wiring-list"&&CHECKS[13].id==="y600-frequency"&&CHECKS[14].id==="pin1-ends","checklist has the wiring items and then the pin 1 ends item");
+t(CHECKS.length===20&&CHECKS[12].id==="wiring-list"&&CHECKS[13].id==="y600-frequency"&&CHECKS[14].id==="pin1-ends","checklist has the wiring items and then the pin 1 ends item");
 t(CHECKS[12].how==="Console unplugged, meter on continuity. Pick a pin in the tool, read its Joined to list, and check two or three of the joins on the board."&&!CHECKS[12].pins,"wiring item: wording from the brief, tied to no pin");
 t(CHECKS[13].why.indexOf(WIRING.parts.Y600.value)>0&&CHECKS[13].how==="Read the marking on the crystal can."&&CHECKS[13].expect==="Write down the frequency printed.","crystal item uses the value from the data ("+WIRING.parts.Y600.value+")");
 `;
@@ -191,7 +191,7 @@ try{
   t(document.getElementById("trace").find(e=>e.tag==="line").length===0,"(i) no trace lines");
   S.sel="l04a";render();t(info.find(e=>/^wref-/.test(e.id||"")).length===0,"(i) no wiring chooser");
   S.sel="side";render();t(info.find(e=>e.className==="pj-ports").length===0,"(i) no port pin table");
-  t(CHECKS.length===19&&/not loaded/.test(CHECKS[13].why),"(i) the checklist still has 19 items; the crystal item says the wiring list is not loaded");
+  t(CHECKS.length===20&&/not loaded/.test(CHECKS[13].why),"(i) the checklist still has 20 items; the crystal item says the wiring list is not loaded");
   `;
   eval(fs.readFileSync(__dirname+'/.page-script.js','utf8')+"\n;"+test2.replace(/\bt\(/g,"__t("));
 }catch(e){console.log("FAIL EXCEPTION without WIRING",e.stack.split("\n").slice(0,5).join("\n"));bad++;}
