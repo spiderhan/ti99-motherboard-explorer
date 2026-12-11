@@ -206,7 +206,7 @@ let bad=0;const t=(c,m)=>{if(!c){bad++;console.log("FAIL",m);}else console.log("
     t(await page.evaluate(()=>DR.lines.length===0),"bad saved JSON is ignored");
     // bare board is not remembered
     await page.keyboard.press('h');await page.reload();await page.waitForTimeout(300);
-    t(await pressed('barebtn')==='false'&&await page.evaluate(()=>!svg.classList.contains('bare')),"Bare board is not remembered across a reload");
+    t(await pressed('barebtn')==='true'&&await page.evaluate(()=>svg.classList.contains('bare')),"Bare board is kept across a reload (session test covers the rest)");
     t(await page.evaluate(()=>scrollY===0),"the page never scrolled");
     t(errs.length===0,"no console errors"+(errs.length?" "+errs.join(" | "):""));
   }finally{await browser.close();}
