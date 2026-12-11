@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TI-99/4A Motherboard Explorer</title>
-<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, break a chip pin to see what the fault does, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
+<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench; F flips to the solder side, lined up under the top view. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, break a chip pin to see what the fault does, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -112,10 +112,12 @@ svg#board:not(.photo) #boardphoto{display:none}
 svg#board.photo .pcbfill,svg#board.photo .pcbtex,svg#board.photo .pcbhole{display:none}
 svg#board.photo .comp .body{fill-opacity:calc(1 - var(--see,0));stroke:#ffe3a8;stroke-width:1.1px;stroke-opacity:.9;filter:drop-shadow(0 0 1px rgba(0,0,0,.95))}
 svg#board.photo .comp:hover .body{stroke:var(--amber);stroke-width:1.8px;filter:drop-shadow(0 0 1px rgba(0,0,0,.95))}
-/* Underside view. The whole drawing sits in #flip, which setUnder turns upside down (top to bottom), so every leg lands on its solder pad.
-   Text is turned back the right way up here (about its own middle). Texts that carry their own turn are fixed in script (see turnedText).
+/* Underside view. Normally ("lined" mode, see UNDER_MODE) nothing is turned: the underside photo is already drawn in the top view's own places, so
+   every leg sits exactly over its solder pad and the board stays put when you flip (like seeing through it). Writing in the photo reads backwards.
+   Only in the old "page" mode is the whole #flip group turned upside down, and then (class pageflip) text is turned back the right way up here
+   (about its own middle); texts that carry their own turn are fixed in script (see turnedText).
    Chip bodies are on the other side of the board, so they are only dashed outlines with a faint fill (the See-through slider fades it); legs are round pad dots. */
-svg#board.under text:not([transform]){transform-box:fill-box;transform-origin:center;transform:scaleY(-1)}
+svg#board.under.pageflip text:not([transform]){transform-box:fill-box;transform-origin:center;transform:scaleY(-1)}
 svg#board.under .comp .body{fill-opacity:calc((1 - var(--see,0)) * .4);stroke:#ffe3a8;stroke-width:1.1px;stroke-opacity:.9;stroke-dasharray:5 3;filter:none}
 svg#board.under .comp:hover .body{stroke:var(--amber);stroke-width:1.8px}
 svg#board.under g.leg .pad{rx:2.2px;fill-opacity:.8}
@@ -1081,16 +1083,20 @@ function mid(id){const b=box(P[id]);return [b.x+b.w/2,b.y+b.h/2];}
 
 /* The real board edge, traced from the straightened photo (clockwise from the top left). Used when the photo is off, and to trim the line texture. */
 const BOARD_EDGE="38,16 97,16 114,25 773.5,25 773.5,74.5 849,74.5 849,26 868,26 869,4 947,4 947,52 977,58 977,105 949,111 949,120 973,125 973,267 949,273 948,283 978,294 978,372 964,391 944,391 939,362 595,362 595,386 43,388 39,377 12,377 11,298 39,298 39,162 57,158 68,144 67,132 59,124 39,118";
-/* ---------- Underside view: the board turned over like a page (top and bottom swap; the edge connector stays on the right) ----------
-   The photo board-bottom.jpg is already placed in drawing units (tools/fit-underside.py), so a pad sits at the same place as its leg. The page then
-   draws the whole #flip group upside down: y -> 410 - y. Because it is one transform on one group, the legs, wires, rings and photo stay together,
-   clicks land on the right leg (the browser maps the click back through the flip) and no leg position is ever recomputed or changed. */
-const TOP_FLIP="translate(0 0)", UNDER_FLIP="translate(0 410) scale(1 -1)";
-const mirrorY=y=>410-y;                              // the flip, as a sum: a point at height y in the top view is at 410 - y in the underside view
+/* ---------- Underside view ----------
+   The photo board-bottom.jpg is already placed in drawing units (tools/fit-underside.py), so a pad sits at the same place as its leg.
+   UNDER_MODE "lined" (the default): the underside is drawn with NO transform, in the top view's own places, as if you could see through the board.
+     Every pad is exactly under its leg, nothing moves when you flip and the view (V) is left alone. Text is not turned (so writing in the photo reads backwards).
+   UNDER_MODE "page": the old view, the board turned over like a page. The whole #flip group is drawn upside down (y -> 410 - y) with one transform, text is
+     turned back the right way up (class pageflip, TURNED), and setUnder mirrors the view so the same bit of board stays on screen. */
+const UNDER_MODE="lined";                            // "lined" or "page"; change this one word to switch back to the turned-over-like-a-page view
+const PAGEFLIP=UNDER_MODE==="page";
+const TOP_FLIP="translate(0 0)", UNDER_FLIP=PAGEFLIP?"translate(0 410) scale(1 -1)":TOP_FLIP;
+const mirrorY=y=>PAGEFLIP?410-y:y;                   // the flip, as a sum (page mode): a point at height y in the top view is at 410 - y in the underside view; lined mode: the same y
 const vy=y=>S.under?mirrorY(y):y;                    // drawing height -> height in the view (the viewBox is in view units)
 // How well the photo lines up (from tools/board-bottom-homography.json, "fit_error_units"; a test checks these numbers match). One unit is 1/64 inch.
 const UNDERFIT={median:1.0,p90:1.9,heldOut:455,found:584,total:788};
-// A text that carries its own turn (it reads up the board). In the flipped view it must read the same way up, not mirrored: the turn is swapped for
+// (Page mode only.) A text that carries its own turn (it reads up the board). In the flipped view it must read the same way up, not mirrored: the turn is swapped for
 // a "swap x and y" matrix, which is turn-then-flip in one step. Texts anchored at their start or end also swap ends, so they run the same way
 // along the board. TURNED remembers both forms so setUnder can swap them back and forth.
 const TURNED=[];
@@ -2561,6 +2567,12 @@ function benchKey(e){                                 // B switches bench mode; 
     if(benchTyping(e.target)||insideNode($("tvbox"),e.target))return;   // the TV box takes every key for the emulated computer
     if(e.preventDefault)e.preventDefault();
     benchToggle();
+    return;
+  }
+  if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){   // F flips between the top side and the underside, in the normal page and in bench mode
+    if(benchTyping(e.target)||insideNode($("tvbox"),e.target))return;
+    if(e.preventDefault)e.preventDefault();
+    setUnder(!S.under);
   }
 }
 function buildBench(){
@@ -2575,6 +2587,9 @@ function buildBench(){
   btn("benchfit","Fit","Fit the whole board",fitBoard);
   const lv=btn("benchlive","Live","Live leg colours",()=>setLegMode(S.legmode==="live"?"type":"live"));
   lv.setAttribute("aria-pressed","false");
+  const fl=btn("benchflip","Flip","Flip between the top side and the underside",()=>setUnder(!S.under));
+  fl.title="Flip between the top side and the underside (F key). The board stays where it is.";
+  fl.setAttribute("aria-pressed",S.under?"true":"false");
   btn("benchsmaller","A−","Smaller text",()=>benchStep(-1));
   btn("benchbigger","A+","Bigger text",()=>benchStep(1));
   const tr=mk("output","","100%",bar);tr.id="benchtext";tr.setAttribute("aria-label","Text size");
@@ -3201,24 +3216,30 @@ function applyPhoto(){
   $("seethruval").textContent=S.see+"%";
   $("photonote").textContent=S.photoOk?"":"Board photo not available";
 }
-// Show the top side or the underside. Keeps the same bit of board in view. Nothing about the legs changes except how the group is drawn.
+// Show the top side or the underside. Lined mode: no transform and no change to the view (V), so nothing on screen moves except the photo and the dashed bodies.
+// Page mode: the group is drawn upside down, text is swapped back and the view is mirrored to keep the same bit of board on screen. The legs never change.
+// Works the same in bench mode; the bench Flip button and the normal side buttons are kept in step here.
 function setUnder(on){
   on=!!on;
   const was=!!S.under, h=viewH();
   S.under=on;
   svg.classList.toggle("under",on);
+  svg.classList.toggle("pageflip",on&&PAGEFLIP);
   flip.setAttribute("transform",on?UNDER_FLIP:TOP_FLIP);
   const ph=$("boardphoto");ph.setAttribute("href",on?"board-bottom.jpg":"board-top.jpg");
   S.photoOk=!S.badPhoto[on?"bottom":"top"];
-  TURNED.forEach(r=>{r.el.setAttribute("transform",on?r.under:r.top);if(r.aTop)r.el.setAttribute("text-anchor",on?r.aUnder:r.aTop);});
+  const turn=on&&PAGEFLIP;                            // text is only swapped in page mode
+  TURNED.forEach(r=>{r.el.setAttribute("transform",turn?r.under:r.top);if(r.aTop)r.el.setAttribute("text-anchor",turn?r.aUnder:r.aTop);});
   $("sidetop").setAttribute("aria-pressed",on?"false":"true");$("sideunder").setAttribute("aria-pressed",on?"true":"false");
+  const bf=$("benchflip");if(bf)bf.setAttribute("aria-pressed",on?"true":"false");
   const n=$("undernote");n.hidden=!on;
-  n.textContent=on?"Seen from below: top and bottom are swapped compared with the top view, as if the board were turned over like a page (the edge connector stays on the right). Probe the solder pads here. "
+  n.textContent=on?(PAGEFLIP?"Seen from below: top and bottom are swapped compared with the top view, as if the board were turned over like a page (the edge connector stays on the right). Probe the solder pads here. "
+    :"Seen from below, lined up with the top view: each solder pad sits exactly under its leg, so nothing moves when you flip. Because it is lined up, the photo is a mirror image of the real underside: writing on it reads backwards. Probe the solder pads here. ")
     +"The photo lines up with the drawing well: half of the pads are within about "+UNDERFIT.median+" unit (1 unit is 1/64 inch) of their dots and nine in ten within "+UNDERFIT.p90+" units, though a few chips are 2 to 3 units out. "
     +"Parts of the board are under the foil shield, so some pads (most of the video chip and the 9901) were not measured, only checked by eye.":"";
   applyPhoto();
   if(PL.open)plRender("");                            // the Place parts panel warns when the underside is showing
-  if(was!==on)setView(V.x,VB.h-V.y-h,V.w);          // the same part of the board stays on screen
+  if(was!==on&&PAGEFLIP)setView(V.x,VB.h-V.y-h,V.w);   // page mode: the same part of the board stays on screen (lined mode leaves the view alone)
 }
 
 /* ---------- Test TV and Scope tabs ----------

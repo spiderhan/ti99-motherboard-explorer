@@ -1,5 +1,5 @@
-// Tests the Underside view: the mirror maths, every leg's mirrored place, clicks, text not mirrored, switching back. Based on the legs test's fake DOM.
-// PLANT_MISTAKE=1 node tests/underside_test.js flips the wrong way on purpose to show the test notices (see the guide).
+// Tests the Underside view in "lined" mode: no transform, every leg at the same place in both views, clicks, the view left alone, text not mirrored, switching back. Based on the legs test's fake DOM.
+// PLANT_MISTAKE=1 node tests/underside_test.js mirrors the underside on purpose to show the test notices (see the guide).
 // (header of the legs test, kept for the fake DOM) Tests the pin-level board: legs in their true places, colours, picking, the trace, zoom and the pop-up. Uses a small fake DOM (events bubble, like the real one).
 const fs=require('fs');global.window=global;
 const byId={};
@@ -35,7 +35,7 @@ global.TI99=require(__dirname+'/../core.js');
 require(__dirname+'/../nets.js');
 global.fs_html=fs.readFileSync(__dirname+'/../index.html','utf8');
 let SRC=fs.readFileSync(__dirname+'/.page-script.js','utf8');
-if(process.env.PLANT_MISTAKE){const a='"translate(0 410) scale(1 -1)"';if(!SRC.includes(a))throw new Error('plant: anchor not found');SRC=SRC.replace(a,'"translate(1000 0) scale(-1 1)"');console.log('PLANTED MISTAKE: the underside flips left-right instead of top-bottom');}
+if(process.env.PLANT_MISTAKE){const a='UNDER_FLIP=PAGEFLIP?"translate(0 410) scale(1 -1)":TOP_FLIP';if(!SRC.includes(a))throw new Error('plant: anchor not found');SRC=SRC.replace(a,'UNDER_FLIP="translate(0 410) scale(1 -1)"');console.log('PLANTED MISTAKE: the underside is mirrored top-to-bottom instead of lined up');}
 let bad=0;global.__t=(c,m)=>{if(!c){bad++;console.log("FAIL",m);}else console.log("ok  ",m);};
 
 const main=String.raw`
@@ -69,22 +69,21 @@ t(document.getElementById("sidetop").attrs["aria-pressed"]==="true"&&document.ge
 t(/id="sidetop"[^>]*>Top side<\/button>/.test(fs_html)&&/id="sideunder"[^>]*>Underside<\/button>/.test(fs_html)&&fs_html.indexOf('id="photobtn"')<fs_html.indexOf('id="sidetop"'),"the Top side and Underside buttons sit next to Board photo");
 const top0=snap();
 
-// ---- mirror maths
+// ---- lined mode: no transform at all
+t(UNDER_MODE==="lined"&&PAGEFLIP===false,"the page is in lined mode");
 const ys=[0,1,17.25,205,300.5,409,410,-3.3];
-t(ys.every(y=>near(mirrorY(mirrorY(y)),y)),"mirror: y -> 410 - y and back gives the same y (top -> under -> top)");
+t(ys.every(y=>near(mirrorY(y),y)&&near(vy(y),y)),"mirrorY and vy are the identity in lined mode");
 setUnder(true);
 const FM=flipM();
-t(FM[0]===1&&FM[3]===-1&&FM[1]===0&&FM[2]===0&&near(FM[5],410)&&near(FM[4],0),"the flip is up-and-down only: x stays, y -> 410 - y -> "+FM.join(" "));
-t(ys.every(y=>near(ap(FM,123.4,y)[1],mirrorY(y))&&near(ap(FM,123.4,y)[0],123.4)),"the group's transform and mirrorY agree");
-const inv=m=>{const d=m[0]*m[3]-m[1]*m[2];return [m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d];};
-t(LEGS.every(r=>{const u=ap(FM,r.x,r.y),b=ap(inv(FM),u[0],u[1]);return near(b[0],r.x)&&near(b[1],r.y);}),"every leg: top -> under -> top comes back to the same place ("+LEGS.length+" legs)");
-// every leg's underside place is the mirror of its top place, and the legs themselves have not moved
-t(LEGS.every(r=>{const u=ap(FM,r.x,r.y);return near(u[0],r.x)&&near(u[1],410-r.y);}),"every leg's underside position is its top position mirrored top-to-bottom");
+t(flipEl().attrs.transform===TOP_FLIP&&UNDER_FLIP===TOP_FLIP&&FM.join()==="1,0,0,1,0,0","the underside puts no transform on #flip (identity) -> "+flipEl().attrs.transform);
+t(LEGS.every(r=>{const u=ap(FM,r.x,r.y);return near(u[0],r.x)&&near(u[1],r.y);}),"every leg is at the same place in the underside as in the top view ("+LEGS.length+" legs)");
 const spec=allLegSpecs();
 t(spec.length===LEGS.length&&LEGS.every((r,i)=>near(r.x,spec[i].x)&&near(r.y,spec[i].y)),"the legs' own positions (legPos) are untouched by the underside view");
-t(LEGS.every(r=>{const g=document.getElementById("leg-"+r.part+"-"+r.rect+"-"+r.pin),h=g.find(e=>e.className==="hit")[0];return near(+h.attrs.x+3.2,r.x)&&near(+h.attrs.y+3.2,r.y);}),"each leg's hit square is still drawn at the leg's own place (the group turns, not the leg)");
-t(S.under===true&&board.classList.contains("under")&&document.getElementById("boardphoto").attrs.href==="board-bottom.jpg"&&document.getElementById("sideunder").attrs["aria-pressed"]==="true","Underside: class on, underside photo, button pressed");
-t(document.getElementById("undernote").hidden===false&&/^Seen from below:/.test(document.getElementById("undernote").textContent)&&/Probe the solder pads here\./.test(document.getElementById("undernote").textContent)&&/foil shield/.test(document.getElementById("undernote").textContent)&&/lines up/.test(document.getElementById("undernote").textContent),"the Underside note is shown with the how-it-lines-up and foil words");
+t(LEGS.every(r=>{const g=document.getElementById("leg-"+r.part+"-"+r.rect+"-"+r.pin),h=g.find(e=>e.className==="hit")[0];return near(+h.attrs.x+3.2,r.x)&&near(+h.attrs.y+3.2,r.y);}),"each leg's hit square is still drawn at the leg's own place");
+const inv=m=>{const d=m[0]*m[3]-m[1]*m[2];return [m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d];};
+t(S.under===true&&board.classList.contains("under")&&!board.classList.contains("pageflip")&&document.getElementById("boardphoto").attrs.href==="board-bottom.jpg"&&document.getElementById("sideunder").attrs["aria-pressed"]==="true","Underside: class on (not pageflip), underside photo, button pressed");
+{const nt=document.getElementById("undernote").textContent;
+ t(document.getElementById("undernote").hidden===false&&/^Seen from below, lined up with the top view: each solder pad sits exactly under its leg/.test(nt)&&/reads backwards/.test(nt)&&/foil shield/.test(nt)&&/lines up/.test(nt)&&!/like a page/.test(nt),"the Underside note is the lined-up wording, with the how-it-lines-up and foil words");}
 
 // ---- clicking: the same leg is picked in both views
 // A leg is hit when the click point, taken back through the flip, is inside its hit square. Pick a spread of legs and click each in both views.
@@ -100,10 +99,10 @@ sample.forEach((r,i)=>{const u=underRes[i],tp=topRes[i];
   if(!(tp.hit.length===1&&tp.hit[0]===r.key))sameOk=false,msg+=" top hit "+tp.hit+" for "+r.key+";";
   if(u.pick.join()!==tp.pick.join()||u.pick[0]!==r.part||u.pick[1]!==r.rect||u.pick[2]!==r.pin)sameOk=false,msg+=" picked "+u.pick+" vs "+tp.pick+" for "+r.key+";";});
 t(sameOk,"clicking a leg's own place in the Underside view picks the same chip and pin as in the Top view ("+sample.length+" legs across every chip)"+msg);
-// a click on the spot where the TOP view would have the leg lands on a different pin (or none) in the underside: the views really differ
+// in lined mode the top-view spot of a leg is still that leg in the underside
 setUnder(true);
 {const r=LEGS.find(l=>l.part==="cpu"&&l.pin===1), h=hitAt(flipM(),r.x,r.y);
- t(!(h.length===1&&h[0].key===r.key),"in the Underside view the top-view spot of CPU pin 1 is no longer CPU pin 1");}
+ t(h.length===1&&h[0].key===r.key,"in the Underside view the top-view spot of CPU pin 1 is still CPU pin 1");}
 // everything keeps working in the underside: pick, readout, Live colours, scope channel B, wires, trace
 S.chosen=false;document.getElementById("leg-cpu-0-29").fire("click");
 t(S.pin===29&&S.sel==="cpu"&&/pin 29 DBIN/.test(document.getElementById("pinreadout").textContent),"Underside: picking CPU pin 29 shows its readout -> "+document.getElementById("pinreadout").textContent.slice(0,50));
@@ -117,43 +116,27 @@ S.nets.add(Object.keys(NETS)[0]);render();
 t(document.getElementById("wires").children.length>0&&document.getElementById("flip").children.indexOf(document.getElementById("wires"))>=0,"Underside: wires still draw, inside the flipped group");
 S.nets.clear();render();
 
-// ---- zoom, pan and Zoom to chip in view units
-setUnder(false);fitBoard();setView(100,40,200);   // a part of the board in the top view
-const h0=viewH(), y0=V.y;
-setUnder(true);
-t(near(V.x,100)&&near(V.w,200)&&near(V.y,410-y0-h0),"switching sides keeps the same part of the board on screen (the view box is mirrored) -> y "+y0+" -> "+V.y);
-setUnder(false);
-t(near(V.y,y0)&&near(V.x,100)&&near(V.w,200),"and switching back returns the view box exactly");
+// ---- zoom, pan and Zoom to chip: flipping never changes the view
+setUnder(false);fitBoard();setView(100,40,200);
+{const before=[V.x,V.y,V.w];setUnder(true);t(V.x===before[0]&&V.y===before[1]&&V.w===before[2]&&svg.attrs.viewBox==="100 40 200 "+(200*VB.h/VB.w),"flipping to the underside leaves V.x, V.y and V.w exactly as they were -> "+svg.attrs.viewBox);
+ setUnder(false);t(V.x===before[0]&&V.y===before[1]&&V.w===before[2],"and flipping back leaves them too");}
 setUnder(true);fitBoard();S.sel="cpu";S.chosen=true;zoomToPart("cpu");
 {const c=mid("cpu"),vb=svg.attrs.viewBox.split(" ").map(Number);
- t(c[0]>vb[0]&&c[0]<vb[0]+vb[2]&&mirrorY(c[1])>vb[1]&&mirrorY(c[1])<vb[1]+vb[3],"Zoom to chip in the Underside: the processor's mirrored middle is inside the view box -> "+vb.map(v=>Math.round(v)).join(" "));
- const w=vb[2];
- let legsIn=0;(PARTLEGS.cpu||[]).forEach(r=>{const y=mirrorY(r.y);if(r.x>=vb[0]&&r.x<=vb[0]+w&&y>=vb[1]&&y<=vb[1]+vb[3])legsIn++;});
+ t(c[0]>vb[0]&&c[0]<vb[0]+vb[2]&&c[1]>vb[1]&&c[1]<vb[1]+vb[3],"Zoom to chip in the Underside: the processor's middle is inside the view box -> "+vb.map(v=>Math.round(v)).join(" "));
+ let legsIn=0;(PARTLEGS.cpu||[]).forEach(r=>{if(r.x>=vb[0]&&r.x<=vb[0]+vb[2]&&r.y>=vb[1]&&r.y<=vb[1]+vb[3])legsIn++;});
  t(legsIn===64,"Zoom to chip in the Underside: all 64 processor legs are inside the view box ("+legsIn+")");
+ const w0=V.w,x0=V.x,y0=V.y;setUnder(false);t(V.w===w0&&V.x===x0&&V.y===y0,"flipping with a zoomed-in chip keeps the same zoom and spot");setUnder(true);
 }
-showOnBoard(900,380);{const vb=svg.attrs.viewBox.split(" ").map(Number);t(mirrorY(380)>=vb[1]&&mirrorY(380)<=vb[1]+vb[3],"showOnBoard (used by the Joined-to buttons) brings the mirrored spot into view");}
+showOnBoard(900,380);{const vb=svg.attrs.viewBox.split(" ").map(Number);t(380>=vb[1]&&380<=vb[1]+vb[3],"showOnBoard brings the spot into view");}
 fitBoard();
-// zoom about a point and arrow keys: the view stays inside the board's rectangle
 zoomAt(2,500,205);zoomCentre(1.5);t(V.y>=-VB.margin&&V.y<=VB.h,"zoom and pan stay inside the board in the Underside");
 fitBoard();
 
-// ---- text is not mirrored
-// Every text in the flipped group must read the right way round. Plain texts are turned back by a CSS rule (about their own middle); texts that carry
-// their own turn are swapped for a matrix in script. Both are checked: the CSS exists, and for each turned text, flip-then-text equals the top-view text.
-t(/svg#board\.under text:not\(\[transform\]\)\{transform-box:fill-box;transform-origin:center;transform:scaleY\(-1\)\}/.test(fs_html),"CSS turns plain texts back by scaleY(-1) about their middle in the Underside view");
-{const css=parseT("scaleY(-1)".replace("scaleY(-1)","scale(1 -1)")), comp=mul(flipM(),css);
- t(near(comp[0],1)&&near(comp[3],1)&&near(comp[1],0)&&near(comp[2],0),"a plain text: flip then the CSS turn-back is a plain shift, so it is neither mirrored nor upside down (det "+(comp[0]*comp[3]-comp[1]*comp[2])+")");}
-const texts=flipEl().find(e=>e.tag==="text");
-const withT=texts.filter(e=>e.attrs.transform);
-t(TURNED.length>0&&withT.length===TURNED.length&&withT.every(e=>TURNED.some(r=>r.el===e)),"every text that carries its own turn ("+TURNED.length+": chip labels on end, connector labels, side-on pin names) is registered for the Underside swap");
-t(TURNED.every(r=>{const u=mul(FM,parseT(r.el.attrs.transform)),tp=parseT(r.top);return [0,1,2,3].every(i=>near(u[i],tp[i]));}),"each turned text: flip then its Underside turn has the same turn and size as in the Top view (not mirrored)");
-t(TURNED.every(r=>{const u=mul(FM,parseT(r.el.attrs.transform));return near(u[0]*u[3]-u[1]*u[2],1);}),"each turned text keeps a determinant of +1 (a mirror would be -1)");
-{const pn=TURNED.filter(r=>r.aTop==="start"||r.aTop==="end");
- t(pn.length>0&&pn.every(r=>r.aUnder===(r.aTop==="start"?"end":"start")&&r.el.attrs["text-anchor"]===r.aUnder),"side-on pin names swap start and end so they still run from the leg into the chip ("+pn.length+" of them)");
- // the mirrored text should occupy the mirrored box: the far end of the name, in view units, is on the mirror image of where it was
- const r=pn[0],len=20;
- const topEnd=ap(parseT(r.top),(r.aTop==="start"?len:-len),0), uEnd=ap(mul(FM,parseT(r.under)),(r.aUnder==="start"?len:-len),0);
- t(near(uEnd[0],topEnd[0])&&near(uEnd[1],410-topEnd[1]),"a side-on pin name's far end lands on the mirror image of its top-view spot");}
+// ---- text is not mirrored or turned in lined mode
+t(/svg#board\.under\.pageflip text:not\(\[transform\]\)\{transform-box:fill-box;transform-origin:center;transform:scaleY\(-1\)\}/.test(fs_html)&&!/svg#board\.under text:not\(\[transform\]\)\{/.test(fs_html),"the CSS that turns texts back applies only with the pageflip class (page mode)");
+{const texts=flipEl().find(e=>e.tag==="text"), withT=texts.filter(e=>e.attrs.transform);
+ t(TURNED.length>0&&withT.length===TURNED.length&&TURNED.every(r=>r.el.attrs.transform===r.top&&(!r.aTop||r.el.attrs["text-anchor"]===r.aTop)),"every text that carries its own turn keeps its Top view turn and anchor in the Underside ("+TURNED.length+" texts)");
+ t(TURNED.every(r=>{const m=parseT(r.el.attrs.transform);return near(m[0]*m[3]-m[1]*m[2],1);}),"no text is mirrored (every determinant is +1)");}
 
 // ---- back to the top view: everything restored exactly
 setUnder(false);

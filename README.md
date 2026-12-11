@@ -19,7 +19,7 @@ The board is a UK (PAL) console, board number 1039026-5, drawn from photos of th
 - **Every leg is drawn in its real place.** Pick a leg to see what it is joined to, with lines across the board to the other end.
 - **Scope view.** Pick a processor or clock pin and see its signal over time, like a two-channel oscilloscope.
 - **"What's inside"** drawings of the small 74LS logic chips, with a "Try it" switch to flip inputs and watch the outputs.
-- **Underside view.** The board turned over, with the solder side photo lined up under the legs.
+- **Underside view.** The solder side photo, lined up with the top view: each pad sits exactly under its leg, so nothing moves when you flip (press F, or use the Flip button in bench mode). Writing on the photo reads backwards.
 - **A "To confirm" checklist** of facts that still need checking on a real board.
 
 ## Load your own console ROMs
