@@ -72,17 +72,19 @@ Please read this before using it on a real board.
 | `pins.js` | Pin tables for every chip, each with its source |
 | `nets.js` | The wiring list, built from Rob Krenicki's KiCad redraw by `tools/kicad-netlist.js`. Do not edit by hand. |
 | `crosscheck.js` | The wiring list compared with TI's own schematic, built from `docs/crosscheck/` by `tools/build-crosscheck.js`. Do not edit by hand. |
+| `sams.js` | What the SAMS Computerfacts manual prints for a working console (logic-probe reading, voltage, scope picture notes) for each chip pin, as text only. Built from `docs/sams/` by `tools/build-sams.js`. Do not edit by hand. |
 | `board-top.jpg`, `board-bottom.jpg` | The board photos, straightened to line up with the drawing |
 | `tests/` | The checks. Run `node tests/run-all.js`. |
 | `tools/` | The scripts that build the wiring list and the cross-check, and the photo line-up data |
 | `photos/` | The original board photos. `19859.jpg` (top) and `underside-1.png` (underside) are the ones the straightened photos were made from; `tools/fit-underside.py` uses the underside one. |
 | `docs/crosscheck/` | What was read from each sheet of TI's schematic, pin by pin |
+| `docs/sams/` | What was read from the SAMS logic chart (`logic.json`) and voltage and scope pages (`volts.json`) |
 
 ## Sources
 
 - **Rob Krenicki's KiCad redraw** of the console schematic (based on HackMac's): https://github.com/rkrenicki/TI99-Motherboard. Source of the wiring list and the part numbers (U numbers).
 - **TI's own console schematic**, 600 dpi scan: https://archive.org/details/ti-99-4-a-schematics. Not included here; download it from there.
-- **SAMS Computerfacts, TI-99/4A** (1984), for probe points: https://archive.org/details/ti994a-technical-manuals
+- **SAMS Computerfacts, TI-99/4A** (1984), for probe points and for what a working console shows (its Logic Chart, voltages and scope pictures, read into `sams.js` as facts only; no pictures from the manual are used): https://archive.org/details/ti994a-technical-manuals
 - **Thierry Nouspikel's TI-99/4A Tech Pages**: https://www.unige.ch/medecine/nouspikel/ti99/titechpages.htm
 - Chip datasheet sources are listed in `pins.js` and shown under each pinout on the page.
 - The idea came from antirez's Commodore 64 hardware simulator: https://github.com/antirez/c64-hw-simulator

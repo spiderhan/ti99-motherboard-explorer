@@ -42,6 +42,7 @@ const block=(id)=>{const i=fs_html.indexOf('id="'+id+'"');const j=fs_html.indexO
 // ---- 1. slim toolbar
 t(fs_html.indexOf('id="toolbar"')>fs_html.indexOf('id="boardcard"')&&fs_html.indexOf('id="toolbar"')<fs_html.indexOf('id="boardarea"'),"the toolbar sits inside the board card, above the board");
 t(["photobtn","sidetop","sideunder","legmode-type","legmode-live","legmode-check","zoomout","zoomin","zoomfit","zoomchip","zoomread"].every(id=>{const i=fs_html.indexOf('id="'+id+'"');return i>fs_html.indexOf('id="toolbar"')&&i<fs_html.indexOf('id="menu-wires"')||id==="zoomread";}),"the everyday controls are in the toolbar row, before the menus");
+t(/#pinreadout\{[^}]*[^-]height:calc\([^}]*overflow-y:auto/.test(fs_html)&&!/#pinreadout\{[^}]*min-height/.test(fs_html),"the readout under the board has a fixed height, so changing text never moves the page");
 t(/id="panel-wires"[\s\S]*?id="nets"/.test(block("panel-wires"))&&fs_html.indexOf('id="nets"')>fs_html.indexOf('id="panel-wires"')&&fs_html.indexOf('id="nets"')<fs_html.indexOf('id="panel-photo"'),"the wire buttons (#nets) sit inside the Wires panel");
 t(fs_html.indexOf('id="seethru"')>fs_html.indexOf('id="panel-photo"')&&fs_html.indexOf('id="seethru"')<fs_html.indexOf('id="panel-key"'),"the See-through slider sits in the Photo panel");
 {const k=fs_html.slice(fs_html.indexOf('id="panel-key"'),fs_html.indexOf('id="boardarea"'));
