@@ -41,10 +41,10 @@ h2{font:600 17px/1.2 var(--f-display);letter-spacing:.08em;text-transform:upperc
 .boardcard{padding:10px}
 .nets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
 /* Toolbar above the board: the everyday controls stay in view; the rest sit behind menu buttons that open a small panel. */
-.toolbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 8px;position:relative}
-.tb-group{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 8px;position:relative}
+.tb-group{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center}
 .tb-menus{margin-left:auto}
-.toolbar button{padding:4px 9px}
+.toolbar button{padding:4px 6px}
 .toolbar .lbl{font:500 12px var(--f-mono);color:var(--dim)}
 .menuwrap{position:relative;display:inline-block}
 .menubtn::after{content:"\25BE";margin-left:6px;font-size:11px;color:var(--dim)}
@@ -482,6 +482,25 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
   body.bench #pinreadout{bottom:auto;top:var(--benchtop,80px)}
   body.bench #boardarea:has(#infopanel:not([hidden])) ~ #pinreadout{display:none}   /* the bottom sheet covers the lower part, so the readout steps aside while it is open (the pinout in the sheet says the same) */
 }
+
+/* Bare board: one class on the board hides every drawn layer except the photo and the user's own lines. Hidden layers cannot be clicked. */
+svg#board.bare #flip>*:not(#boardphoto):not(#userlines){display:none!important}
+svg#board.bare #boardphoto{opacity:1}
+#photonote.ok{color:var(--dim)}
+/* Draw: the lines never catch clicks; the draw bar floats at the bottom of the board area */
+#userlines{pointer-events:none}
+#userlines *{pointer-events:none}
+svg#board.drawing,svg#board.drawing *{cursor:crosshair}
+#drawbar{display:none}
+#drawbar.on{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:9;max-width:calc(100% - 20px);box-sizing:border-box;padding:6px 10px;background:rgba(14,16,19,.92);border:1px solid var(--alu);border-radius:6px}
+#drawbar button{padding:4px 10px}
+#drawbar .dsw{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+#drawbar .dsw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--amber)}
+#drawbar .dhelp{flex:1 0 100%;margin:0;font-size:12.5px;color:var(--dim);text-align:center}
+body.bench #drawbar.on{position:fixed;left:50%;bottom:var(--drawbot,80px);z-index:65;font-size:calc(17px * var(--bt));max-width:calc(100vw - 20px)}
+body.bench #drawbar button{min-height:calc(40px * var(--bt));font-size:calc(17px * var(--bt))}
+body.bench #drawbar .dsw{width:calc(34px * var(--bt));height:calc(34px * var(--bt));min-height:0}
+body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
 </style>
 </head>
 <body>
@@ -501,6 +520,8 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
           <button id="sidetop" aria-pressed="true">Top side</button>
           <button id="sideunder" aria-pressed="false">Underside</button>
         </span>
+        <button id="barebtn" aria-pressed="false" title="Hide every label, chip outline and leg number so only the photo shows (H key)">Bare board</button>
+        <button id="drawbtn" aria-pressed="false" title="Draw coloured lines over the photo to follow the tracks (D key)">Draw</button>
         <span id="photonote" role="status"></span>
       </div>
       <div class="tb-group" id="legbar">
@@ -570,6 +591,7 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
           <button class="menubtn" id="menu-key" aria-expanded="false" aria-controls="panel-key">Key</button>
           <div class="menupanel wide" id="panel-key" role="group" aria-label="Key and notes" hidden>
             <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them. Pick a leg, then use Break this pin to lift it or short it, and watch what the TV does.</p>
+            <p class="note" id="drawnote">Bare board (H) hides every label, chip outline and leg number so you can see the photo on its own. Draw (D) lets you click along a copper track to leave a coloured line: double-click or press Enter to finish it. Your lines are kept in this browser.</p>
             <p class="menuhead">Leg colours</p>
             <div class="legend" id="leglegend"></div>
             <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
@@ -2550,7 +2572,7 @@ function benchExit(){
   if(S.open){placePanel();keepPartClear();}
   const b=$("benchbtn");if(b&&b.focus)try{b.focus({preventScroll:true});}catch(e){}
 }
-function benchToggle(){if(BENCH.on)benchExit();else benchEnter();}
+function benchToggle(){drawLayoutSoon();if(BENCH.on)benchExit();else benchEnter();}
 function benchTyping(t){                              // true when the key press is going into something you type in
   if(!t)return false;
   const tag=String(t.tagName||t.tag||"").toUpperCase();
@@ -2590,6 +2612,10 @@ function buildBench(){
   const fl=btn("benchflip","Flip","Flip between the top side and the underside",()=>setUnder(!S.under));
   fl.title="Flip between the top side and the underside (F key). The board stays where it is.";
   fl.setAttribute("aria-pressed",S.under?"true":"false");
+  const bb=btn("benchbare","Bare board","Hide the labels so only the photo shows",()=>bareSet(!BARE.on));
+  bb.setAttribute("aria-pressed","false");bb.title="Bare board (H key)";
+  const bd=btn("benchdraw","Draw","Draw lines over the photo",()=>drawSet(!DR.on));
+  bd.setAttribute("aria-pressed","false");bd.title="Draw (D key)";
   btn("benchsmaller","A−","Smaller text",()=>benchStep(-1));
   btn("benchbigger","A+","Bigger text",()=>benchStep(1));
   const tr=mk("output","","100%",bar);tr.id="benchtext";tr.setAttribute("aria-label","Text size");
@@ -2600,6 +2626,205 @@ function buildBench(){
     window.addEventListener("resize",()=>{if(BENCH.on)benchLayout();});
   }
   benchApplyScale();
+}
+
+
+/* ---------- Bare board and Draw ----------
+   Bare board: one class (bare) on the board svg hides every drawn layer except the photo and the user's own lines (see the CSS). Nothing is deleted or redrawn.
+   It is never remembered, so a reload always starts with the labels back.
+   Draw: click along a copper track to make a line. The lines are kept in localStorage ("ti99.userlines") as [{side,colour,pts:[[x,y],...]}] in drawing units, and are
+   drawn in the group #userlines, the top layer of the board. Each line remembers the side it was drawn on; the other side's lines show dashed and faint. */
+const BARE={on:false};
+const DR={on:false,pts:[],colour:"#ffe14d",lines:[],mouse:null,down:null,confirmT:0,g:null,done:null,draft:null,rub:null,bar:null};
+const DR_KEY="ti99.userlines", DR_MAX=2000, DR_COLOURS=[["#ffe14d","Yellow"],["#4de1ff","Cyan"],["#ff4dd2","Magenta"],["#ffffff","White"],["#ff6a3d","Orange-red"]];
+const DR_SNAP=6, DR_MOVE=5;                           // snap to a leg within 6 screen pixels; a press that moves more than 5 is a pan
+function bareSet(on){
+  BARE.on=!!on;
+  svg.classList.toggle("bare",BARE.on);
+  const b=$("barebtn");if(b)b.setAttribute("aria-pressed",BARE.on?"true":"false");
+  const bb=$("benchbare");if(bb)bb.setAttribute("aria-pressed",BARE.on?"true":"false");
+  applyPhoto();                                        // shows the photo for the duration, and writes the status line
+}
+function drawLoad(){                                   // tolerate bad saved data: anything odd is dropped
+  let a=[];
+  try{a=JSON.parse(localStorage.getItem(DR_KEY)||"[]");}catch(e){a=[];}
+  if(!Array.isArray(a))a=[];
+  DR.lines=a.filter(l=>l&&(l.side==="top"||l.side==="under")&&typeof l.colour==="string"&&/^#[0-9a-f]{6}$/i.test(l.colour)&&Array.isArray(l.pts)&&l.pts.length>=2&&l.pts.every(q=>Array.isArray(q)&&isFinite(q[0])&&isFinite(q[1])&&typeof q[0]==="number"&&typeof q[1]==="number"))
+    .map(l=>({side:l.side,colour:l.colour,pts:l.pts.map(q=>[q[0],q[1]])})).slice(-DR_MAX);
+}
+function drawSave(){try{localStorage.setItem(DR_KEY,JSON.stringify(DR.lines.map(l=>({side:l.side,colour:l.colour,pts:l.pts.map(q=>[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10])}))));}catch(e){}}
+function drawPts(pts){return pts.map(q=>q[0]+","+q[1]).join(" ");}
+function drawDots(pts){return pts.map(q=>"M"+q[0]+" "+q[1]+"h0").join("");}
+function drawLineEls(parent,pts,colour,dash){          // a dark under-stroke, then the colour, then a dot at each point
+  const sty=(w,c,extra)=>Object.assign({fill:"none",stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round","vector-effect":"non-scaling-stroke"},extra||{});
+  el("polyline",sty(5,"rgba(0,0,0,.55)",{points:drawPts(pts)}),parent);
+  el("polyline",sty(3,colour,{points:drawPts(pts)}),parent);
+  el("path",sty(8,"rgba(0,0,0,.55)",{d:drawDots(pts)}),parent);
+  el("path",sty(5.5,colour,{d:drawDots(pts)}),parent);
+}
+function drawLinesRender(){                            // redraws every finished line, and the one being drawn
+  const g=DR.done;if(!g)return;
+  g.textContent="";
+  const side=S.under?"under":"top";
+  DR.lines.forEach(l=>{
+    const gl=el("g",{class:l.side===side?"ul":"ul other"},g);
+    if(l.side!==side){gl.setAttribute("opacity",".45");gl.setAttribute("stroke-dasharray","6 5");}
+    drawLineEls(gl,l.pts,l.colour);
+  });
+  drawDraftRender();
+  if(flip&&flip.lastChild!==DR.g)flip.appendChild(DR.g);   // always the top layer
+}
+function drawDraftRender(){                            // the line being drawn, with a rubber band from the last point to the mouse
+  const g=DR.draft;if(!g)return;
+  g.textContent="";DR.rub=null;
+  if(!DR.pts.length)return;
+  drawLineEls(g,DR.pts,DR.colour);
+  DR.rub=el("polyline",{fill:"none",stroke:DR.colour,"stroke-width":2.5,"stroke-dasharray":"5 4","stroke-linecap":"round","vector-effect":"non-scaling-stroke",points:""},g);
+  drawRubber();
+}
+function drawRubber(){
+  if(!DR.rub)return;
+  const l=DR.pts[DR.pts.length-1];
+  DR.rub.setAttribute("points",l&&DR.mouse?l[0]+","+l[1]+" "+DR.mouse[0]+","+DR.mouse[1]:"");
+}
+function drawToDiagram(e){                             // a mouse position on screen -> a point in the board drawing, whatever the zoom and the layout
+  const m=flip&&flip.getScreenCTM?flip.getScreenCTM():null;
+  if(!m||!svg.createSVGPoint)return null;
+  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+  const q=p.matrixTransform(m.inverse());
+  return [q.x,q.y];
+}
+function drawSnap(pt,e){                               // within about 6 screen pixels of a leg centre: use that centre (uses the leg list, so it works with the legs hidden)
+  const m=flip.getScreenCTM(), k=Math.hypot(m.a,m.b)||1, r=DR_SNAP/k;
+  let best=null,bd=r;
+  for(let i=0;i<LEGS.length;i++){
+    const L=LEGS[i], dx=L.x-pt[0], dy=L.y-pt[1];
+    if(Math.abs(dx)>r||Math.abs(dy)>r)continue;
+    const d=Math.hypot(dx,dy);if(d<=bd){bd=d;best=L;}
+  }
+  return best?[best.x,best.y]:pt;
+}
+function drawAdd(e){
+  let pt=drawToDiagram(e);if(!pt)return;
+  pt=drawSnap(pt,e);
+  const l=DR.pts[DR.pts.length-1];
+  if(l&&Math.hypot(l[0]-pt[0],l[1]-pt[1])<0.01)return;   // the same spot twice (a double-click) is one point
+  DR.pts.push(pt);drawDraftRender();
+}
+function drawFinish(){
+  if(DR.pts.length>=2){
+    DR.lines.push({side:S.under?"under":"top",colour:DR.colour,pts:DR.pts.map(q=>[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10])});
+    if(DR.lines.length>DR_MAX)DR.lines=DR.lines.slice(-DR_MAX);
+    drawSave();
+  }
+  DR.pts=[];DR.mouse=null;drawLinesRender();
+}
+function drawCancel(){DR.pts=[];DR.mouse=null;drawLinesRender();}
+function drawUndo(){
+  if(DR.pts.length){DR.pts.pop();drawDraftRender();return;}   // mid-line: take back the last point
+  const side=S.under?"under":"top";
+  for(let i=DR.lines.length-1;i>=0;i--)if(DR.lines[i].side===side){DR.lines.splice(i,1);break;}
+  drawSave();drawLinesRender();
+}
+function drawClearSide(){
+  const side=S.under?"under":"top";
+  DR.lines=DR.lines.filter(l=>l.side!==side);
+  drawCancel();drawSave();
+}
+function drawLayout(){                                 // bench mode: float the bar just above the readout along the bottom
+  if(!DR.bar||!document.body)return;
+  let b=80;
+  if(BENCH.on){
+    const rd=$("pinreadout"), r=rd&&rd.getBoundingClientRect?rd.getBoundingClientRect():null, cs=window.getComputedStyle&&rd?window.getComputedStyle(rd):null;
+    b=(r&&r.height&&cs&&cs.display!=="none"?Math.ceil(r.height):0)+18;
+  }
+  benchVar("--drawbot",BENCH.on?b+"px":null);
+}
+function drawLayoutSoon(){if(window.setTimeout)setTimeout(drawLayout,0);}
+function drawSet(on){
+  on=!!on;
+  if(!on&&DR.pts.length)drawCancel();
+  DR.on=on;
+  svg.classList.toggle("drawing",on);
+  DR.bar.classList.toggle("on",on);DR.bar.hidden=!on;
+  const a=$("drawbtn");if(a)a.setAttribute("aria-pressed",on?"true":"false");
+  const b=$("benchdraw");if(b)b.setAttribute("aria-pressed",on?"true":"false");
+  if(!on)drawConfirmReset();
+  drawLayout();
+}
+function drawConfirmReset(){const b=$("drawclear");if(b)b.textContent="Clear side";if(DR.confirmT){clearTimeout(DR.confirmT);DR.confirmT=0;}}
+function drawKey(e){                                   // H, D, Escape, Enter and Ctrl+Z; runs before the other key handlers so Escape belongs to drawing first
+  if(e.target&&insideNode($("tvbox"),e.target))return;   // the TV box takes every key for the emulated computer
+  if(e.key==="Escape"){
+    if(!DR.on||MENUS.some(menuIsOpen))return;
+    if(e.preventDefault)e.preventDefault();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    if(DR.pts.length)drawCancel();else drawSet(false);
+    return;
+  }
+  if(benchTyping(e.target))return;
+  const k=String(e.key||"").toLowerCase();
+  if(DR.on&&(k==="z")&&(e.ctrlKey||e.metaKey)&&!e.altKey){if(e.preventDefault)e.preventDefault();drawUndo();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(DR.on&&e.key==="Enter"&&DR.pts.length&&!(e.target&&String(e.target.tagName||"").toUpperCase()==="BUTTON")){
+    if(e.preventDefault)e.preventDefault();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    drawFinish();return;
+  }
+  if(e.repeat)return;
+  if(k==="h"){if(e.preventDefault)e.preventDefault();bareSet(!BARE.on);}
+  else if(k==="d"){if(e.preventDefault)e.preventDefault();drawSet(!DR.on);}
+}
+function buildDraw(){
+  drawLoad();
+  DR.g=el("g",{id:"userlines","pointer-events":"none"},flip);
+  DR.done=el("g",{id:"userdone"},DR.g);DR.draft=el("g",{id:"userdraft"},DR.g);
+  $("barebtn").addEventListener("click",()=>bareSet(!BARE.on));
+  $("drawbtn").addEventListener("click",()=>drawSet(!DR.on));
+  const mk=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;};
+  const bar=mk("div","",null,$("boardarea"));
+  bar.id="drawbar";bar.hidden=true;bar.setAttribute("role","toolbar");bar.setAttribute("aria-label","Drawing tools");
+  DR.bar=bar;
+  const sw=[];
+  DR_COLOURS.forEach(c=>{
+    const b=mk("button","dsw",null,bar);b.id="drawcol-"+c[0].slice(1);b.setAttribute("aria-label",c[1]);b.title=c[1];b.style.background=c[0];
+    b.setAttribute("aria-pressed",c[0]===DR.colour?"true":"false");
+    b.addEventListener("click",()=>{DR.colour=c[0];sw.forEach(x=>x[0].setAttribute("aria-pressed",x[1]===DR.colour?"true":"false"));drawDraftRender();});
+    sw.push([b,c[0]]);
+  });
+  const ub=mk("button","","Undo",bar);ub.id="drawundo";ub.title="Take back the last point or line (Ctrl+Z)";ub.addEventListener("click",drawUndo);
+  const cb=mk("button","","Clear side",bar);cb.id="drawclear";cb.title="Remove the lines on the side now showing";
+  cb.addEventListener("click",()=>{                    // two steps, in the page: the button turns into "Really clear?" for 3 seconds
+    if(DR.confirmT){drawConfirmReset();drawClearSide();return;}
+    cb.textContent="Really clear?";
+    DR.confirmT=setTimeout(()=>{DR.confirmT=0;cb.textContent="Clear side";},3000);
+  });
+  const db=mk("button","","Done",bar);db.id="drawdone";db.addEventListener("click",()=>drawSet(false));
+  mk("p","dhelp","Click to add points. Double-click or Enter to finish a line. Drag to move the board.",bar);
+  // The board: in draw mode a click adds a point. These listeners run first (capture) and stop the click reaching the chips and legs underneath.
+  svg.addEventListener("pointerdown",e=>{if(DR.on)DR.down={x:e.clientX,y:e.clientY,moved:false};},true);
+  svg.addEventListener("pointermove",e=>{
+    if(!DR.on)return;
+    if(DR.down&&!DR.down.moved&&Math.hypot(e.clientX-DR.down.x,e.clientY-DR.down.y)>DR_MOVE)DR.down.moved=true;
+    if(DR.pts.length&&!(e.buttons&&DR.down&&DR.down.moved)){const p=drawToDiagram(e);if(p){DR.mouse=drawSnap(p,e);drawRubber();}}
+  },true);
+  svg.addEventListener("click",e=>{
+    if(!DR.on)return;
+    e.stopPropagation();e.preventDefault();
+    const d=DR.down;DR.down=null;
+    if(d&&d.moved)return;                              // that was a drag of the board, not a point
+    if(e.detail>1)return;                              // the second click of a double-click adds nothing
+    drawAdd(e);
+  },true);
+  svg.addEventListener("dblclick",e=>{
+    if(!DR.on)return;
+    e.stopPropagation();e.preventDefault();
+    drawFinish();
+  },true);
+  document.addEventListener("keydown",drawKey,true);   // capture: ahead of the bench, pop-up and menu handlers
+  if(window.ResizeObserver&&$("pinreadout")&&window.ResizeObserver!==undefined){try{new ResizeObserver(drawLayout).observe($("pinreadout"));}catch(e){}}
+  if(window.addEventListener)window.addEventListener("resize",drawLayout);
+  drawLinesRender();
 }
 
 /* ---------- Render the parts that change on a click ---------- */
@@ -3208,13 +3433,15 @@ function loadPhotoPrefs(){
 }
 function savePhotoPrefs(){try{localStorage.setItem(PHOTO_KEY,S.photo?"1":"0");localStorage.setItem(SEE_KEY,String(S.see));}catch(e){}}
 function applyPhoto(){
-  const show=S.photo&&S.photoOk, st=svg.style, v=String(S.see/100);
+  const show=(S.photo||BARE.on)&&S.photoOk, st=svg.style, v=String(S.see/100);   // Bare board shows the photo even when it is switched off (the choice itself is left alone)
   svg.classList.toggle("photo",show);
   if(st.setProperty)st.setProperty("--see",v);else st["--see"]=v;
   const b=$("photobtn");b.setAttribute("aria-pressed",show?"true":"false");b.disabled=!S.photoOk;
   const sl=$("seethru");sl.disabled=!show;sl.value=String(S.see);sl.setAttribute("aria-valuetext",S.see+" percent");
   $("seethruval").textContent=S.see+"%";
-  $("photonote").textContent=S.photoOk?"":"Board photo not available";
+  const pn=$("photonote");
+  pn.textContent=!S.photoOk?"Board photo not available":BARE.on?"Bare board: labels hidden. Press H to bring them back.":"";
+  pn.classList.toggle("ok",S.photoOk&&BARE.on);
 }
 // Show the top side or the underside. Lined mode: no transform and no change to the view (V), so nothing on screen moves except the photo and the dashed bodies.
 // Page mode: the group is drawn upside down, text is swapped back and the view is mirrored to keep the same bit of board on screen. The legs never change.
@@ -3238,6 +3465,7 @@ function setUnder(on){
     +"The photo lines up with the drawing well: half of the pads are within about "+UNDERFIT.median+" unit (1 unit is 1/64 inch) of their dots and nine in ten within "+UNDERFIT.p90+" units, though a few chips are 2 to 3 units out. "
     +"Parts of the board are under the foil shield, so some pads (most of the video chip and the 9901) were not measured, only checked by eye.":"";
   applyPhoto();
+  drawLinesRender();                                  // lines of the side now shown are solid, the other side's are dashed
   if(PL.open)plRender("");                            // the Place parts panel warns when the underside is showing
   if(was!==on&&PAGEFLIP)setView(V.x,VB.h-V.y-h,V.w);   // page mode: the same part of the board stays on screen (lined mode leaves the view alone)
 }
@@ -3927,6 +4155,7 @@ function build(){
   wireMenus();
   wirePlace();
   wireFaults();
+  buildDraw();                                        // after every other layer exists, so the user's lines sit on top
   $("infoclose").addEventListener("click",closePanel);
   wirePopupMove();
   document.addEventListener("keydown",e=>{
