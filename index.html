@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TI-99/4A Motherboard Explorer</title>
-<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
+<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, break a chip pin to see what the fault does, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -217,6 +217,25 @@ footer p{margin:0 0 6px}
 .pindetail{min-height:3.4em;margin:8px 0;padding:6px 10px;border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;font-size:13.5px}
 .pindetail.hint{color:var(--dim);border-left-color:var(--line)}
 .pindetail b{font:500 13px var(--f-mono);color:var(--amber)}
+/* Break this pin */
+.pinbreak{margin:6px 0 8px;padding:6px 10px;border:1px solid var(--line);border-left:3px solid #ff5a4f;border-radius:0 4px 4px 0;background:#1c1f23;font-size:13px}
+.pinbreak .pb-head{font:500 13px var(--f-mono);color:#ff8f86;margin-bottom:4px}
+.pinbreak .row{gap:6px;margin:0 0 4px}
+.pinbreak button{padding:3px 8px;font-size:12.5px}
+.pinbreak button[aria-pressed="true"]{background:#4a1f1c;border-color:#ff5a4f;color:#ffd9d4}
+.pinbreak .pb-line{color:var(--dim)}
+.pinbreak .pb-line .unsure-note{font-weight:600;color:var(--ink)}
+.pinp.broken .leg{stroke:#ff5a4f;stroke-width:2.5}
+.menuwrap[hidden]{display:none}
+.menubtn.brk{color:#ffd9d4;border-color:#ff5a4f;background:#3a1a18}
+.menubtn.brk[aria-expanded="true"]{background:#5a2420;border-color:#ff8f86}
+.brklist{display:grid;gap:6px;margin:0 0 8px}
+.brklist .brkitem{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.brklist .brkitem span{flex:1 1 auto}
+g.bmark{pointer-events:none}
+g.bmark circle{fill:none;stroke:#ff3b30;stroke-width:1.6px;vector-effect:non-scaling-stroke}
+g.bmark path{fill:none;stroke:#ff3b30;stroke-width:1.6px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+g.bmark.off{display:none}
 .pindetail i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-shadow:0 0 0 1px #5a626b}
 .pinlegend{margin:0 0 8px}
 .pinlegend i{box-shadow:0 0 0 1px #5a626b}
@@ -490,6 +509,16 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
           <button id="legmode-check" aria-pressed="false" hidden>Drawings compared</button>
         </span>
       </div>
+      <!-- Broken pins: sits in the first toolbar row so that it appearing never adds a row -->
+      <span class="menuwrap" id="brkwrap" hidden>
+        <button class="menubtn brk" id="menu-brk" aria-expanded="false" aria-controls="panel-brk">Broken pins: 0</button>
+        <div class="menupanel" id="panel-brk" role="group" aria-label="Broken pins" hidden>
+          <p class="menuhead">Broken pins</p>
+          <div class="brklist" id="brklist"></div>
+          <div class="row"><button id="brk-all">Mend all</button></div>
+          <p class="note" style="margin:8px 0 0">Breaks are not saved. Reloading the page mends them all.</p>
+        </div>
+      </span>
       <div class="tb-group" id="zoombar">
         <span class="row" role="group" aria-label="Zoom">
           <button id="zoomout" class="zb" aria-label="Zoom out">-</button>
@@ -538,7 +567,7 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
         <span class="menuwrap">
           <button class="menubtn" id="menu-key" aria-expanded="false" aria-controls="panel-key">Key</button>
           <div class="menupanel wide" id="panel-key" role="group" aria-label="Key and notes" hidden>
-            <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them.</p>
+            <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them. Pick a leg, then use Break this pin to lift it or short it, and watch what the TV does.</p>
             <p class="menuhead">Leg colours</p>
             <div class="legend" id="leglegend"></div>
             <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
@@ -634,7 +663,7 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
 
 <footer>
   <p><b>What is real here.</b> The processor is a full TMS9900 emulator running your own ROM and GROM files. The video chip, GROMs, sound chip and TMS9901 are modelled as whole chips. When you pull a chip, the result is worked out by running the machine without it.</p>
-  <p><b>What is simplified.</b> Buses are treated as whole groups of wires, so you cannot lift a single pin. An empty socket reads as all ones. Timing is approximate. Sound plays the three tone channels only.</p>
+  <p><b>What is simplified.</b> Most buses are treated as whole groups of wires. A single leg can be broken only where the page says the simulation works it out. An empty socket reads as all ones. Timing is approximate. Sound plays the three tone channels only.</p>
   <p><b>Pin numbers.</b> Rows marked SAMS were checked against the text of the 1984 SAMS Computerfacts for the TI-99/4A, read from a machine-scanned copy, so a digit could still be misread. Unmarked rows are from the standard chip datasheets as recalled. Confirm a pin before you put a probe on it. The Pinout diagrams use the sources named under each one. A pin drawn with a dashed outline and a "?" has not been confirmed. The list at the bottom, "To confirm on a real board", says how to check each one on your own console.</p>
   <p>Chip numbers follow Rob Krenicki's KiCad redraw of the console schematic (based on HackMac's, CC BY-SA 3.0), which its author says may still contain errors. Chip positions were first read from Michael Zapf's photo of a TI-99/4A mainboard on Ninerpedia, then lined up with a straightened photo of the owner's own board. Addresses and power-up order come from TI's console technical data and Thierry Nouspikel's TI-99/4A Tech Pages. The pin-by-pin cross-check uses TI's own console schematic and, for the pins where that differs from the wiring list, the SAMS ComputerFacts CC2 service manual for the TI-99/4A (Model PHC004A, Howard W. Sams, 1984). Agreement between drawings is not a check on the board.</p>
 </footer>
@@ -647,6 +676,7 @@ body.bench .walkstrip{position:fixed;left:10px;top:var(--benchtop2,var(--benchto
 <script src="sams.js"></script>
 <script src="guides.js"></script>
 <script src="faults.js"></script>
+<script src="breaks.js"></script>
 <script>
 "use strict";
 const NS="http://www.w3.org/2000/svg";
@@ -1031,7 +1061,7 @@ function goTo(id){                                   // scroll to a card and mov
 /* ---------- State ---------- */
 // sel is always a real part (the code below relies on that), but nothing counts as chosen, and the pop-up stays shut, until the first click (chosen, open).
 // rect is which of a part'"'"'s chips is picked (the part has several rects when it stands for several chips). legmode is "type" or "live".
-const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false},slid:false,slideFrom:null,glide:null,tab:"tv"};
+const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false},slid:false,slideFrom:null,glide:null,tab:"tv",breaks:[]};
 const BENCH={on:false,scale:1,fs:false,saved:null,inert:[]};   // bench mode: on or off, the text scale (1 to 1.75), whether the real full screen was entered, the page scroll settings to put back, and the page parts made inert while it is on
 const svg=$("board");
 const pulled=id=>ti.sock[id]===false;
@@ -1498,7 +1528,10 @@ function drawPinout(add,p){
   data.list.forEach(e=>byNum[e[0]]=e);
   POUT={rects:{},cls:{}};                            // the leg rectangles, so Live mode can recolour them without a redraw
   const det=add("div","pindetail");det.id="pindetail";
-  const w0=wiringOf(p), pj=w0&&w0.ref?add("div","pinjoins"):null;   // "Joined to" block: only when the wiring list is loaded and the chip is known
+  const w0=wiringOf(p), brRef=BK&&WR?brRefOfLeg(p.id,S.rect)||(w0&&w0.ref)||null:null;   // the reference the Break this pin row works with
+  const pb=brRef?add("div","pinbreak"):null;         // "Break this pin": under the pin text, above the "Joined to" block
+  if(pb)pb.id="pinbreak";
+  const pj=w0&&w0.ref?add("div","pinjoins"):null;   // "Joined to" block: only when the wiring list is loaded and the chip is known
   if(pj)pj.id="pinjoins";
   const sref=SR&&w0&&w0.ref?w0.ref:null;             // the U number whose SAMS readings to show; none when the chip is not known or sams.js is missing
   const show=e=>{
@@ -1518,6 +1551,8 @@ function drawPinout(add,p){
     if(gate)gate.paint();                            // a pin picked in either drawing is lit in both
     Object.keys(groups).forEach(k=>{const on=S.pin===+k;groups[k].classList.toggle("on",on);groups[k].setAttribute("aria-pressed",on?"true":"false");});
     show(cur());
+    if(pb)renderBreak(add,pb,p,brRef,byNum);
+    if(brRef)Object.keys(groups).forEach(k=>groups[k].classList.toggle("broken",!!brAt(brRef,k)));   // a broken leg shows red in the pinout too
     if(pj)renderJoins(add,pj,p,w0);
     drawTrace();
     updateReadout();
@@ -1923,12 +1958,12 @@ function buildLegs(){
   layer.addEventListener("focusin",e=>hoverLeg(of(e.target)));
   layer.addEventListener("focusout",()=>hoverLeg(null));
 }
-const railOn=k=>k==="gnd"||(ti.powered&&!!ti.rails[k]);
+const railOn=k=>k==="gnd"||(ti.powered&&!!ti.rails[k]&&!ti.railShort[k]);
 function liveClass(rec){                             // colour classes for Live mode: a supply by its rail (dim when off), otherwise the leg's state
   if(rec.rail)return "sup s-"+rec.rail+(railOn(rec.rail)?"":" s-off");
   return "s-"+(rec.st||"N");
 }
-function legClass(rec){return "leg"+(rec.unsure?" unsure":"")+" "+(S.legmode==="live"?liveClass(rec):S.legmode==="check"?"x-"+xcodeOf(rec):"t-"+rec.type);}
+function legClass(rec){return "leg"+(rec.unsure?" unsure":"")+(rec.brk?" broken":"")+" "+(S.legmode==="live"?liveClass(rec):S.legmode==="check"?"x-"+xcodeOf(rec):"t-"+rec.type);}
 function paintLegs(){                                // only a leg whose look changed gets its class touched
   for(let i=0;i<LEGS.length;i++){const r=LEGS[i], c=legClass(r);if(c!==r.cls){r.cls=c;r.g.setAttribute("class",c);}}
 }
@@ -2059,6 +2094,106 @@ function updateReadout(){
   if(box.textContent!==txt)box.textContent=txt;
   box.classList.toggle("hint",!rec);
   scopePick();
+}
+
+/* ---------- Broken pins ----------
+   The reader can lift a leg, or short it to ground or to +5 V (Break this pin, in the pop-up). The list is S.breaks; breaks.js turns it into faults and
+   a plain-English line, and ti.setFaults() (core.js) makes the running console obey them. Breaks are not saved: a reload mends everything.
+   A video RAM chip has no known U number, so its legs are known to breaks.js as "v0" to "v7" (the bit). If breaks.js is missing, none of this shows. */
+const BK=window.BREAKS&&window.BREAKS.plan&&window.BREAKS.explain?window.BREAKS:null;
+const BRK_BTN={open:"Lift the leg",low:"Short to ground",high:"Short to +5 V"};
+const BRK_ROMS=" Load your ROM zip to see the result on the TV.";
+const BRK_RESTART=" The picture already on the TV can stay. Switch off and on to watch it start up with the fault.";
+const BRK_HEAD="Break this pin";
+const isVr=p=>/^v[0-7]$/.test(p.id);
+const brRefOfLeg=(part,rect)=>{const p=P[part];return isVr(p)?p.id:legRefOf(p,rect);};   // the reference breaks.js knows this chip by, or null
+const brFind=(ref,pin)=>S.breaks.findIndex(b=>b.ref===ref&&String(b.pin)===String(pin));
+const brAt=(ref,pin)=>{const i=brFind(ref,pin);return i<0?null:S.breaks[i];};
+function brApply(){                                  // give the list to the console model, then redraw (the pop-up row, the marks, the toolbar button)
+  const r=BK.plan(S.breaks.map(b=>({kind:b.kind,ref:b.ref,pin:b.pin,mode:b.mode})),WR,window.PINS);
+  ti.setFaults(r.faults);
+  render();
+}
+function brSet(ref,pin,mode,part,rect,name){
+  const i=brFind(ref,pin), b={kind:"pin",ref:ref,pin:+pin,mode:mode,part:part,rect:rect,name:name};
+  if(i<0)S.breaks.push(b);else S.breaks[i]=b;
+  brApply();
+}
+function brMend(ref,pin){const i=brFind(ref,pin);if(i<0)return;S.breaks.splice(i,1);brApply();}
+function brReset(){S.breaks=[];ti.setFaults([]);}     // mend everything without redrawing (Mend everything does that itself)
+function brMarks(){                                  // a red ring and a small cross on each broken leg (the leg keeps its own picked and hover look)
+  if(!S.breaks.length&&!S.brkSeen)return;
+  const on=Object.create(null);S.breaks.forEach(b=>{on[b.ref+"."+b.pin]=true;});
+  S.brkSeen=0;
+  for(let i=0;i<LEGS.length;i++){
+    const r=LEGS[i], ref=isVr(P[r.part])?r.part:r.ref, hit=!!(ref&&on[ref+"."+r.pin]);
+    if(hit)S.brkSeen++;
+    if(hit===!!r.brk)continue;
+    r.brk=hit;
+    if(hit&&!r.mark){
+      r.mark=el("g",{class:"bmark"},r.g);
+      el("circle",{cx:r.x,cy:r.y,r:3.9},r.mark);
+      el("path",{d:"M"+(r.x-2.2)+" "+(r.y-2.2)+"L"+(r.x+2.2)+" "+(r.y+2.2)+"M"+(r.x+2.2)+" "+(r.y-2.2)+"L"+(r.x-2.2)+" "+(r.y+2.2)},r.mark);
+    }
+    if(r.mark)r.mark.setAttribute("class","bmark"+(hit?"":" off"));
+  }
+  paintLegs();
+}
+function updateBroken(){                             // the red toolbar button and its menu follow the list
+  if(!BK)return;
+  brMarks();
+  const n=S.breaks.length, list=$("brklist");
+  $("brkwrap").hidden=!n;
+  $("menu-brk").textContent="Broken pins: "+n;
+  list.textContent="";
+  S.breaks.forEach((b,i)=>{
+    const row=document.createElement("div");row.className="brkitem";
+    const t=document.createElement("span");
+    t.textContent=legChipName(P[b.part],b.rect)+", pin "+b.pin+(b.name?" "+b.name:"")+": "+BK.modeWord(b.mode).toLowerCase();
+    const m=document.createElement("button");m.id="brkmend-"+i;m.textContent="Mend";
+    m.onclick=()=>{
+      brMend(b.ref,b.pin);
+      const nx=$("brkmend-0");
+      if(S.breaks.length&&nx&&nx.focus)nx.focus();else $("board").focus();
+    };
+    row.append(t,m);list.appendChild(row);
+  });
+  if(!n){const m=MENUS.find(x=>x.btn===$("menu-brk"));if(m)closeMenu(m,false);}
+}
+// The row in the pop-up: three buttons, Mend it, and one line saying what the simulation does
+function renderBreak(add,box,p,ref,byNum){
+  box.textContent="";
+  box.hidden=S.pin==null;
+  if(S.pin==null)return;
+  const pin=S.pin, e=byNum[pin], cur=brAt(ref,pin);
+  add("div","pb-head",BRK_HEAD,box);
+  const row=add("div","row",null,box), line=add("div","pb-line",null,box), ex={};   // the line sits under the buttons
+  line.id="brk-line";
+  const say=(x,pre,done)=>{                              // fill the one line under the buttons
+    line.textContent="";
+    line.appendChild(document.createTextNode((pre||"")+x.text));
+    if(x.unsure){line.appendChild(document.createTextNode(" "));add("span","unsure-note","? Not confirmed: this rests on the wiring list.",line);}
+    if(x.modelled&&!ti.romsReady())line.appendChild(document.createTextNode(BRK_ROMS));
+    else if(x.modelled&&done)line.appendChild(document.createTextNode(BRK_RESTART));   // done: this pin is broken now
+  };
+  const idle=()=>{                                   // the line when nothing is being pointed at
+    if(cur){say(ex[cur.mode],BK.modeWord(cur.mode)+". ",true);return;}
+    const bad=BK.MODES.filter(m=>!ex[m].modelled);
+    if(bad.length===3){say(ex.open);return;}
+    line.textContent="Choose one to lift the leg or short it. Hover a button to see what the simulation will do."
+      +(bad.length?" Not worked out: "+bad.map(m=>BRK_BTN[m].toLowerCase()+" ("+ex[m].text.replace(/\.$/,"")+")").join("; ")+".":"");
+  };
+  BK.MODES.forEach(m=>{
+    const x=ex[m]=BK.explain(ref,pin,m,WR,window.PINS);
+    const b=add("button","",BRK_BTN[m],row);b.id="brk-"+m;b.disabled=!x.modelled;
+    b.setAttribute("aria-pressed",cur&&cur.mode===m?"true":"false");
+    if(!x.modelled)b.title=x.text;
+    b.onclick=()=>brSet(ref,pin,m,p.id,S.rect,e?e[1]:"");
+    const show=()=>say(x,BRK_BTN[m]+": "), back=()=>idle();
+    b.addEventListener("mouseenter",show);b.addEventListener("focus",show);b.addEventListener("mouseleave",back);b.addEventListener("blur",back);
+  });
+  if(cur){const b=add("button","",null,row);b.textContent="Mend it";b.id="brk-mend";b.onclick=()=>brMend(ref,pin);}
+  idle();
 }
 
 /* ---------- Pick a leg, open and close the pop-up ---------- */
@@ -2497,13 +2632,14 @@ function render(){
   if(p.pull){const b=add("button",out?"primary":"",out?"Put this chip back":"Pull this chip out");b.id="pullbtn";b.style.marginBottom="10px";b.onclick=()=>{ti.setPresent(p.id,out);render();};}
   const l=add("dl");l.id="livedl";
   info.scrollTop=keepScroll;
-  $("fixall").disabled=!TI99.PARTS.some(pulled)&&RAILS.every(r=>ti.rails[r[0]]);
+  $("fixall").disabled=!TI99.PARTS.some(pulled)&&RAILS.every(r=>ti.rails[r[0]])&&!S.breaks.length;
   drawRails();
   document.querySelectorAll("button.net").forEach(b=>{b.setAttribute("aria-pressed",S.scen==null&&S.nets.has(b.dataset.n)?"true":"false");b.disabled=S.scen!=null;});
   document.querySelectorAll("#scens button").forEach((b,i)=>b.setAttribute("aria-pressed",S.scen===i?"true":"false"));
   const wn=[...S.nets];
   $("wirenote").textContent=S.scen==null&&wn.length?NETS[wn[wn.length-1]].label+": "+NETS[wn[wn.length-1]].note:(S.scen!=null?"A walkthrough is running, so it picks the wires. Close it to choose your own.":"");
   updateWireCount();
+  updateBroken();
   const sb=$("stepbox");sb.textContent="";
   $("walkstrip").hidden=S.scen==null;                 // the strip above the board shows only while a walkthrough runs
   if(S.scen!=null){
@@ -2537,6 +2673,10 @@ function updateStatus(){
     else if(st==="Processor unpowered")why="The processor is missing one of its three supplies.";
     const gone=TI99.PARTS.filter(pulled).map(id=>P[id].title);
     if(gone.length)why+=(why?" ":"")+"Pulled: "+gone.join(", ")+".";
+    if(st==="Held in reset")why="A broken pin is holding the processor in reset.";
+    const short=RAILS.filter(r=>ti.railShort[r[0]]).map(r=>r[1]);
+    if(short.length)why+=(why?" ":"")+"Shorted by a broken pin: "+short.join(", ")+". Chips that need it are treated as dead.";
+    if(S.breaks.length&&!short.length&&st!=="Held in reset")why+=(why?" ":"")+"Broken pins: "+S.breaks.length+".";
     const off=RAILS.filter(r=>!ti.rails[r[0]]).map(r=>r[1]);
     if(off.length)why+=(why?" ":"")+"Supply off: "+off.join(", ")+". Chips that need it are treated as dead.";
   }
@@ -3144,6 +3284,7 @@ function wireMenu(btnId,panelId){
 }
 function wireMenus(){
   wireMenu("menu-walk","panel-walk");wireMenu("menu-wires","panel-wires");wireMenu("menu-photo","panel-photo");wireMenu("menu-key","panel-key");
+  if(BK){wireMenu("menu-brk","panel-brk");$("brk-all").onclick=()=>{S.breaks=[];brApply();$("board").focus();};}
   const outside=e=>{MENUS.forEach(m=>{if(menuIsOpen(m)&&!insideNode(m.panel,e.target)&&!insideNode(m.btn,e.target))closeMenu(m,false);});};
   document.addEventListener("pointerdown",outside);
   document.addEventListener("click",outside);
@@ -3739,7 +3880,7 @@ function build(){
   $("prev").onclick=()=>{if(S.step>0){S.step--;render();stepFocus();}};
   $("next").onclick=()=>{if(S.scen!=null&&S.step<SCENS[S.scen].steps.length-1){S.step++;render();stepFocus();}};
   $("stop").onclick=()=>{S.scen=null;render();const m=$("menu-walk");if(m&&m.focus)m.focus();};   // the strip goes, so focus goes back to the Walkthroughs button
-  $("fixall").onclick=()=>{TI99.PARTS.forEach(id=>ti.setPresent(id,true));["p5","p12","m5"].forEach(k=>ti.setRail(k,true));render();};
+  $("fixall").onclick=()=>{TI99.PARTS.forEach(id=>ti.setPresent(id,true));["p5","p12","m5"].forEach(k=>ti.setRail(k,true));brReset();render();};
   $("power").onclick=()=>setPower(!ti.powered);
   $("speed").onchange=e=>{speed=parseFloat(e.target.value)||1;};
   $("sound").onclick=toggleSound;

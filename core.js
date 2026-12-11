@@ -40,7 +40,10 @@ function TI99() {
   this.ram = new Uint8Array(256);
   this.vram = new Uint8Array(0x4000);
   this.sock = {}; this.P = {}; PARTS.forEach(p => { this.sock[p] = true; this.P[p] = true; });   // sock: chip is in its socket. P: chip is fitted AND powered.
-  this.rails = { p5: true, p12: true, m5: true };
+  this.rails = { p5: true, p12: true, m5: true };          // the supply switches the reader sets (broken pins never change these)
+  this.railShort = { p5: false, p12: false, m5: false };   // a supply shorted by a broken pin, see setFaults
+  this.eff = { p5: true, p12: true, m5: true };            // what each supply really is: switched on and not shorted
+  this.faults = []; this.fm = null; this.dead = {};        // broken pins: the list, its precomputed masks (null when there are none), and chips killed by them
   this.act = {}; this.clearAct();
   this.pinClear();                         // pin-activity accumulators (see pinStates)
   this.tr = false; this.trS = null; this.trN = 0; this.trEnd = 0; this.trSt = [];   // signal history, see "Signal history" below
@@ -79,36 +82,107 @@ T.reset = function () {                    // the processor fetches its start ad
 };
 T.setPresent = function (id, on) { this.sock[id] = on; this.refresh(); };
 T.setRail = function (name, on) { this.rails[name] = on; this.refresh(); };
-T.refresh = function () {                   // a chip works only if it is fitted and every supply it needs is there
-  const ran = this.cpuRuns(), r = this.rails;
-  PARTS.forEach(id => { const n = NEED[id] || []; this.P[id] = this.sock[id] && r.p5 && n.every(k => r[k]); });
+T.refresh = function (ran0) {               // ran0: whether the processor was running before the change that made this call (default: now). A chip works only if it is fitted, not killed by a broken pin, and every supply it needs is there and not shorted
+  const ran = ran0 === undefined ? this.cpuRuns() : ran0, r = this.rails, s = this.railShort, e = this.eff, d = this.dead;
+  e.p5 = r.p5 && !s.p5; e.p12 = r.p12 && !s.p12; e.m5 = r.m5 && !s.m5;
+  PARTS.forEach(id => { const n = NEED[id] || []; this.P[id] = this.sock[id] && !d[id] && e.p5 && n.every(k => e[k]); });
   if (!ran && this.cpuRuns()) this.reset();
 };
-T.cpuRuns = function () { return this.powered && this.P.cpu && this.P.clk && this.P.x12; };
-T.videoClock = function () { return this.P.vdp && this.P.x10; };   // the video chip also clocks GROMs and sound
+T.cpuRuns = function () { return this.powered && this.P.cpu && this.P.clk && this.P.x12 && !(this.fm && this.fm.stop); };
+T.clockOk = function () { return this.powered && this.P.clk && this.P.x12 && !(this.fm && this.fm.stop === "clock"); };   // the clock chip itself is ticking
+T.videoClock = function () { return this.P.vdp && this.P.x10 && !(this.fm && this.fm.vclock); };   // the video chip also clocks GROMs and sound
+
+/* ---------- Broken pins ----------
+   setFaults(list) replaces the whole list of broken pins ([] clears it). A break is physical, so powerOn() and reset() keep it; only setFaults changes it.
+   ti.faults reads the list back. The page makes the list with breaks.js; each fault is a small record, bits counted from 0 at the least significant end:
+     {t:"dead", part}               that chip (a name from PARTS) does not work, as if it had no power
+     {t:"rail", rail}               supply p5, p12 or m5 is shorted: off for the whole console. ti.rails keeps the reader's switches, ti.railShort says shorted.
+     {t:"data", bit, mode}          the data wire for that word bit is stuck, mode "H" or "L", for every chip and for the processor
+     {t:"dataOpen", bit, part}      only part (cpu, romh, roml, ram or vdp) is cut off from that data wire. The processor reads 1 on that bit and what it
+                                    writes floats (treated as 1). A chip reads 1 on that bit and stores or sees 1 there.
+     {t:"addr", bit, mode}          the address wire for that byte-address bit (1 to 15) is stuck "H" or "L" for everyone
+     {t:"addrOpen", bit, part}      only part (romh, roml, ram or vdp) sees that address bit as 1
+     {t:"stop", why}                the processor does not run: why is "clock" (no clock at the source), "phi" (clock does not reach it) or "reset"
+     {t:"int", mode}                the processor's interrupt input is "none" (never asked) or "always" asked
+     {t:"vint", mode}               the video chip's interrupt output is "none" or "always"
+     {t:"nomem"}                    no memory is ever switched on: reads float high, writes are lost
+     {t:"nowrite"}                  no write ever happens
+     {t:"vclock"}                   the video chip has no clock (as if its crystal were pulled)
+     {t:"vram", bit, what}          video RAM bit 0 to 7: what is "inOpen" (writes store 1), "outOpen" (reads give 1), "stuck0", "stuck1" (reads), "dead" (reads 1, writes lost)
+                                    or "nowrite"
+   The masks are worked out here once, so while there are no faults the bus routines only test one field (this.fm) and run as they always did. */
+T.setFaults = function (list) {
+  const L = Array.isArray(list) ? list.filter(f => f && typeof f.t === "string").map(f => Object.assign({}, f)) : [];
+  const ok = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi, ran = this.cpuRuns();
+  this.faults = L; this.dead = {}; this.railShort = { p5: false, p12: false, m5: false };
+  if (!L.length) this.fm = null;
+  else {
+    const f = this.fm = { aAnd: 0xFFFF, aOr: 0, dAnd: 0xFFFF, dOr: 0, dCpu: 0, dOpen: { romh: 0, roml: 0, ram: 0, vdp: 0 }, aOpen: { romh: 0, roml: 0, ram: 0, vdp: 0 },
+      stop: null, int: null, vint: null, nomem: false, nowrite: false, vclock: false, vrAnd: 0xFF, vrOr: 0, vwMask: 0xFF, vwOne: 0 };
+    L.forEach(x => {
+      const b = 1 << x.bit;
+      switch (x.t) {
+        case "dead": if (PARTS.indexOf(x.part) >= 0) this.dead[x.part] = true; break;
+        case "rail": if (x.rail in this.railShort) this.railShort[x.rail] = true; break;
+        case "data": if (ok(x.bit, 0, 15)) { if (x.mode === "H") f.dOr |= b; else if (x.mode === "L") f.dAnd &= ~b; } break;
+        case "dataOpen": if (ok(x.bit, 0, 15)) { if (x.part === "cpu") f.dCpu |= b; else if (x.part in f.dOpen) f.dOpen[x.part] |= b; } break;
+        case "addr": if (ok(x.bit, 1, 15)) { if (x.mode === "H") f.aOr |= b; else if (x.mode === "L") f.aAnd &= ~b; } break;
+        case "addrOpen": if (ok(x.bit, 1, 15) && x.part in f.aOpen) f.aOpen[x.part] |= b; break;
+        case "stop": f.stop = f.stop === "clock" ? "clock" : (x.why || "clock"); break;
+        case "int": if (x.mode === "none" || x.mode === "always") f.int = x.mode; break;
+        case "vint": if (x.mode === "none" || x.mode === "always") f.vint = x.mode; break;
+        case "nomem": f.nomem = true; break;
+        case "nowrite": f.nowrite = true; break;
+        case "vclock": f.vclock = true; break;
+        case "vram": if (ok(x.bit, 0, 7)) {
+          if (x.what === "inOpen") f.vwOne |= b; else if (x.what === "outOpen" || x.what === "stuck1") f.vrOr |= b; else if (x.what === "stuck0") f.vrAnd &= ~b;
+          else if (x.what === "dead") { f.vrOr |= b; f.vwMask &= ~b; } else if (x.what === "nowrite") f.vwMask &= ~b;
+        } break;
+      }
+    });
+    f.aAnd &= 0xFFFE;
+  }
+  this.refresh(ran);                         // a processor that was held and is let go starts again with a reset, as it does when a chip is put back
+};
+// What the wires carry. fa: the address after any stuck address wire. fr: a word read, after any stuck data wire. fw: a word written, as the wire carries it.
+T.fa = function (a, f) { return ((a & f.aAnd) | f.aOr) & 0xFFFE; };
+T.fr = function (v, f) { return (v & f.dAnd) | f.dOr; };
+T.fw = function (v, f) { return ((v | f.dCpu) & f.dAnd) | f.dOr; };
 
 /* ---------- Memory bus ---------- */
 T.rw = function (a) {                       // read a 16-bit word (records what the processor's pins saw, then does the read)
-  a &= 0xFFFE; const v = this.rw0(a);
+  a &= 0xFFFE; const f = this.fm; if (f) a = this.fa(a, f);       // with broken pins: the address as the wires carry it
+  let v = this.rw0(a);
+  if (f) { v = this.fr(v, f); this.pAH |= a; this.pAL |= ~a; this.pDH |= v; this.pDL |= ~v; this.pNR++; return v | f.dCpu; }   // the pins record the wire; a lifted processor leg reads 1
   this.pAH |= a; this.pAL |= ~a; this.pDH |= v; this.pDL |= ~v; this.pNR++;
   return v;
 };
 T.rw0 = function (a) {
   this.cyc += 2;
+  const f = this.fm;
+  if (f && f.nomem) return 0xFFFF;           // the memory strobe never comes: nothing is selected
   if (!this.P.dec) return 0xFFFF;           // no decoder: nothing is ever selected, lines float high
   this.act.dec++;
   const blk = a >> 13;
   if (blk === 0) {
     this.act.romh++; this.act.roml++;
+    if (f) return (((this.P.romh ? this.rom[(a | f.aOpen.romh) & 0x1FFE] | (f.dOpen.romh >> 8) : 0xFF) & 0xFF) << 8) | ((this.P.roml ? this.rom[((a | f.aOpen.roml) & 0x1FFE) + 1] | f.dOpen.roml : 0xFF) & 0xFF);
     return ((this.P.romh ? this.rom[a] : 0xFF) << 8) | (this.P.roml ? this.rom[a + 1] : 0xFF);
   }
   if (blk === 4) {
     const slot = (a >> 10) & 7;
-    if (slot === 0) { this.act.ram++; if (!this.P.ram) return 0xFFFF; const i = a & 0xFE; return (this.ram[i] << 8) | this.ram[i + 1]; }
+    if (slot === 0) {
+      this.act.ram++; if (!this.P.ram) return 0xFFFF;
+      if (f) { const i = (a | f.aOpen.ram) & 0xFE; return ((this.ram[i] << 8) | this.ram[i + 1] | f.dOpen.ram) & 0xFFFF; }
+      const i = a & 0xFE; return (this.ram[i] << 8) | this.ram[i + 1];
+    }
     this.cyc += 4;
     if (!this.P.mux) return 0xFFFF;
     this.act.mux++;
-    if (slot === 2) return (((a & 2) ? this.vdpStatus() : this.vdpRead()) << 8) | 0xFF;
+    if (slot === 2) {
+      if (f) return ((((a | f.aOpen.vdp) & 2) ? this.vdpStatus() : this.vdpRead()) << 8 | 0xFF | f.dOpen.vdp) & 0xFFFF;   // the video chip may be cut off from a data wire or from address wire A14
+      return (((a & 2) ? this.vdpStatus() : this.vdpRead()) << 8) | 0xFF;
+    }
     if (slot === 6) return (((a & 2) ? this.gromReadAddr() : this.gromRead()) << 8) | 0xFF;
     return 0xFFFF;
   }
@@ -118,18 +192,24 @@ T.rw0 = function (a) {
 };
 T.ww = function (a, v) {                    // write a 16-bit word
   a &= 0xFFFE; v &= 0xFFFF; this.cyc += 2;
+  const f = this.fm; if (f) { a = this.fa(a, f); v = this.fw(v, f); }   // with broken pins: address and data as the wires carry them
   this.pAH |= a; this.pAL |= ~a; this.pDH |= v; this.pDL |= ~v; this.pNW++;
+  if (f && (f.nomem || f.nowrite)) return;
   if (!this.P.dec) return;
   this.act.dec++;
   if ((a >> 13) !== 4) return;
   const slot = (a >> 10) & 7;
-  if (slot === 0) { this.act.ram++; if (this.P.ram) { const i = a & 0xFE; this.ram[i] = v >> 8; this.ram[i + 1] = v & 0xFF; } return; }
+  if (slot === 0) {
+    this.act.ram++;
+    if (this.P.ram) { const i = f ? (a | f.aOpen.ram) & 0xFE : a & 0xFE, w = f ? v | f.dOpen.ram : v; this.ram[i] = w >> 8; this.ram[i + 1] = w & 0xFF; }
+    return;
+  }
   this.cyc += 4;
   if (!this.P.mux) return;
   this.act.mux++;
   const b = v >> 8;                         // 8-bit chips sit on the top half of the word
   if (slot === 1) this.sndWrite(b);
-  else if (slot === 3) { if (a & 2) this.vdpCtl(b); else this.vdpWrite(b); }
+  else if (slot === 3) { const m = f ? a | f.aOpen.vdp : a, vb = f ? b | (f.dOpen.vdp >> 8) : b; if (m & 2) this.vdpCtl(vb); else this.vdpWrite(vb); }
   else if (slot === 7) { if (a & 2) this.gromWriteAddr(b); }
 };
 
@@ -137,10 +217,12 @@ T.ww = function (a, v) {                    // write a 16-bit word
 T.vr = function (a) {                       // read video RAM. A missing chip leaves its bit floating high.
   let v = this.vram[a & 0x3FFF];
   for (let i = 0; i < 8; i++) if (!this.P["v" + i]) v |= 1 << i;
+  const f = this.fm; if (f) v = (v & f.vrAnd) | f.vrOr;     // broken video RAM legs: bits that read as 1 or 0 whatever is stored
   return v;
 };
 T.vw = function (a, b) {                    // a missing chip cannot store its bit
   let m = 0; for (let i = 0; i < 8; i++) if (this.P["v" + i]) { m |= 1 << i; this.act["v" + i]++; }
+  const f = this.fm; if (f) { m &= f.vwMask; b |= f.vwOne; }   // broken video RAM legs: bits never written, or always written as 1
   a &= 0x3FFF; this.vram[a] = (this.vram[a] & ~m) | (b & m);
 };
 T.vdpCtl = function (b) {
@@ -153,7 +235,10 @@ T.vdpCtl = function (b) {
 T.vdpWrite = function (b) { this.act.vdp++; if (!this.videoClock()) return; this.vw(this.vaddr, b); this.vbuf = b; this.vaddr = (this.vaddr + 1) & 0x3FFF; this.vlatch = 0; };
 T.vdpRead = function () { this.act.vdp++; if (!this.videoClock()) return 0xFF; const v = this.vbuf; this.vbuf = this.vr(this.vaddr); this.vaddr = (this.vaddr + 1) & 0x3FFF; this.vlatch = 0; return v; };
 T.vdpStatus = function () { this.act.vdp++; if (!this.videoClock()) return 0xFF; const v = this.vstat; this.vstat &= 0x1F; this.vlatch = 0; return v; };
-T.vdpInt = function () { return this.videoClock() && (this.vstat & 0x80) && (this.vreg[1] & 0x20); };
+T.vdpInt = function () {
+  const f = this.fm; if (f && f.vint) return f.vint === "always";    // a broken interrupt leg: never, or always, whatever the chip does
+  return this.videoClock() && (this.vstat & 0x80) && (this.vreg[1] & 0x20);
+};
 
 /* Draw the picture into a 320x240 array of pixels. Returns false if there is no video signal. */
 T.render = function (px) {
@@ -274,7 +359,10 @@ T.cruW = function (bit, v) {
   else if (bit <= 15) { if (!this.ctl) this.intMask[bit] = v; }
   else this.cruOut[bit] = v;
 };
-T.intReq = function () { return this.P.s9901 && this.intMask[2] && this.vdpInt(); };
+T.intReq = function () {
+  const f = this.fm; if (f && f.int) return f.int === "always";       // a broken interrupt leg on the processor: never, or always asked
+  return this.P.s9901 && this.intMask[2] && this.vdpInt();
+};
 
 /* ---------- Processor (TMS9900) ---------- */
 T.rr = function (n) { return this.rw(this.WP + 2 * n); };
@@ -466,7 +554,7 @@ T.step = function () {
     if (!this.videoClock()) { this.cyc += 20; return; }
     this.hung = null;                        // the clock is back, carry on
   }
-  const irq = this.intReq(); if (this.P.s9901) this.pIrq |= irq ? 1 : 2;
+  const irq = this.intReq(); if (this.P.s9901 || (this.fm && this.fm.int)) this.pIrq |= irq ? 1 : 2;
   if (this.tr && (irq ? 1 : 0) !== this.trQ) { this.trQ = irq ? 1 : 0; this.trInt(); }   // history: the interrupt line as sampled changed
   if (irq && (this.ST & 15) >= 1) this.interrupt(1);
   if (this.idle) { this.cyc += 12; return; }
@@ -526,12 +614,13 @@ T.pinStates = function () {
   const m = pinMap(P); this.pinMissing = m.missing;
   const cpu = {}, clk = {}, out = { cpu, clk }, unsure = [];
   const put = (o, pin, v) => { if (pin && v) o[pin] = v; };
-  const clockOn = this.powered && this.P.clk && this.P.x12;        // clock chip fitted, powered, crystal fitted
+  const clockOn = this.clockOk();                                  // clock chip fitted, powered, crystal fitted (and no broken crystal leg)
+  const reach = clockOn && !(this.fm && this.fm.stop === "phi");   // and the four clock wires reach the processor
   if (clockOn) m.ph.forEach(p => { put(clk, p[1], "P"); if (p[1] && m.unc.clk[p[1]]) unsure.push(p[1]); });
   const outPins = m.A.concat([m.sig["MEMEN*"], m.sig["WE*"], m.sig["DBIN"], m.sig["IAQ"], m.sig["CRUCLK"], m.sig["CRUOUT"]]);
   if (!this.sock.cpu) outPins.forEach(p => put(cpu, p, "Z"));      // processor pulled: nothing drives its outputs (inputs and the shared data bus are not reported)
   else {
-    if (clockOn) m.ph.forEach(p => put(cpu, p[0], "P"));
+    if (reach) m.ph.forEach(p => put(cpu, p[0], "P"));
     if (this.cpuRuns()) {
       // Processor cycles for CRU put a CRU bit number on the address lines, which this model does not follow: so only "P" is certain then.
       const steady = nCW + nCR === 0;
@@ -587,15 +676,16 @@ T.traceOn = function (on) {
 };
 /* The recording versions. Each does exactly what the ordinary routine does (the pin accumulators behind pinStates() are fed by the same lines), then notes the access. */
 T.rwT = function (a) {
-  a &= 0xFFFE; const t0 = this.cyc, v = this.rw0(a);
+  a &= 0xFFFE; const f = this.fm; if (f) a = this.fa(a, f);                      // broken pins: the same address and data changes as in rw, so the history shows what is on the wires
+  const t0 = this.cyc; let v = this.rw0(a); if (f) v = this.fr(v, f);
   this.pAH |= a; this.pAL |= ~a; this.pDH |= v; this.pDL |= ~v; this.pNR++;      // the same line as in rw
   this.trMem(this.trF ? K_FETCH : K_MR, t0, a, v); this.trF = 0;                // an instruction fetch is also a memory read: recorded once, flagged
-  return v;
+  return f ? v | f.dCpu : v;
 };
 T.wwT = function (a, v) {
   a &= 0xFFFE; v &= 0xFFFF; const t0 = this.cyc;
   try { T.ww.call(this, a, v); }                                                 // the ordinary write, which feeds the pin accumulators
-  finally { this.trMem(K_MW, t0, a, v); }                                        // (noted even if a chip then holds the processor)
+  finally { const f = this.fm; if (f) { a = this.fa(a, f); v = this.fw(v, f); } this.trMem(K_MW, t0, a, v); }   // (with broken pins, the wire's values: the same changes, which are safe to apply twice)                                        // (noted even if a chip then holds the processor)
 };
 T.cruRT = function (bit) { const v = T.cruR.call(this, bit); this.trCru(K_CRUR, bit, v); return v; };
 T.cruWT = function (bit, v) { this.trCru(K_CRUW, bit, v); T.cruW.call(this, bit, v); };
@@ -618,7 +708,7 @@ T.trCru = function (k, bit, v) {
 };
 T.trState = function () {                                  // clock chip working (bit 0) and processor in its socket (bit 1), noted when either changes
   if (this.trQ >= 0) this.trInt();                         // (and whether the 9901 is still there)
-  const b = (this.powered && this.P.clk && this.P.x12 ? 1 : 0) | (this.sock.cpu ? 2 : 0);
+  const b = (this.clockOk() ? 1 : 0) | (this.sock.cpu ? 2 : 0);
   if (b !== this.trStNow) { this.trStNow = b; this.trSt.push(this.cyc, b); if (this.trSt.length > 8192) this.trSt.splice(0, 2); }
 };
 T.traceRange = function () {                                // oldest and newest times (in cycles) the history covers
@@ -816,10 +906,11 @@ TI99.waveStats = function (w) {
 /* ---------- Helpers for the page ---------- */
 T.state = function () {
   if (!this.powered) return "Off";
-  if (!this.rails.p5) return "No +5 V";
+  if (!this.eff.p5) return "No +5 V";
   if (!this.sock.cpu) return "No processor";
   if (!this.P.cpu) return "Processor unpowered";
-  if (!this.P.clk || !this.P.x12) return "No clock";
+  if (!this.P.clk || !this.P.x12 || (this.fm && (this.fm.stop === "clock" || this.fm.stop === "phi"))) return "No clock";
+  if (this.fm && this.fm.stop === "reset") return "Held in reset";
   if (this.hung) return "Stuck waiting";
   return "Running";
 };

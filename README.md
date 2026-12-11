@@ -15,6 +15,7 @@ The board is a UK (PAL) console, board number 1039026-5, drawn from photos of th
 - **Click any chip** to see what it does in plain English, its pinout, its power pins and where to probe it.
 - **A real console runs inside the page.** A TMS9900 emulator boots the console's own ROMs to the title screen and into TI BASIC. Chips glow when the processor uses them.
 - **Pull a chip or switch off a supply** and see what the TV does. The result is worked out, not scripted.
+- **Break a chip pin.** Lift a leg, or short it to ground or to +5 V, and switch on to see what the fault does (for example, a lifted video RAM leg garbles every letter). Pins the simulation cannot work out yet say so.
 - **Every leg is drawn in its real place.** Pick a leg to see what it is joined to, with lines across the board to the other end.
 - **Scope view.** Pick a processor or clock pin and see its signal over time, like a two-channel oscilloscope.
 - **"What's inside"** drawings of the small 74LS logic chips, with a "Try it" switch to flip inputs and watch the outputs.
@@ -60,7 +61,7 @@ Please read this before using it on a real board.
 
 - Anything not checked against a source is marked with a **?** and listed in the "To confirm" checklist on the page.
 - **The wiring list is not confirmed.** It comes from a schematic redraw whose author warns it has errors, and that drawing is of the US console. It has been compared pin by pin with TI's own schematic (907 pins: 839 agree, 12 differ, 24 could not be read, 32 are not drawn by TI), and the page shows the result on every pin. Two drawings agreeing is still not the same as a meter reading on a board.
-- The emulator works at the level of whole chips, not single pins. Timing is approximate. The scope draws perfect square edges and plain high and low levels.
+- The emulator works at the level of whole chips. Breaking a pin works on the data and address lines, supplies, clocks, a few control lines and the video RAM; other pins are not worked out yet. Timing is approximate. The scope draws perfect square edges and plain high and low levels.
 - Board revisions differ. Your board may not match this one.
 
 ## Files
@@ -73,6 +74,7 @@ Please read this before using it on a real board.
 | `nets.js` | The wiring list, built from Rob Krenicki's KiCad redraw by `tools/kicad-netlist.js`. Do not edit by hand. |
 | `crosscheck.js` | The wiring list compared with TI's own schematic, built from `docs/crosscheck/` by `tools/build-crosscheck.js`. Do not edit by hand. |
 | `sams.js` | What the SAMS Computerfacts manual prints for a working console (logic-probe reading, voltage, scope picture notes) for each chip pin, as text only. Built from `docs/sams/` by `tools/build-sams.js`. Do not edit by hand. |
+| `breaks.js` | Break a chip pin: turns a broken leg into faults for `core.js`, using the wiring list, plus a plain-English line saying what it does |
 | `board-top.jpg`, `board-bottom.jpg` | The board photos, straightened to line up with the drawing |
 | `tests/` | The checks. Run `node tests/run-all.js`. |
 | `tools/` | The scripts that build the wiring list and the cross-check, and the photo line-up data |
