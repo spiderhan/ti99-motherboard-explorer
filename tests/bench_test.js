@@ -45,7 +45,7 @@ const html_=fs_html;
 t(/<button id="benchbtn"[^>]*>Bench<\/button>/.test(html_),"there is a Bench button");
 t(html_.indexOf('id="benchbtn"')>html_.indexOf('id="zoombar"')&&html_.indexOf('id="benchbtn"')<html_.indexOf('id="menubar"'),"the Bench button sits at the end of the everyday controls, before the menus");
 t(!body.classList.contains("bench")&&BENCH.on===false,"the page starts in the normal layout (bench mode is never remembered)");
-t(["benchbar","benchzoomout","benchzoomin","benchfit","benchlive","benchsmaller","benchbigger","benchexit","benchzoom","benchtext"].every(id=>$e(id)&&$e(id).id===id),"the floating toolbar has all its buttons");
+t(["benchbar","benchzoomout","benchzoomin","benchfit","benchlive","benchflip","benchsmaller","benchbigger","benchexit","benchzoom","benchtext"].every(id=>$e(id)&&$e(id).id===id),"the floating toolbar has all its buttons");
 t($e("benchbar").parent===$e("boardarea"),"the floating toolbar is built inside the board area");
 t(!/innerHTML/.test(SRC.slice(SRC.indexOf("Bench mode ----------"),SRC.indexOf("Render the parts that change on a click"))),"the bench code never uses innerHTML");
 
@@ -185,6 +185,37 @@ S.open=false;applyPanel();
   fitBoard();g.fire("dblclick");t(V.w===VB.w,"a double-click does nothing in the normal page");
   key("b");g.fire("dblclick");t(V.w<VB.w,"in bench mode a double-click zooms to the chip -> view width "+Math.round(V.w));
   key("Escape");
+}
+// ---- 11b. Flip (underside) in bench mode: the button and the F key
+{
+  setUnder(false);
+  t($e("benchflip")&&$e("benchflip").parent===$e("benchbar")&&$e("benchflip").textContent==="Flip"&&/F key/.test($e("benchflip").title||$e("benchflip").attrs.title||""),"the bench toolbar has a Flip button with a title that mentions the F key");
+  t(html_.indexOf("benchlive")>0&&SRC.indexOf('btn("benchflip"')>SRC.indexOf('btn("benchlive"')&&SRC.indexOf('btn("benchflip"')<SRC.indexOf('btn("benchsmaller"'),"Flip sits next to Live");
+  t($e("benchflip").attrs["aria-pressed"]==="false","Flip starts off");
+  key("b");S.sel="cpu";S.chosen=true;zoomToPart("cpu");S.open=true;applyPanel();
+  const v0=[V.x,V.y,V.w];const same=()=>V.x===v0[0]&&V.y===v0[1]&&V.w===v0[2];
+  $e("benchflip").fire("click");
+  t(S.under===true&&$e("benchflip").attrs["aria-pressed"]==="true"&&$e("sideunder").attrs["aria-pressed"]==="true"&&$e("sidetop").attrs["aria-pressed"]==="false","the Flip button shows the underside and the normal buttons agree");
+  t(same(),"flipping in bench mode keeps the same zoom and spot (V unchanged)");
+  t(BENCH.on&&body.classList.contains("bench")&&S.open===true,"bench layout and the pop-up are still there after flipping");
+  $e("benchflip").fire("click");
+  t(S.under===false&&$e("benchflip").attrs["aria-pressed"]==="false"&&$e("sidetop").attrs["aria-pressed"]==="true"&&same()&&S.open===true,"flipping back: top side, button off, same view, pop-up still open");
+  const e=key("f");
+  t(S.under===true&&e.prevented===true&&$e("benchflip").attrs["aria-pressed"]==="true"&&same()&&S.open===true,"F in bench mode flips to the underside, view unchanged");
+  key("F");t(S.under===false&&$e("benchflip").attrs["aria-pressed"]==="false"&&same(),"F (capital) flips back");
+  // the normal side buttons keep the bench button in step
+  $e("sideunder").fire("click");t($e("benchflip").attrs["aria-pressed"]==="true","the normal Underside button updates the bench Flip button");
+  $e("sidetop").fire("click");t($e("benchflip").attrs["aria-pressed"]==="false","the normal Top side button updates it back");
+  // same guards as B
+  key("f",{ctrlKey:true});key("f",{metaKey:true});key("f",{altKey:true});key("f",{repeat:true});t(S.under===false,"F with Ctrl, Command or Alt, or held down, does nothing");
+  key("f",{target:Object.assign(new El("input"),{tagName:"INPUT"})});key("f",{target:Object.assign(new El("textarea"),{tagName:"TEXTAREA"})});key("f",{target:Object.assign(new El("select"),{tagName:"SELECT"})});t(S.under===false,"F typed into an input, text area or drop-down does nothing");
+  key("f",{target:$e("tvbox")});t(S.under===false,"F with the TV box focused does nothing");
+  S.open=false;applyPanel();
+  key("Escape");
+  // and in the normal page
+  fitBoard();const v1=[V.x,V.y,V.w];key("f");
+  t(!BENCH.on&&S.under===true&&V.x===v1[0]&&V.y===v1[1]&&V.w===v1[2]&&$e("sideunder").attrs["aria-pressed"]==="true","F also flips in the normal page, view unchanged");
+  key("f");t(S.under===false,"and flips back");
 }
 // ---- 12. the page is not left broken
 {
