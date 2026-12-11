@@ -1,0 +1,2831 @@
+{
+ "source": "/tmp/claude-0/sams/sams.pdf (SAMS ComputerFacts CC2 TI-99/4A main board), PDF pages 10-16; pages 10 and 16 hold no voltages or waveforms",
+ "conditions": "Supply voltage maintained as shown at input. Voltages measured with digital meter. Voltages and Waveforms taken with computer in Power Up mode (Main title screen displayed) unless otherwise noted. Waveforms taken with triggered scope and Sweep/Time switch in Calibrate position, scope input set for DC coupling on \"O\" reference voltage waveforms. Switch to AC input to view waveforms after DC reference is measured when necessary. Each waveform is 9 cm width with DC reference voltage given at the bottom line of each waveform. Time in µsec. per cm, given with p-p reading at the end of each waveform. (source: PDF page 23 notes text layer; OCR read 'Time in /<sec.' = microsec per cm.) Page 14 on-sheet note: 'NOTE: U100 PINS 3 THRU 11 AND PINS 25 THRU 32 AND U102 THRU U109 VOLTAGES TAKEN WITH COMPUTER IN BASIC MODE.' Page 26 text: address lines pins 22 and 23 of U600 have no signal in Power Up mode.",
+ "volts": [
+  {
+   "chip": "U300",
+   "pin": "12",
+   "v": "3.97V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "13",
+   "v": "4.09V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "14",
+   "v": "3.98V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "15",
+   "v": "3.98V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "37",
+   "v": ".02V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "34",
+   "v": "5.15V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "32",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "6",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "7",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "9",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "33",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "8",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "31",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "20",
+   "v": "5.16V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "36",
+   "v": "1.92V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "35",
+   "v": "2.60V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "25",
+   "v": "1.60V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "24",
+   "v": "2.37V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "1",
+   "v": "4.31V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "4",
+   "v": "2.19V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "3",
+   "v": ".15V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "17",
+   "v": "5.14V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "18",
+   "v": "3.88V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "10",
+   "v": "3.58V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "5",
+   "v": ".80V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "11",
+   "v": "4.04V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "2",
+   "v": ".65V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "26",
+   "v": ".71V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "21",
+   "v": ".48V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "22",
+   "v": ".48V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "38",
+   "v": ".04V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "28",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "29",
+   "v": "5.13V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "39",
+   "v": "3.34V",
+   "page": 11
+  },
+  {
+   "chip": "U300",
+   "pin": "30",
+   "v": "-.62V",
+   "page": 11,
+   "note": "printed with a leading long dash (minus) before .62V"
+  },
+  {
+   "chip": "U401",
+   "pin": "3",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U401",
+   "pin": "6",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U402",
+   "pin": "3",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U402",
+   "pin": "6",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U400",
+   "pin": "6",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U400",
+   "pin": "7",
+   "v": "0V",
+   "page": 11
+  },
+  {
+   "chip": "U400",
+   "pin": "3",
+   "v": "-.18V",
+   "page": 11,
+   "note": "printed with a leading long dash (minus)"
+  },
+  {
+   "chip": "U400",
+   "pin": "1",
+   "v": "-3.40V",
+   "page": 11,
+   "note": "printed with a leading long dash (minus)"
+  },
+  {
+   "chip": "U302",
+   "pin": "6",
+   "v": "4.88V",
+   "page": 11
+  },
+  {
+   "chip": "U302",
+   "pin": "10",
+   "v": "4.87V",
+   "page": 11
+  },
+  {
+   "chip": "U302",
+   "pin": "11",
+   "v": "4.88V",
+   "page": 11
+  },
+  {
+   "chip": "U302",
+   "pin": "12",
+   "v": "4.87V",
+   "page": 11
+  },
+  {
+   "chip": "U302",
+   "pin": "7",
+   "v": "4.88V",
+   "page": 11
+  },
+  {
+   "chip": "U302",
+   "pin": "9",
+   "v": "1.60V",
+   "page": 11
+  },
+  {
+   "chip": "U600",
+   "pin": "8",
+   "v": "2.27V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "9",
+   "v": "2.28V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "28",
+   "v": "2.18V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "25",
+   "v": "2.31V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "27",
+   "v": "11.84V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "6",
+   "v": "4.31V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "32",
+   "v": "4.04V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "4",
+   "v": "5.14V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "31",
+   "v": "2.19V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "62",
+   "v": "4.05V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "64",
+   "v": "5.14V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "30",
+   "v": ".65V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U600",
+   "pin": "3",
+   "v": ".53V",
+   "page": 11,
+   "alsoOnPages": [
+    12
+   ]
+  },
+  {
+   "chip": "U601",
+   "pin": "17",
+   "v": "5.12V",
+   "page": 11
+  },
+  {
+   "chip": "U601",
+   "pin": "20",
+   "v": "5.12V",
+   "page": 11
+  },
+  {
+   "chip": "U600",
+   "pin": "57",
+   "v": "0V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "58",
+   "v": "0V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "2",
+   "v": "5.14V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "41",
+   "v": "1.20V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "42",
+   "v": "1.02V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "44",
+   "v": "1.18V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "45",
+   "v": "1.13V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "46",
+   "v": "1.24V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "47",
+   "v": "1.61V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "48",
+   "v": "1.84V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "49",
+   "v": "1.32V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "50",
+   "v": "1.28V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "51",
+   "v": "1.57V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "52",
+   "v": "1.30V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "53",
+   "v": "1.31V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "54",
+   "v": "1.72V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "55",
+   "v": "1.49V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "56",
+   "v": "1.32V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "24",
+   "v": "2.79V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "23",
+   "v": ".02V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "22",
+   "v": ".02V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "21",
+   "v": ".52V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "18",
+   "v": "3.54V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "17",
+   "v": "3.32V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "16",
+   "v": "2.74V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "15",
+   "v": "3.49V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "14",
+   "v": "3.34V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "13",
+   "v": "1.92V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "12",
+   "v": "2.60V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "11",
+   "v": "1.60V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "10",
+   "v": "2.37V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "61",
+   "v": "4.80V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "5",
+   "v": ".13V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "7",
+   "v": ".66V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "60",
+   "v": ".15V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "29",
+   "v": "1.71V",
+   "page": 12
+  },
+  {
+   "chip": "U600",
+   "pin": "43",
+   "v": ".98V",
+   "page": 12,
+   "note": "decimal point very faint in the scan (voltage reads 98V / 77V / 33V with a faint dot to the left)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U600",
+   "pin": "20",
+   "v": ".77V",
+   "page": 12,
+   "note": "decimal point very faint in the scan (voltage reads 98V / 77V / 33V with a faint dot to the left)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U600",
+   "pin": "19",
+   "v": ".33V",
+   "page": 12,
+   "note": "decimal point very faint in the scan (voltage reads 98V / 77V / 33V with a faint dot to the left)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U607",
+   "pin": "12",
+   "v": "4.82V",
+   "page": 12
+  },
+  {
+   "chip": "U607",
+   "pin": "11",
+   "v": "3.64V",
+   "page": 12
+  },
+  {
+   "chip": "U607",
+   "pin": "9",
+   "v": "3.93V",
+   "page": 12
+  },
+  {
+   "chip": "U607",
+   "pin": "8",
+   "v": ".31V",
+   "page": 12
+  },
+  {
+   "chip": "U607",
+   "pin": "3",
+   "v": "4.16V",
+   "page": 12
+  },
+  {
+   "chip": "U607",
+   "pin": "6",
+   "v": ".09V",
+   "page": 12,
+   "note": "decimal point faint in scan",
+   "dotFaint": true
+  },
+  {
+   "chip": "U507",
+   "pin": "10",
+   "v": ".80V",
+   "page": 12
+  },
+  {
+   "chip": "U507",
+   "pin": "9",
+   "v": "3.05V",
+   "page": 12
+  },
+  {
+   "chip": "U507",
+   "pin": "11",
+   "v": ".80V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "13",
+   "v": ".73V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "12",
+   "v": "3.61V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "1",
+   "v": "4.17V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "3",
+   "v": "4.17V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "6",
+   "v": "4.17V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "9",
+   "v": "2.44V",
+   "page": 12
+  },
+  {
+   "chip": "U606",
+   "pin": "2",
+   "v": ".54V",
+   "page": 12,
+   "note": "decimal point faint in scan",
+   "dotFaint": true
+  },
+  {
+   "chip": "U605",
+   "pin": "13",
+   "v": ".80V",
+   "page": 12
+  },
+  {
+   "chip": "U605",
+   "pin": "12",
+   "v": "2.45V",
+   "page": 12
+  },
+  {
+   "chip": "U605",
+   "pin": "6",
+   "v": ".43V",
+   "page": 12
+  },
+  {
+   "chip": "U605",
+   "pin": "2",
+   "v": "2.94V",
+   "page": 12
+  },
+  {
+   "chip": "U605",
+   "pin": "3",
+   "v": "2.45V",
+   "page": 12
+  },
+  {
+   "chip": "U605",
+   "pin": "9",
+   "v": ".65V",
+   "page": 12
+  },
+  {
+   "chip": "U605",
+   "pin": "10",
+   "v": "2.01V",
+   "page": 12
+  },
+  {
+   "chip": "U604",
+   "pin": "2",
+   "v": ".62V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "10",
+   "v": "4.03V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "11",
+   "v": "3.56V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "6",
+   "v": "1.49V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "7",
+   "v": ".82V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "9",
+   "v": "3.93V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "12",
+   "v": ".15V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "13",
+   "v": ".46V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "14",
+   "v": ".45V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "15",
+   "v": ".44V",
+   "page": 12
+  },
+  {
+   "chip": "U613",
+   "pin": "2",
+   "v": "4.18V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "10",
+   "v": "4.18V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "9",
+   "v": "2.95V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "8",
+   "v": "1.65V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "4",
+   "v": "1.69V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "6",
+   "v": "4.27V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "13",
+   "v": "3.93V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "12",
+   "v": "4.07V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "11",
+   "v": ".54V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "2",
+   "v": ".62V",
+   "page": 12
+  },
+  {
+   "chip": "U603",
+   "pin": "1",
+   "v": "4.47V",
+   "page": 12
+  },
+  {
+   "chip": "U612",
+   "pin": "2",
+   "v": ".44V",
+   "page": 12
+  },
+  {
+   "chip": "U612",
+   "pin": "4",
+   "v": "4.19V",
+   "page": 12
+  },
+  {
+   "chip": "U612",
+   "pin": "12",
+   "v": "2.42V",
+   "page": 12
+  },
+  {
+   "chip": "U612",
+   "pin": "11",
+   "v": "2.08V",
+   "page": 12
+  },
+  {
+   "chip": "U612",
+   "pin": "5",
+   "v": ".46V",
+   "page": 12,
+   "note": "decimal point faint in scan",
+   "dotFaint": true
+  },
+  {
+   "chip": "U602",
+   "pin": "12",
+   "v": "4.52V",
+   "page": 12
+  },
+  {
+   "chip": "U602",
+   "pin": "1",
+   "v": "2.95V",
+   "page": 12
+  },
+  {
+   "chip": "U602",
+   "pin": "10",
+   "v": "1.69V",
+   "page": 12
+  },
+  {
+   "chip": "U508",
+   "pin": "3",
+   "v": "4.31V",
+   "page": 12
+  },
+  {
+   "chip": "U508",
+   "pin": "6",
+   "v": "4.51V",
+   "page": 12
+  },
+  {
+   "chip": "U614",
+   "pin": "9",
+   "v": "1.20V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "8",
+   "v": "1.02V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "6",
+   "v": "1.18V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "5",
+   "v": "1.13V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "4",
+   "v": "1.24V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "3",
+   "v": "1.61V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "2",
+   "v": "1.84V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "11",
+   "v": "1.32V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "12",
+   "v": "1.17V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "13",
+   "v": "1.53V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "14",
+   "v": "1.31V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "15",
+   "v": "1.31V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "16",
+   "v": "1.50V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "17",
+   "v": "1.51V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "18",
+   "v": "1.36V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "19",
+   "v": "4.17V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "1",
+   "v": "2.95V",
+   "page": 13
+  },
+  {
+   "chip": "U614",
+   "pin": "7",
+   "v": ".98V",
+   "page": 13,
+   "note": "decimal point very faint in scan (reads 98V)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U616",
+   "pin": "11",
+   "v": "1.32V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "8",
+   "v": "1.28V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "13",
+   "v": "1.57V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "6",
+   "v": "1.30V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "15",
+   "v": "1.31V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "4",
+   "v": "1.72V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "17",
+   "v": "1.49V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "2",
+   "v": "1.32V",
+   "page": 13
+  },
+  {
+   "chip": "U616",
+   "pin": "1",
+   "v": "1.65V",
+   "page": 13
+  },
+  {
+   "chip": "U615",
+   "pin": "11",
+   "v": "4.18V",
+   "page": 13
+  },
+  {
+   "chip": "U604",
+   "pin": "8",
+   "v": "1.34V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "3",
+   "v": "2.79V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "4",
+   "v": "2.45V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "6",
+   "v": "5.14V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "15",
+   "v": "3.46V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "14",
+   "v": "4.29V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "13",
+   "v": "4.29V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "12",
+   "v": "4.30V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "11",
+   "v": "3.05V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "10",
+   "v": "4.29V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "9",
+   "v": "4.28V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "7",
+   "v": "4.33V",
+   "page": 13
+  },
+  {
+   "chip": "U504",
+   "pin": "2",
+   "v": ".02V",
+   "page": 13,
+   "note": "decimal point faint in scan (reads 02V)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U504",
+   "pin": "1",
+   "v": ".02V",
+   "page": 13,
+   "note": "decimal point faint in scan (reads 02V)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U505",
+   "pin": "5",
+   "v": "4.18V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "3",
+   "v": ".47V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "2",
+   "v": ".66V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "1",
+   "v": ".33V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "15",
+   "v": "4.27V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "14",
+   "v": "4.30V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "13",
+   "v": "4.34V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "12",
+   "v": "4.27V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "11",
+   "v": "4.28V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "10",
+   "v": "4.28V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "9",
+   "v": "4.06V",
+   "page": 13
+  },
+  {
+   "chip": "U505",
+   "pin": "7",
+   "v": "4.15V",
+   "page": 13
+  },
+  {
+   "chip": "U506",
+   "pin": "6",
+   "v": "5.06V",
+   "page": 13
+  },
+  {
+   "chip": "U506",
+   "pin": "4",
+   "v": "1.69V",
+   "page": 13
+  },
+  {
+   "chip": "U506",
+   "pin": "3",
+   "v": "4.82V",
+   "page": 13
+  },
+  {
+   "chip": "U506",
+   "pin": "8",
+   "v": ".13V",
+   "page": 13,
+   "note": "decimal point faint in scan",
+   "dotFaint": true
+  },
+  {
+   "chip": "U506",
+   "pin": "11",
+   "v": ".64V",
+   "page": 13,
+   "note": "decimal point faint in scan",
+   "dotFaint": true
+  },
+  {
+   "chip": "U507",
+   "pin": "5",
+   "v": "4.17V",
+   "page": 13
+  },
+  {
+   "chip": "U507",
+   "pin": "6",
+   "v": "4.71V",
+   "page": 13
+  },
+  {
+   "chip": "U508",
+   "pin": "2",
+   "v": "4.52V",
+   "page": 13
+  },
+  {
+   "chip": "U508",
+   "pin": "12",
+   "v": "4.73V",
+   "page": 13
+  },
+  {
+   "chip": "U500",
+   "pin": "11",
+   "v": "2.42V",
+   "page": 13
+  },
+  {
+   "chip": "U500",
+   "pin": "12",
+   "v": "1.69V",
+   "page": 13
+  },
+  {
+   "chip": "U500",
+   "pin": "10",
+   "v": "4.73V",
+   "page": 13
+  },
+  {
+   "chip": "U500",
+   "pin": "13",
+   "v": "2.62V",
+   "page": 13
+  },
+  {
+   "chip": "U500",
+   "pin": "16",
+   "v": "-.74V",
+   "page": 13,
+   "note": "printed as a short dash followed by 74V / 49V (minus; decimal point faint)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U500",
+   "pin": "15",
+   "v": "-.49V",
+   "page": 13,
+   "note": "printed as a short dash followed by 74V / 49V (minus; decimal point faint)",
+   "dotFaint": true
+  },
+  {
+   "chip": "U511",
+   "pin": "7",
+   "v": "2.62V",
+   "page": 13
+  },
+  {
+   "chip": "U511",
+   "pin": "16",
+   "v": "5.12V",
+   "page": 13
+  },
+  {
+   "chip": "U511",
+   "pin": "4",
+   "v": "4.82V",
+   "page": 13
+  },
+  {
+   "chip": "U511",
+   "pin": "5",
+   "v": "4.17V",
+   "page": 13
+  },
+  {
+   "chip": "U511",
+   "pin": "14",
+   "v": "2.62V",
+   "page": 13
+  },
+  {
+   "chip": "U511",
+   "pin": "9",
+   "v": ".74V",
+   "page": 13
+  },
+  {
+   "chip": "U511",
+   "pin": "6",
+   "v": "4.35V",
+   "page": 13
+  },
+  {
+   "chip": "U100",
+   "pin": "13",
+   "v": "2.37V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "15",
+   "v": "4.34V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "14",
+   "v": "4.71V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "16",
+   "v": "3.88V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "33",
+   "v": "5.11V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "39",
+   "v": "1.50V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "40",
+   "v": "2.62V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "38",
+   "v": "1.85V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "35",
+   "v": "4.92V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "34",
+   "v": "4.31V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "37",
+   "v": "2.62V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "36",
+   "v": "2.78V",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "32",
+   "v": ".96V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "31",
+   "v": ".11V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "30",
+   "v": "0V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "29",
+   "v": ".88V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "28",
+   "v": "0V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "27",
+   "v": ".77V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "26",
+   "v": ".77V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U100",
+   "pin": "25",
+   "v": ".77V",
+   "page": 14,
+   "note": "page note: U100 pins 25 thru 32 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U109",
+   "pin": "3",
+   "v": "4.10V",
+   "page": 14,
+   "note": "page note: U102 thru U109 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U109",
+   "pin": "4",
+   "v": "1.54V",
+   "page": 14,
+   "note": "page note: U102 thru U109 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U109",
+   "pin": "15",
+   "v": "1.11V",
+   "page": 14,
+   "note": "page note: U102 thru U109 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U109",
+   "pin": "5",
+   "v": ".87V",
+   "page": 14,
+   "note": "page note: U102 thru U109 voltages taken with computer in BASIC mode"
+  },
+  {
+   "chip": "U503",
+   "pin": "6",
+   "v": ".52V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "4",
+   "v": ".77V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "2",
+   "v": ".33V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "14",
+   "v": "3.34V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "12",
+   "v": "1.92V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "10",
+   "v": "2.60V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "7",
+   "v": ".47V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "5",
+   "v": ".66V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "3",
+   "v": ".33V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "13",
+   "v": "2.66V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "11",
+   "v": "1.58V",
+   "page": 15
+  },
+  {
+   "chip": "U503",
+   "pin": "9",
+   "v": "2.02V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "6",
+   "v": "3.54V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "4",
+   "v": "3.32V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "10",
+   "v": "2.74V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "12",
+   "v": "3.49V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "2",
+   "v": "1.60V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "14",
+   "v": "2.37V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "7",
+   "v": "2.81V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "5",
+   "v": "2.65V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "9",
+   "v": "2.21V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "11",
+   "v": "2.73V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "3",
+   "v": "1.32V",
+   "page": 15
+  },
+  {
+   "chip": "U509",
+   "pin": "13",
+   "v": "2.42V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "6",
+   "v": "2.79V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "4",
+   "v": ".02V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "2",
+   "v": ".02V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "13",
+   "v": "2.08V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "8",
+   "v": "3.58V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "11",
+   "v": "4.17V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "15",
+   "v": "4.52V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "17",
+   "v": "4.00V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "14",
+   "v": "2.37V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "16",
+   "v": ".09V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "18",
+   "v": ".09V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "7",
+   "v": "2.06V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "12",
+   "v": "3.84V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "9",
+   "v": "4.02V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "5",
+   "v": "4.08V",
+   "page": 15
+  },
+  {
+   "chip": "U510",
+   "pin": "3",
+   "v": "4.29V",
+   "page": 15
+  },
+  {
+   "chip": "U508",
+   "pin": "11",
+   "v": "1.69V",
+   "page": 15
+  },
+  {
+   "chip": "U508",
+   "pin": "10",
+   "v": "2.97V",
+   "page": 15
+  },
+  {
+   "chip": "U508",
+   "pin": "8",
+   "v": "1.56V",
+   "page": 15
+  },
+  {
+   "chip": "U3",
+   "pin": "14",
+   "v": "0V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "9",
+   "v": ".38V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "8",
+   "v": "0V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "6",
+   "v": "7.09V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "1",
+   "v": "0V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "11",
+   "v": "16.95V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "3",
+   "v": "5.24V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "4",
+   "v": "5.19V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "2",
+   "v": "5.44V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "13",
+   "v": "5.74V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "12",
+   "v": "11.43V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U3",
+   "pin": "5",
+   "v": "5.17V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U4",
+   "pin": "8",
+   "v": "0V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U4",
+   "pin": "5",
+   "v": "0V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U4",
+   "pin": "1",
+   "v": "0V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U4",
+   "pin": "6",
+   "v": "5.18V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U4",
+   "pin": "3",
+   "v": "5.23V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U4",
+   "pin": "7",
+   "v": "6.71V",
+   "page": 15,
+   "note": "power-supply sheet is drawn rotated 90 degrees; value printed inside the body next to the pin"
+  },
+  {
+   "chip": "U1",
+   "pin": "3",
+   "v": "11.99V",
+   "page": 15,
+   "note": "rotated text inside the 7812C body next to pin 3 (output); no pin number printed beside the number itself"
+  },
+  {
+   "chip": "U2",
+   "pin": "3",
+   "v": "-5.22V",
+   "page": 15,
+   "note": "rotated text inside the UA79M05C body next to pin 3; printed with a long dash (minus)"
+  }
+ ],
+ "varies": [
+  {
+   "chip": "U100",
+   "pin": "4",
+   "text": "VARIES",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "5",
+   "text": "VARIES",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "6",
+   "text": "VARIES",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "7",
+   "text": "VARIES",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "8",
+   "text": "VARIES",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "9",
+   "text": "VARIES",
+   "page": 14
+  },
+  {
+   "chip": "U100",
+   "pin": "10",
+   "text": "VARIES",
+   "page": 14
+  }
+ ],
+ "unsure": [
+  {
+   "page": 11,
+   "v": "3.74V",
+   "near": "U300 pin 19",
+   "desc": "Q402 base, on wire from pin 19"
+  },
+  {
+   "page": 11,
+   "v": "3.73V",
+   "near": "U300 pin 23",
+   "desc": "Q404 base, on wire from pin 23"
+  },
+  {
+   "page": 11,
+   "v": "0V",
+   "near": "U401 pin 4",
+   "desc": "Q401 base, on wire from pin 4"
+  },
+  {
+   "page": 11,
+   "v": "0V",
+   "near": "U401 pin 5",
+   "desc": "Q401 collector node, on wire from pin 5"
+  },
+  {
+   "page": 11,
+   "v": "0V",
+   "near": "U402 pin 4",
+   "desc": "Q403 base, on wire from pin 4"
+  },
+  {
+   "page": 11,
+   "v": "0V",
+   "near": "U402 pin 5",
+   "desc": "Q403 collector node, on wire from pin 5"
+  },
+  {
+   "page": 12,
+   "v": "4.34V",
+   "near": "U606 pin 5",
+   "desc": "on the CSR wire left of the CSR label, 4.34V printed above the wire"
+  },
+  {
+   "page": 12,
+   "v": ".73V",
+   "near": "U507 pin 3",
+   "desc": "on wire between U507 pin 3 output and U507 pin 13 input (same label as the .73V listed for pin 13)"
+  },
+  {
+   "page": 12,
+   "v": ".14V",
+   "near": "U508 pin 5",
+   "desc": "on wire between U508 pin 4 output and pin 5 input"
+  },
+  {
+   "page": 13,
+   "v": "5.06V",
+   "near": "U505 pin 6",
+   "desc": "on wire between U506 pin 6 output and U505 pin 6 (same net as U506 pin 6)"
+  },
+  {
+   "page": 13,
+   "v": ".64V",
+   "near": "U508 pin 13",
+   "desc": "same net as U506 pin 11 (.64V printed at U506 pin 11 output)"
+  },
+  {
+   "page": 15,
+   "v": "2.97V",
+   "near": "U508 pin 9",
+   "desc": "pin 9 is on the same wire as U508 pin 10 output (2.97V printed once)"
+  },
+  {
+   "page": 15,
+   "v": "-10.99V @ 86mA",
+   "near": "U2 pin 2",
+   "desc": "thin leader line from the label '-10.99V @ 86mA' to the input node of U2 pin 2 (CR5/C8 node)"
+  },
+  {
+   "page": 12,
+   "v": ".14V",
+   "near": "U508 pins 4/5",
+   "desc": "printed above the wire joining U508 pin 4 (inverter output) and pin 5 (next inverter input); pin 4 and 5 are the same net"
+  },
+  {
+   "page": 11,
+   "v": "9mA 1.14V",
+   "near": "U401 pin 1",
+   "desc": "'9mA 1.14V' printed above the wire between R415 (220) and U401 pin 1 (LED anode); 1.14V probably the LED forward voltage, but it sits on the wire"
+  },
+  {
+   "page": 11,
+   "v": "9mA 1.14V",
+   "near": "U402 pin 1",
+   "desc": "same on R416 / U402 pin 1"
+  },
+  {
+   "page": 13,
+   "v": "4.34V",
+   "near": "U606 / CSR",
+   "desc": "page 12 OCR hint of 4.34V near U606 pin 5 was not confirmed visually; omitted from volts"
+  },
+  {
+   "page": 15,
+   "v": "11.99V",
+   "near": "U1 pin 3",
+   "desc": "rotated 7812C body text; recorded in volts but no pin number is printed beside the number"
+  },
+  {
+   "page": 14,
+   "v": "BASIC-mode note",
+   "near": "U100 pins 3-11, 25-32; U102-U109",
+   "desc": "page note says these voltages were taken in BASIC mode, not Power Up; U100 pins 4-10 print VARIES instead of a voltage"
+  },
+  {
+   "page": 12,
+   "v": "decimal points",
+   "near": "various",
+   "desc": "many leading decimal points are faint in the scan (flagged dotFaint in volts); values like 98V/02V/62V read as .98V/.02V/.62V because neighbouring pins are in the same range"
+  }
+ ],
+ "waveforms": [
+  {
+   "id": "11_1",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 34 (printed H(9), 5.15V)",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE 2 KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_1.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_2",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 32 (H(7))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE Q KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div; this box also shows a short diagonal white tick near its right end",
+   "crop": "wf/11_2.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_3",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 6 (H(2))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE 6 KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_3.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_4",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 7 (H(3))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE Y KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_4.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_5",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 9 (H(5))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE N KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_5.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_6",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 33 (H(8))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE A KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_6.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_7",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 8 (printed *(10))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE H KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_7.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_8",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 31 (H(6))",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE Z KEY",
+   "shape": "flat bright line along the top (4.5V level) with a dotted row of short dashes along the 0V baseline; slow keyboard-scan pulses at 1ms/div",
+   "crop": "wf/11_8.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_9",
+   "page": 11,
+   "target": "keyboard row line into U300 pin 20 (H)",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE PRESSING THE ALPHA LOCK KEY AND THE 2 KEY",
+   "shape": "bright line along the top with a dashed row near the bottom; bottom reference is 3V not 0V",
+   "crop": "wf/11_9.png",
+   "baseline": "3V"
+  },
+  {
+   "id": "11_10",
+   "page": 11,
+   "target": "U300 pin 30 (line printed L(11), -.62V)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE LOADING A PROGRAM FROM TAPE (HEADER SIGNAL)",
+   "shape": "square wave: dashed line at the top level and dashed line at the bottom level (two-level tone)",
+   "crop": "wf/11_10.png",
+   "baseline": "0V",
+   "note": "arrow tip sits at the corner of the pin 30 line; page 26 text also names U300 pin 30 for this test"
+  },
+  {
+   "id": "11_11",
+   "page": 11,
+   "target": "wire between U300 pin 26 and U302 pin 13 (.71V printed at pin 26)",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "dotted row at the top, solid bright line near the bottom (inverted version of the keyboard pulses)",
+   "crop": "wf/11_11.png",
+   "baseline": "0V",
+   "note": "'.03V' printed beside the box is the Q400 base voltage, not a waveform level"
+  },
+  {
+   "id": "11_12",
+   "page": 11,
+   "target": "wire between U300 pin 21 and U302 pin 1 (.48V at pin 21)",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "dotted row at the top, solid bright line near the bottom",
+   "crop": "wf/11_12.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_13",
+   "page": 11,
+   "target": "wire between U300 pin 22 and U302 pin 3 (.48V at pin 22)",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "dotted row at the top, solid bright line near the bottom",
+   "crop": "wf/11_13.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_14",
+   "page": 11,
+   "target": "CRU CLK line at U300 pin 3 (.15V)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "mostly black with one wide flattened white blob near the bottom (long low pulse), no top trace",
+   "crop": "wf/11_14.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_15",
+   "page": 11,
+   "target": "U300 pin 28 (0V, line to R402 6800 / node 52)",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE SAVING A PROGRAM TO TAPE (HEADER SIGNAL)",
+   "shape": "row of short pulses with curved leading ticks at the top and a dashed line at the bottom",
+   "crop": "wf/11_15.png",
+   "baseline": "0V",
+   "note": "page 26 text also names U300 pin 28 for this test"
+  },
+  {
+   "id": "11_16",
+   "page": 11,
+   "target": "RAM BLK line to U300 pin 5 (.80V)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "dotted row at the top and a solid bright line at the bottom",
+   "crop": "wf/11_16.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_17",
+   "page": 11,
+   "target": "Y600 48MHz crystal / U601 pin 18 side",
+   "targetSure": true,
+   "vpp": ".6V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "dense sine-like oscillation with irregular amplitude envelope",
+   "crop": "wf/11_17.png",
+   "baseline": ".6V",
+   "note": "baseline label printed '.6V' (read as printed)"
+  },
+  {
+   "id": "11_18",
+   "page": 11,
+   "target": "U601 pin 1 node (L602/C603 tank, 12MHz)",
+   "targetSure": true,
+   "vpp": "1V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "dense, regular sine-like oscillation (about 20 cycles across the box)",
+   "crop": "wf/11_18.png",
+   "baseline": "-.5V",
+   "note": "baseline label printed '-.5V' with a dash before it"
+  },
+  {
+   "id": "11_19",
+   "page": 11,
+   "target": "U601 pin 16 (line labelled NC)",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "dense sine-like oscillation, uniform amplitude",
+   "crop": "wf/11_19.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_20",
+   "page": 11,
+   "target": "phase 2 line: R601 to U600 pin 9",
+   "targetSure": true,
+   "vpp": "17V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "mostly low (thin dashes at the 0V line) with narrow tick-like peaks at the top (narrow high pulses)",
+   "crop": "wf/11_20.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_21",
+   "page": 11,
+   "target": "phase 3 line: R602 to U600 pin 28",
+   "targetSure": true,
+   "vpp": "17V",
+   "time": "2µs",
+   "caption": "",
+   "shape": "same as 11_20: thin dashes at the low level, narrow ticks at the top",
+   "crop": "wf/11_21.png",
+   "baseline": "0V",
+   "note": "time printed '2µs' in this copy; the dot (.2) is not visible here although the page 12 copy of this overlap strip and the sibling 17V boxes read .2µs"
+  },
+  {
+   "id": "11_22",
+   "page": 11,
+   "target": "phase 4 line: R603 to U600 pin 25",
+   "targetSure": true,
+   "vpp": "17V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "narrow tick-like peaks at the top, thin dashes at the 0V line",
+   "crop": "wf/11_22.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "12_1",
+   "page": 12,
+   "target": "phase 1 line: R600 to U600 pin 8",
+   "targetSure": true,
+   "vpp": "17V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "narrow tick-like peaks at the top, thin dashes at the 0V line",
+   "crop": "wf/12_1.png",
+   "baseline": "0V",
+   "note": "also partly visible at the right edge of page 11"
+  },
+  {
+   "id": "11_23",
+   "page": 11,
+   "target": "U601 pin 14 (inverted phase 1, overbar O1)",
+   "targetSure": true,
+   "vpp": "4.2V",
+   "time": "2µs",
+   "caption": "",
+   "shape": "about 5 pulses: rising edge with curved top overshoot, wide low, small notch marks at the bottom",
+   "crop": "wf/11_23.png",
+   "baseline": "0V",
+   "note": "dot before 2 not visible in this scan; siblings read .2µs"
+  },
+  {
+   "id": "11_24",
+   "page": 11,
+   "target": "U601 pin 15 (inverted phase 2, overbar O2)",
+   "targetSure": true,
+   "vpp": "4.2V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "about 5 pulses: rising edge with curved top, wide low, small notches at the bottom",
+   "crop": "wf/11_24.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_25",
+   "page": 11,
+   "target": "U601 pin 6 (inverted phase 4, overbar O4)",
+   "targetSure": true,
+   "vpp": "4.2V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "about 5 pulses with curved tops and bottom notches",
+   "crop": "wf/11_25.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_26",
+   "page": 11,
+   "target": "INT REQ line to U600 pin 32 (4.04V)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "mostly high: wide white bar along the top with a few small low dips; little at the bottom",
+   "crop": "wf/11_26.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_27",
+   "page": 11,
+   "target": "U601 pin 7 (inverted phase 3, overbar O3)",
+   "targetSure": true,
+   "vpp": "4.2V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "about 5 pulses with curved tops and bottom notches",
+   "crop": "wf/11_27.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_28",
+   "page": 11,
+   "target": "CRU IN line to U600 pin 31 (2.19V)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "dotted/dashed row near the top and a solid line at the bottom",
+   "crop": "wf/11_28.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_29",
+   "page": 11,
+   "target": "U600 pin 62 (4.05V, U602 inverter output)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "10µs",
+   "caption": "",
+   "shape": "bumpy irregular line near the top, dashed segments at the bottom",
+   "crop": "wf/11_29.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_30",
+   "page": 11,
+   "target": "CRU OUT line at U600 pin 30 (.65V)",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "dashed line at the top, solid line at the bottom",
+   "crop": "wf/11_30.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_31",
+   "page": 11,
+   "target": "U302 pin 6 output (4.88V), most likely",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "flat bright line at top, dotted dashes along the 0V baseline",
+   "crop": "wf/11_31.png",
+   "baseline": "0V",
+   "note": "U302 output group, 6 boxes: leader tips end on the vertical wires of pins 6,10,11,12,7,9 in nesting order; first three tips clearly on the wire, last three assigned by order"
+  },
+  {
+   "id": "11_32",
+   "page": 11,
+   "target": "U302 pin 10 output (4.87V)",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "flat bright line at top, dotted baseline",
+   "crop": "wf/11_32.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_33",
+   "page": 11,
+   "target": "U302 pin 11 output (4.88V)",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "flat bright line at top, dotted baseline",
+   "crop": "wf/11_33.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_34",
+   "page": 11,
+   "target": "U302 pin 12 output (4.87V), assigned by nesting order",
+   "targetSure": false,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "flat bright line at top, dotted baseline",
+   "crop": "wf/11_34.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_35",
+   "page": 11,
+   "target": "U302 pin 7 output (4.88V), assigned by nesting order",
+   "targetSure": false,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "flat bright line at top, dotted baseline",
+   "crop": "wf/11_35.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_36",
+   "page": 11,
+   "target": "U302 pin 9 output (1.60V), assigned by nesting order",
+   "targetSure": false,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "dashed line at the top and dashed line at the bottom",
+   "crop": "wf/11_36.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_37",
+   "page": 11,
+   "target": "node 48 (tape cassette margin node: C409, R404, R406 junction; J400 pins 8/9 path)",
+   "targetSure": true,
+   "vpp": "2V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE LOADING A PROGRAM FROM TAPE (HEADER SIGNAL)",
+   "shape": "about 7 repeated spiky pulses: sharp narrow peaks on a rounded wave, white outline",
+   "crop": "wf/11_37.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "11_38",
+   "page": 11,
+   "target": "U400 pin 7 output node / left end of R411",
+   "targetSure": true,
+   "vpp": "5V",
+   "time": "1ms",
+   "caption": "WAVEFORM TAKEN WHILE LOADING A PROGRAM FROM TAPE (HEADER SIGNAL)",
+   "shape": "two interleaved rows of rounded arches (smooth wave bursts)",
+   "crop": "wf/11_38.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "13_1",
+   "page": 13,
+   "target": "U511 pin 7 node (2.62V) feeding C502/C503, SND OUT",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": "5ms",
+   "caption": "WAVEFORM APPEARS AFTER THE FCTN AND = KEYS ARE PRESSED",
+   "shape": "two rows of rounded white blobs: a high row and a low row (square wave at 5ms/div)",
+   "crop": "wf/13_1.png",
+   "baseline": "2.4V",
+   "note": "also visible at the left edge of page 14; baseline printed 2.4V instead of 0V"
+  },
+  {
+   "id": "13_2",
+   "page": 13,
+   "target": "VDP INT line to U100 pin 16 (3.88V)",
+   "targetSure": true,
+   "vpp": "4.3V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "wide bright bar along the top with two small marks at the bottom corners (mostly high, rare low dips)",
+   "crop": "wf/13_2.png",
+   "baseline": "0V",
+   "note": "arrow tip sits just above the VDP INT line; CSR and CSW lines are above it"
+  },
+  {
+   "id": "13_3",
+   "page": 13,
+   "target": "one of the nested wires between U505 decoder outputs and U500 GROM0 pins (not resolvable)",
+   "targetSure": false,
+   "vpp": "4.8V",
+   "time": "1µs",
+   "caption": "",
+   "shape": "about 4 square pulses with rounded corners",
+   "crop": "wf/13_3.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "13_4",
+   "page": 13,
+   "target": "one of the nested wires between U505 decoder outputs and U500 GROM0 pins (not resolvable)",
+   "targetSure": false,
+   "vpp": "5V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "bright line along the top, dashed line along the bottom",
+   "crop": "wf/13_4.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "13_5",
+   "page": 13,
+   "target": "U100 pin 40 node (Y100 10.7MHz, C101, R101)",
+   "targetSure": true,
+   "vpp": "15V",
+   "time": "2µs",
+   "caption": "",
+   "shape": "dense sine-like oscillation (10.7MHz) with amplitude building up from the left",
+   "crop": "wf/13_5.png",
+   "baseline": "0V",
+   "note": "page 14 copy of the same box reads .2µs (dot visible); page 13 copy shows 2µs"
+  },
+  {
+   "id": "14_1",
+   "page": 14,
+   "target": "U100 pin 1 line (RAS overbar)",
+   "targetSure": true,
+   "vpp": "4.3V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "5 rounded rectangular pulses, flat topped",
+   "crop": "wf/14_1.png",
+   "baseline": "0V",
+   "note": "also visible at the right edge of page 13 (read 2µs there, dot lost)"
+  },
+  {
+   "id": "14_2",
+   "page": 14,
+   "target": "CAS line (U100 pin 2)",
+   "targetSure": true,
+   "vpp": "4V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "4 narrow rectangular pulses with flat tops",
+   "crop": "wf/14_2.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "14_3",
+   "page": 14,
+   "target": "U100 pin 40 node (same box as 13_5)",
+   "targetSure": true,
+   "vpp": "15V",
+   "time": ".2µs",
+   "caption": "",
+   "shape": "dense sine-like oscillation with rising envelope",
+   "crop": "wf/14_3.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "14_4",
+   "page": 14,
+   "target": "U100 pin 36 (2.78V, video output)",
+   "targetSure": true,
+   "vpp": "1.5V",
+   "time": "10µs",
+   "caption": "",
+   "shape": "composite video line: bright blotchy bar with a gap and a dashed lower trace",
+   "crop": "wf/14_4.png",
+   "baseline": "2V"
+  },
+  {
+   "id": "14_5",
+   "page": 14,
+   "target": "node 73 / P/J201 pin 4 (video out via R209)",
+   "targetSure": true,
+   "vpp": "1V",
+   "time": "10µs",
+   "caption": "",
+   "shape": "composite video line like 14_4: blotchy bright bar with a gap and a dashed lower trace",
+   "crop": "wf/14_5.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "14_6",
+   "page": 14,
+   "target": "U100 pin 37 (GROM CLK, 2.62V)",
+   "targetSure": true,
+   "vpp": "4.5V",
+   "time": "1ms",
+   "caption": "",
+   "shape": "4 to 5 rounded clock pulses",
+   "crop": "wf/14_6.png",
+   "baseline": "0V"
+  },
+  {
+   "id": "15_1",
+   "page": 15,
+   "target": "transformer secondary node at L5/L6 (21V side, input to CR2/CR4 rectifiers)",
+   "targetSure": true,
+   "vpp": "1V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "smooth ripple: about 2.5 cycles of a rounded triangle/sine wave",
+   "crop": "wf/15_1.png",
+   "baseline": "21V"
+  },
+  {
+   "id": "15_2",
+   "page": 15,
+   "target": "CR5 / C8 node = U2 pin 2 input (-11.06V)",
+   "targetSure": true,
+   "vpp": "1V",
+   "time": "2ms",
+   "caption": "",
+   "shape": "sawtooth: slow rising ramp then a sharp fall",
+   "crop": "wf/15_2.png",
+   "baseline": "-11.06V"
+  }
+ ]
+}

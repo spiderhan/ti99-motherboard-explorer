@@ -12,6 +12,8 @@
 !/pins.js
 !/nets.js
 !/crosscheck.js
+!/sams.js
+!/guides.js
 !/board-top.jpg
 !/board-bottom.jpg
 !/tests/
@@ -19,6 +21,7 @@
 !/docs/
 /docs/*
 !/docs/crosscheck/
+!/docs/sams/
 !/docs/screenshot.jpg
 !/photos/
 

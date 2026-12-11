@@ -1,0 +1,5054 @@
+{
+ "dpi": 200,
+ "page18BoardBox": [
+  261,
+  551,
+  2824,
+  1556
+ ],
+ "boardBoxNote": "x0,y0,x1,y1 of the board photo on page 18 (outer extent of the connected dark/grey board mass after removing thin leaders; right edge = edge-connector fingers, left = board edge/left connector). fx=(x-x0)/(x1-x0), fy=(y-y0)/(y1-y0) using these edges.",
+ "pageTransforms": {
+  "19": {
+   "affine_page_to_p18": [
+    [
+     0.99914,
+     0.0017,
+     -18.04418
+    ],
+    [
+     -0.00334,
+     0.99693,
+     -36.98406
+    ]
+   ],
+   "note": "x18=a*x+b*y+c ; y18=d*x+e*y+f, rows [[a,b,c],[d,e,f]]"
+  },
+  "20": {
+   "affine_page_to_p18": [
+    [
+     0.9996,
+     -0.00673,
+     8.77309
+    ],
+    [
+     0.00633,
+     0.99816,
+     -22.67829
+    ]
+   ],
+   "note": "x18=a*x+b*y+c ; y18=d*x+e*y+f, rows [[a,b,c],[d,e,f]]"
+  },
+  "21": {
+   "affine_page_to_p18": [
+    [
+     1.13389,
+     -0.00956,
+     -188.29403
+    ],
+    [
+     0.00818,
+     1.13015,
+     -159.41981
+    ]
+   ],
+   "note": "x18=a*x+b*y+c ; y18=d*x+e*y+f, rows [[a,b,c],[d,e,f]]"
+  },
+  "22": {
+   "affine_page_to_p18": [
+    [
+     1.00073,
+     0.00373,
+     2.11861
+    ],
+    [
+     -0.00448,
+     0.99733,
+     -71.06694
+    ]
+   ],
+   "note": "x18=a*x+b*y+c ; y18=d*x+e*y+f, rows [[a,b,c],[d,e,f]]"
+  }
+ },
+ "parts": [
+  {
+   "label": "Q200",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 484.8,
+   "y": 786.0,
+   "fx": 0.0873,
+   "fy": 0.2338,
+   "conf": "probable",
+   "tip_alt": [
+    484.8,
+    786.0
+   ],
+   "leader_start": [
+    241.1,
+    516.9
+   ]
+  },
+  {
+   "label": "Q200",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 494.3,
+   "y": 780.8,
+   "fx": 0.091,
+   "fy": 0.2287,
+   "conf": "unsure",
+   "tip_alt": [
+    520.9,
+    814.7
+   ],
+   "leader_start": [
+    288.2,
+    518.1
+   ]
+  },
+  {
+   "label": "Q200",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 507.8,
+   "y": 756.4,
+   "fx": 0.0963,
+   "fy": 0.2043,
+   "conf": "unsure",
+   "tip_alt": [
+    532.2,
+    790.5
+   ],
+   "leader_start": [
+    335.5,
+    515.7
+   ]
+  },
+  {
+   "label": "Q201",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 517.6,
+   "y": 755.4,
+   "fx": 0.1001,
+   "fy": 0.2034,
+   "conf": "unsure",
+   "tip_alt": [
+    530.1,
+    797.6
+   ],
+   "leader_start": [
+    447.5,
+    518.5
+   ]
+  },
+  {
+   "label": "Q201",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 547.7,
+   "y": 773.9,
+   "fx": 0.1119,
+   "fy": 0.2218,
+   "conf": "unsure",
+   "tip_alt": [
+    555.4,
+    810.1
+   ],
+   "leader_start": [
+    493.8,
+    519.6
+   ]
+  },
+  {
+   "label": "Q201",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 552.4,
+   "y": 768.0,
+   "fx": 0.1137,
+   "fy": 0.2159,
+   "conf": "unsure",
+   "tip_alt": [
+    552.4,
+    768.0
+   ],
+   "leader_start": [
+    550.8,
+    517.0
+   ]
+  },
+  {
+   "label": "U100",
+   "kind": "pin1",
+   "page": 18,
+   "x": 890.5,
+   "y": 969.3,
+   "fx": 0.2456,
+   "fy": 0.4162,
+   "conf": "clear",
+   "tip_alt": [
+    890.5,
+    969.3
+   ],
+   "leader_start": [
+    664.0,
+    518.0
+   ]
+  },
+  {
+   "label": "U300",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1228.0,
+   "y": 1049.1,
+   "fx": 0.3773,
+   "fy": 0.4956,
+   "conf": "unsure",
+   "tip_alt": [
+    1243.0,
+    1066.5
+   ],
+   "leader_start": [
+    767.6,
+    516.5
+   ]
+  },
+  {
+   "label": "U604",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1337.2,
+   "y": 1174.3,
+   "fx": 0.4199,
+   "fy": 0.6202,
+   "conf": "clear",
+   "tip_alt": [
+    1337.2,
+    1174.3
+   ],
+   "leader_start": [
+    880.9,
+    518.3
+   ]
+  },
+  {
+   "label": "U605",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1397.4,
+   "y": 1135.4,
+   "fx": 0.4434,
+   "fy": 0.5815,
+   "conf": "unsure",
+   "tip_alt": [
+    1417.0,
+    1164.4
+   ],
+   "leader_start": [
+    980.3,
+    518.1
+   ]
+  },
+  {
+   "label": "Q500",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 1280.1,
+   "y": 856.0,
+   "fx": 0.3976,
+   "fy": 0.3035,
+   "conf": "unsure",
+   "tip_alt": [
+    1298.9,
+    889.0
+   ],
+   "leader_start": [
+    1086.0,
+    515.4
+   ]
+  },
+  {
+   "label": "Q500",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 1304.3,
+   "y": 876.9,
+   "fx": 0.4071,
+   "fy": 0.3242,
+   "conf": "unsure",
+   "tip_alt": [
+    1318.4,
+    906.7
+   ],
+   "leader_start": [
+    1133.6,
+    516.2
+   ]
+  },
+  {
+   "label": "Q500",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 1322.3,
+   "y": 874.0,
+   "fx": 0.4141,
+   "fy": 0.3214,
+   "conf": "unsure",
+   "tip_alt": [
+    1334.5,
+    905.7
+   ],
+   "leader_start": [
+    1184.0,
+    513.6
+   ]
+  },
+  {
+   "label": "U602",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1412.3,
+   "y": 1017.3,
+   "fx": 0.4492,
+   "fy": 0.464,
+   "conf": "clear",
+   "tip_alt": [
+    1412.3,
+    1017.3
+   ],
+   "leader_start": [
+    1300.2,
+    515.7
+   ]
+  },
+  {
+   "label": "U600",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1483.8,
+   "y": 1127.0,
+   "fx": 0.4771,
+   "fy": 0.5732,
+   "conf": "clear",
+   "tip_alt": [
+    1483.8,
+    1127.0
+   ],
+   "leader_start": [
+    1407.5,
+    515.8
+   ]
+  },
+  {
+   "label": "Q400",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 1358.3,
+   "y": 792.3,
+   "fx": 0.4281,
+   "fy": 0.2401,
+   "conf": "unsure",
+   "tip_alt": [
+    1336.8,
+    833.0
+   ],
+   "leader_start": [
+    1504.0,
+    516.5
+   ]
+  },
+  {
+   "label": "Q400",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 1456.1,
+   "y": 621.0,
+   "fx": 0.4663,
+   "fy": 0.0696,
+   "conf": "clear",
+   "tip_alt": [
+    1456.1,
+    621.0
+   ],
+   "leader_start": [
+    1558.6,
+    515.6
+   ]
+  },
+  {
+   "label": "Q400",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 1473.0,
+   "y": 627.6,
+   "fx": 0.4729,
+   "fy": 0.0762,
+   "conf": "clear",
+   "tip_alt": [
+    1473.0,
+    627.6
+   ],
+   "leader_start": [
+    1621.1,
+    511.8
+   ]
+  },
+  {
+   "label": "U614",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1500.1,
+   "y": 890.9,
+   "fx": 0.4835,
+   "fy": 0.3382,
+   "conf": "clear",
+   "tip_alt": [
+    1500.1,
+    890.9
+   ],
+   "leader_start": [
+    1722.3,
+    514.6
+   ]
+  },
+  {
+   "label": "U615",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1600.8,
+   "y": 888.5,
+   "fx": 0.5227,
+   "fy": 0.3358,
+   "conf": "probable",
+   "tip_alt": [
+    1595.5,
+    897.0
+   ],
+   "leader_start": [
+    1832.6,
+    512.1
+   ]
+  },
+  {
+   "label": "U616",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1703.4,
+   "y": 870.8,
+   "fx": 0.5628,
+   "fy": 0.3182,
+   "conf": "unsure",
+   "tip_alt": [
+    1686.7,
+    896.9
+   ],
+   "leader_start": [
+    1932.8,
+    514.2
+   ]
+  },
+  {
+   "label": "Q404",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 1991.7,
+   "y": 655.2,
+   "fx": 0.6753,
+   "fy": 0.1037,
+   "conf": "clear",
+   "tip_alt": [
+    1991.7,
+    655.2
+   ],
+   "leader_start": [
+    2052.2,
+    514.7
+   ]
+  },
+  {
+   "label": "Q404",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 1978.1,
+   "y": 721.7,
+   "fx": 0.67,
+   "fy": 0.1699,
+   "conf": "unsure",
+   "tip_alt": [
+    1958.3,
+    757.6
+   ],
+   "leader_start": [
+    2092.5,
+    514.2
+   ]
+  },
+  {
+   "label": "Q404",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 2003.7,
+   "y": 686.8,
+   "fx": 0.6799,
+   "fy": 0.1352,
+   "conf": "unsure",
+   "tip_alt": [
+    1975.2,
+    723.0
+   ],
+   "leader_start": [
+    2139.9,
+    514.1
+   ]
+  },
+  {
+   "label": "Q402",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 2010.7,
+   "y": 672.0,
+   "fx": 0.6827,
+   "fy": 0.1204,
+   "conf": "unsure",
+   "tip_alt": [
+    1984.8,
+    689.0
+   ],
+   "leader_start": [
+    2250.5,
+    514.3
+   ]
+  },
+  {
+   "label": "Q402",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 2039.8,
+   "y": 675.5,
+   "fx": 0.694,
+   "fy": 0.1239,
+   "conf": "clear",
+   "tip_alt": [
+    2039.8,
+    675.5
+   ],
+   "leader_start": [
+    2304.4,
+    513.9
+   ]
+  },
+  {
+   "label": "Q402",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 2056.9,
+   "y": 685.0,
+   "fx": 0.7007,
+   "fy": 0.1333,
+   "conf": "unsure",
+   "tip_alt": [
+    2023.8,
+    703.7
+   ],
+   "leader_start": [
+    2363.4,
+    511.9
+   ]
+  },
+  {
+   "label": "U500",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1817.4,
+   "y": 873.9,
+   "fx": 0.6073,
+   "fy": 0.3213,
+   "conf": "unsure",
+   "tip_alt": [
+    1795.6,
+    886.1
+   ],
+   "leader_start": [
+    2463.3,
+    512.8
+   ]
+  },
+  {
+   "label": "U501",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1903.5,
+   "y": 878.7,
+   "fx": 0.6408,
+   "fy": 0.326,
+   "conf": "probable",
+   "tip_alt": [
+    1884.1,
+    889.2
+   ],
+   "leader_start": [
+    2579.4,
+    509.9
+   ]
+  },
+  {
+   "label": "U502",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1985.0,
+   "y": 864.9,
+   "fx": 0.6727,
+   "fy": 0.3123,
+   "conf": "unsure",
+   "tip_alt": [
+    1962.8,
+    876.3
+   ],
+   "leader_start": [
+    2674.6,
+    511.2
+   ]
+  },
+  {
+   "label": "U511",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2671.0,
+   "y": 566.3,
+   "fx": 0.9403,
+   "fy": 0.0152,
+   "conf": "unsure",
+   "tip_alt": [
+    2671.0,
+    566.3
+   ],
+   "leader_start": [
+    2793.0,
+    516.0
+   ]
+  },
+  {
+   "label": "Q401",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 2390.1,
+   "y": 774.8,
+   "fx": 0.8307,
+   "fy": 0.2227,
+   "conf": "probable",
+   "tip_alt": [
+    2381.0,
+    779.0
+   ],
+   "leader_start": [
+    2870.3,
+    550.5
+   ]
+  },
+  {
+   "label": "Q401",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 2446.9,
+   "y": 761.5,
+   "fx": 0.8529,
+   "fy": 0.2095,
+   "conf": "probable",
+   "tip_alt": [
+    2422.9,
+    771.5
+   ],
+   "leader_start": [
+    2873.3,
+    583.8
+   ]
+  },
+  {
+   "label": "Q401",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 2397.5,
+   "y": 792.0,
+   "fx": 0.8336,
+   "fy": 0.2398,
+   "conf": "clear",
+   "tip_alt": [
+    2397.5,
+    792.0
+   ],
+   "leader_start": [
+    2872.6,
+    626.8
+   ]
+  },
+  {
+   "label": "Q403",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 2524.1,
+   "y": 809.2,
+   "fx": 0.883,
+   "fy": 0.257,
+   "conf": "probable",
+   "tip_alt": [
+    2524.1,
+    809.2
+   ],
+   "leader_start": [
+    2871.3,
+    714.1
+   ]
+  },
+  {
+   "label": "Q403",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 2572.5,
+   "y": 805.3,
+   "fx": 0.9019,
+   "fy": 0.253,
+   "conf": "clear",
+   "tip_alt": [
+    2572.5,
+    805.3
+   ],
+   "leader_start": [
+    2871.2,
+    754.2
+   ]
+  },
+  {
+   "label": "Q403",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 2565.8,
+   "y": 825.6,
+   "fx": 0.8993,
+   "fy": 0.2732,
+   "conf": "unsure",
+   "tip_alt": [
+    2519.9,
+    828.7
+   ],
+   "leader_start": [
+    2870.1,
+    804.7
+   ]
+  },
+  {
+   "label": "U402",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2500.0,
+   "y": 832.1,
+   "fx": 0.8736,
+   "fy": 0.2797,
+   "conf": "clear",
+   "tip_alt": [
+    2500.0,
+    832.1
+   ],
+   "leader_start": [
+    2870.3,
+    885.2
+   ]
+  },
+  {
+   "label": "U401",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2437.9,
+   "y": 841.4,
+   "fx": 0.8494,
+   "fy": 0.289,
+   "conf": "clear",
+   "tip_alt": [
+    2437.9,
+    841.4
+   ],
+   "leader_start": [
+    2869.3,
+    966.0
+   ]
+  },
+  {
+   "label": "U400",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2249.8,
+   "y": 852.8,
+   "fx": 0.776,
+   "fy": 0.3003,
+   "conf": "probable",
+   "tip_alt": [
+    2249.8,
+    852.8
+   ],
+   "leader_start": [
+    2869.6,
+    1055.4
+   ]
+  },
+  {
+   "label": "U510",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2643.4,
+   "y": 1097.8,
+   "fx": 0.9295,
+   "fy": 0.544,
+   "conf": "probable",
+   "tip_alt": [
+    2643.4,
+    1097.8
+   ],
+   "leader_start": [
+    2868.8,
+    1138.2
+   ]
+  },
+  {
+   "label": "U509",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2485.4,
+   "y": 1191.8,
+   "fx": 0.8679,
+   "fy": 0.6376,
+   "conf": "clear",
+   "tip_alt": [
+    2485.4,
+    1191.8
+   ],
+   "leader_start": [
+    2871.1,
+    1224.3
+   ]
+  },
+  {
+   "label": "U504",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2665.9,
+   "y": 1258.6,
+   "fx": 0.9383,
+   "fy": 0.7041,
+   "conf": "clear",
+   "tip_alt": [
+    2665.9,
+    1258.6
+   ],
+   "leader_start": [
+    2869.5,
+    1310.2
+   ]
+  },
+  {
+   "label": "U505",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2519.1,
+   "y": 1253.2,
+   "fx": 0.8811,
+   "fy": 0.6988,
+   "conf": "unsure",
+   "tip_alt": [
+    2495.1,
+    1243.5
+   ],
+   "leader_start": [
+    2867.4,
+    1394.9
+   ]
+  },
+  {
+   "label": "Q301",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 432.5,
+   "y": 1437.0,
+   "fx": 0.0669,
+   "fy": 0.8816,
+   "conf": "unsure",
+   "tip_alt": [
+    466.4,
+    1405.9
+   ],
+   "leader_start": [
+    247.4,
+    1606.6
+   ]
+  },
+  {
+   "label": "Q301",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 465.9,
+   "y": 1418.7,
+   "fx": 0.0799,
+   "fy": 0.8634,
+   "conf": "unsure",
+   "tip_alt": [
+    483.0,
+    1399.2
+   ],
+   "leader_start": [
+    304.0,
+    1604.0
+   ]
+  },
+  {
+   "label": "Q301",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 467.1,
+   "y": 1444.0,
+   "fx": 0.0804,
+   "fy": 0.8886,
+   "conf": "unsure",
+   "tip_alt": [
+    492.8,
+    1405.9
+   ],
+   "leader_start": [
+    357.9,
+    1605.6
+   ]
+  },
+  {
+   "label": "Q300",
+   "kind": "leg",
+   "leg": "C",
+   "page": 18,
+   "x": 484.4,
+   "y": 1450.7,
+   "fx": 0.0872,
+   "fy": 0.8953,
+   "conf": "unsure",
+   "tip_alt": [
+    490.6,
+    1405.2
+   ],
+   "leader_start": [
+    463.5,
+    1605.3
+   ]
+  },
+  {
+   "label": "Q300",
+   "kind": "leg",
+   "leg": "B",
+   "page": 18,
+   "x": 504.5,
+   "y": 1437.0,
+   "fx": 0.095,
+   "fy": 0.8816,
+   "conf": "unsure",
+   "tip_alt": [
+    504.9,
+    1391.0
+   ],
+   "leader_start": [
+    503.1,
+    1605.0
+   ]
+  },
+  {
+   "label": "Q300",
+   "kind": "leg",
+   "leg": "E",
+   "page": 18,
+   "x": 517.4,
+   "y": 1435.1,
+   "fx": 0.1,
+   "fy": 0.8797,
+   "conf": "unsure",
+   "tip_alt": [
+    505.9,
+    1390.6
+   ],
+   "leader_start": [
+    562.4,
+    1609.4
+   ]
+  },
+  {
+   "label": "U106",
+   "kind": "pin1",
+   "page": 18,
+   "x": 766.2,
+   "y": 1234.0,
+   "fx": 0.1971,
+   "fy": 0.6796,
+   "conf": "unsure",
+   "tip_alt": [
+    765.9,
+    1201.0
+   ],
+   "leader_start": [
+    769.9,
+    1605.0
+   ]
+  },
+  {
+   "label": "U107",
+   "kind": "pin1",
+   "page": 18,
+   "x": 858.5,
+   "y": 1078.8,
+   "fx": 0.2331,
+   "fy": 0.5252,
+   "conf": "probable",
+   "tip_alt": [
+    857.8,
+    1065.8
+   ],
+   "leader_start": [
+    885.5,
+    1604.1
+   ]
+  },
+  {
+   "label": "U108",
+   "kind": "pin1",
+   "page": 18,
+   "x": 955.7,
+   "y": 1188.6,
+   "fx": 0.271,
+   "fy": 0.6344,
+   "conf": "unsure",
+   "tip_alt": [
+    952.9,
+    1155.7
+   ],
+   "leader_start": [
+    990.8,
+    1603.1
+   ]
+  },
+  {
+   "label": "U109",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1049.2,
+   "y": 1136.4,
+   "fx": 0.3075,
+   "fy": 0.5825,
+   "conf": "unsure",
+   "tip_alt": [
+    1049.2,
+    1136.4
+   ],
+   "leader_start": [
+    1096.0,
+    1604.1
+   ]
+  },
+  {
+   "label": "U302",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1155.9,
+   "y": 1099.8,
+   "fx": 0.3492,
+   "fy": 0.546,
+   "conf": "unsure",
+   "tip_alt": [
+    1153.0,
+    1063.9
+   ],
+   "leader_start": [
+    1197.3,
+    1603.1
+   ]
+  },
+  {
+   "label": "U603",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1322.4,
+   "y": 1296.6,
+   "fx": 0.4141,
+   "fy": 0.7418,
+   "conf": "clear",
+   "tip_alt": [
+    1322.4,
+    1296.6
+   ],
+   "leader_start": [
+    1305.7,
+    1603.1
+   ]
+  },
+  {
+   "label": "U606",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1416.7,
+   "y": 1295.1,
+   "fx": 0.4509,
+   "fy": 0.7404,
+   "conf": "probable",
+   "tip_alt": [
+    1416.7,
+    1295.1
+   ],
+   "leader_start": [
+    1421.2,
+    1602.0
+   ]
+  },
+  {
+   "label": "U612",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1538.8,
+   "y": 1330.6,
+   "fx": 0.4985,
+   "fy": 0.7758,
+   "conf": "clear",
+   "tip_alt": [
+    1538.8,
+    1330.6
+   ],
+   "leader_start": [
+    1522.1,
+    1602.1
+   ]
+  },
+  {
+   "label": "U607",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1616.0,
+   "y": 1255.2,
+   "fx": 0.5287,
+   "fy": 0.7007,
+   "conf": "unsure",
+   "tip_alt": [
+    1614.9,
+    1214.2
+   ],
+   "leader_start": [
+    1625.5,
+    1602.1
+   ]
+  },
+  {
+   "label": "U613",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1710.7,
+   "y": 1328.7,
+   "fx": 0.5656,
+   "fy": 0.7739,
+   "conf": "probable",
+   "tip_alt": [
+    1710.7,
+    1328.7
+   ],
+   "leader_start": [
+    1729.2,
+    1603.1
+   ]
+  },
+  {
+   "label": "U601",
+   "kind": "pin1",
+   "page": 18,
+   "x": 1800.2,
+   "y": 1326.3,
+   "fx": 0.6005,
+   "fy": 0.7715,
+   "conf": "unsure",
+   "tip_alt": [
+    1800.2,
+    1326.3
+   ],
+   "leader_start": [
+    1840.8,
+    1602.4
+   ]
+  },
+  {
+   "label": "U610",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2063.0,
+   "y": 1100.3,
+   "fx": 0.7031,
+   "fy": 0.5466,
+   "conf": "clear",
+   "tip_alt": [
+    2063.0,
+    1100.3
+   ],
+   "leader_start": [
+    1952.1,
+    1604.2
+   ]
+  },
+  {
+   "label": "U611",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2126.5,
+   "y": 1318.9,
+   "fx": 0.7279,
+   "fy": 0.7641,
+   "conf": "unsure",
+   "tip_alt": [
+    2138.0,
+    1274.3
+   ],
+   "leader_start": [
+    2053.3,
+    1602.6
+   ]
+  },
+  {
+   "label": "U609",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2264.3,
+   "y": 1326.0,
+   "fx": 0.7816,
+   "fy": 0.7711,
+   "conf": "clear",
+   "tip_alt": [
+    2264.3,
+    1326.0
+   ],
+   "leader_start": [
+    2161.2,
+    1603.5
+   ]
+  },
+  {
+   "label": "U507",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2356.9,
+   "y": 1425.8,
+   "fx": 0.8177,
+   "fy": 0.8704,
+   "conf": "clear",
+   "tip_alt": [
+    2356.9,
+    1425.8
+   ],
+   "leader_start": [
+    2266.3,
+    1605.2
+   ]
+  },
+  {
+   "label": "U608",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2410.1,
+   "y": 1323.4,
+   "fx": 0.8385,
+   "fy": 0.7686,
+   "conf": "unsure",
+   "tip_alt": [
+    2415.4,
+    1281.8
+   ],
+   "leader_start": [
+    2374.7,
+    1604.2
+   ]
+  },
+  {
+   "label": "U503",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2493.5,
+   "y": 1348.4,
+   "fx": 0.871,
+   "fy": 0.7934,
+   "conf": "unsure",
+   "tip_alt": [
+    2493.5,
+    1348.4
+   ],
+   "leader_start": [
+    2479.3,
+    1602.0
+   ]
+  },
+  {
+   "label": "U506",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2580.6,
+   "y": 1413.0,
+   "fx": 0.905,
+   "fy": 0.8577,
+   "conf": "clear",
+   "tip_alt": [
+    2580.6,
+    1413.0
+   ],
+   "leader_start": [
+    2578.1,
+    1600.0
+   ]
+  },
+  {
+   "label": "U508",
+   "kind": "pin1",
+   "page": 18,
+   "x": 2668.8,
+   "y": 1409.7,
+   "fx": 0.9394,
+   "fy": 0.8544,
+   "conf": "probable",
+   "tip_alt": [
+    2668.8,
+    1409.7
+   ],
+   "leader_start": [
+    2683.5,
+    1601.1
+   ]
+  },
+  {
+   "label": "U102",
+   "kind": "pin1",
+   "page": 18,
+   "x": 365.7,
+   "y": 1226.0,
+   "fx": 0.0409,
+   "fy": 0.6717,
+   "conf": "unsure",
+   "tip_alt": [
+    398.5,
+    1206.8
+   ],
+   "leader_start": [
+    210.5,
+    1317.1
+   ]
+  },
+  {
+   "label": "U103",
+   "kind": "pin1",
+   "page": 18,
+   "x": 477.5,
+   "y": 1211.6,
+   "fx": 0.0845,
+   "fy": 0.6573,
+   "conf": "probable",
+   "tip_alt": [
+    477.5,
+    1211.6
+   ],
+   "leader_start": [
+    211.3,
+    1398.0
+   ]
+  },
+  {
+   "label": "U104",
+   "kind": "pin1",
+   "page": 18,
+   "x": 582.6,
+   "y": 1209.9,
+   "fx": 0.1255,
+   "fy": 0.6556,
+   "conf": "unsure",
+   "tip_alt": [
+    608.6,
+    1191.2
+   ],
+   "leader_start": [
+    207.6,
+    1478.0
+   ]
+  },
+  {
+   "label": "U105",
+   "kind": "pin1",
+   "page": 18,
+   "x": 678.8,
+   "y": 1209.4,
+   "fx": 0.163,
+   "fy": 0.6551,
+   "conf": "unsure",
+   "tip_alt": [
+    678.8,
+    1209.4
+   ],
+   "leader_start": [
+    210.6,
+    1565.2
+   ]
+  },
+  {
+   "label": "L201",
+   "kind": "part",
+   "page": 20,
+   "x": 417.3,
+   "y": 575.4,
+   "fx": 0.061,
+   "fy": 0.0242,
+   "conf": "unsure",
+   "page_xy": [
+    412.7,
+    596.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    244.2,
+    407.8
+   ],
+   "leader_dir_page": [
+    0.66615,
+    0.74582
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R207",
+   "kind": "part",
+   "page": 20,
+   "x": 612.9,
+   "y": 776.8,
+   "fx": 0.1373,
+   "fy": 0.2246,
+   "conf": "unsure",
+   "page_xy": [
+    609.7,
+    797.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    345.9,
+    408.1
+   ],
+   "leader_dir_page": [
+    0.56136,
+    0.82757
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R205",
+   "kind": "part",
+   "page": 20,
+   "x": 624.5,
+   "y": 755.3,
+   "fx": 0.1418,
+   "fy": 0.2033,
+   "conf": "unsure",
+   "page_xy": [
+    621.2,
+    775.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    452.1,
+    407.5
+   ],
+   "leader_dir_page": [
+    0.41758,
+    0.90864
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L101",
+   "kind": "part",
+   "page": 20,
+   "x": 698.9,
+   "y": 630.8,
+   "fx": 0.1709,
+   "fy": 0.0794,
+   "conf": "unsure",
+   "page_xy": [
+    694.8,
+    650.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    659.2,
+    405.8
+   ],
+   "leader_dir_page": [
+    0.1441,
+    0.98956
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L404",
+   "kind": "part",
+   "page": 20,
+   "x": 898.4,
+   "y": 678.2,
+   "fx": 0.2487,
+   "fy": 0.1265,
+   "conf": "unsure",
+   "page_xy": [
+    894.7,
+    696.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    770.7,
+    404.7
+   ],
+   "leader_dir_page": [
+    0.3911,
+    0.92035
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L600",
+   "kind": "part",
+   "page": 20,
+   "x": 1107.8,
+   "y": 653.2,
+   "fx": 0.3304,
+   "fy": 0.1017,
+   "conf": "unsure",
+   "page_xy": [
+    1104.0,
+    670.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    870.4,
+    402.8
+   ],
+   "leader_dir_page": [
+    0.65801,
+    0.75301
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "CR502",
+   "kind": "part",
+   "page": 20,
+   "x": 1300.6,
+   "y": 791.1,
+   "fx": 0.4056,
+   "fy": 0.2389,
+   "conf": "unsure",
+   "page_xy": [
+    1297.8,
+    807.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    982.2,
+    398.9
+   ],
+   "leader_dir_page": [
+    0.61171,
+    0.79108
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R608",
+   "kind": "part",
+   "page": 20,
+   "x": 1447.1,
+   "y": 977.5,
+   "fx": 0.4628,
+   "fy": 0.4244,
+   "conf": "unsure",
+   "page_xy": [
+    1445.6,
+    992.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1098.1,
+    401.4
+   ],
+   "leader_dir_page": [
+    0.50654,
+    0.86222
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R607",
+   "kind": "part",
+   "page": 20,
+   "x": 1461.8,
+   "y": 961.0,
+   "fx": 0.4685,
+   "fy": 0.408,
+   "conf": "unsure",
+   "page_xy": [
+    1460.1,
+    976.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1197.7,
+    400.2
+   ],
+   "leader_dir_page": [
+    0.4146,
+    0.91
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L603",
+   "kind": "part",
+   "page": 20,
+   "x": 1471.0,
+   "y": 747.8,
+   "fx": 0.4721,
+   "fy": 0.1958,
+   "conf": "unsure",
+   "page_xy": [
+    1467.9,
+    762.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1305.9,
+    400.1
+   ],
+   "leader_dir_page": [
+    0.40795,
+    0.913
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R600",
+   "kind": "part",
+   "page": 20,
+   "x": 1629.8,
+   "y": 1094.9,
+   "fx": 0.534,
+   "fy": 0.5412,
+   "conf": "unsure",
+   "page_xy": [
+    1629.1,
+    1109.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1406.4,
+    401.6
+   ],
+   "leader_dir_page": [
+    0.30013,
+    0.9539
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R601",
+   "kind": "part",
+   "page": 20,
+   "x": 1589.6,
+   "y": 772.8,
+   "fx": 0.5184,
+   "fy": 0.2207,
+   "conf": "unsure",
+   "page_xy": [
+    1586.7,
+    786.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1512.2,
+    399.0
+   ],
+   "leader_dir_page": [
+    0.18864,
+    0.98205
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "C502",
+   "kind": "part",
+   "page": 20,
+   "x": 1721.3,
+   "y": 653.7,
+   "fx": 0.5698,
+   "fy": 0.1021,
+   "conf": "unsure",
+   "page_xy": [
+    1717.7,
+    666.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1618.1,
+    398.6
+   ],
+   "leader_dir_page": [
+    0.34806,
+    0.93747
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "CR500",
+   "kind": "part",
+   "page": 20,
+   "x": 1815.6,
+   "y": 655.6,
+   "fx": 0.6066,
+   "fy": 0.1041,
+   "conf": "unsure",
+   "page_xy": [
+    1812.1,
+    668.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1833.2,
+    397.9
+   ],
+   "leader_dir_page": [
+    -0.07819,
+    0.99694
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "Y600",
+   "kind": "part",
+   "page": 20,
+   "x": 1874.5,
+   "y": 958.6,
+   "fx": 0.6296,
+   "fy": 0.4056,
+   "conf": "unsure",
+   "page_xy": [
+    1873.0,
+    971.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1938.0,
+    395.9
+   ],
+   "leader_dir_page": [
+    -0.11216,
+    0.99369
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "C505",
+   "kind": "part",
+   "page": 20,
+   "x": 2012.2,
+   "y": 631.9,
+   "fx": 0.6833,
+   "fy": 0.0805,
+   "conf": "unsure",
+   "page_xy": [
+    2008.6,
+    643.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2041.6,
+    396.2
+   ],
+   "leader_dir_page": [
+    -0.13254,
+    0.99118
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R501",
+   "kind": "part",
+   "page": 20,
+   "x": 1976.5,
+   "y": 807.4,
+   "fx": 0.6693,
+   "fy": 0.2551,
+   "conf": "unsure",
+   "page_xy": [
+    1974.0,
+    819.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2144.5,
+    396.2
+   ],
+   "leader_dir_page": [
+    -0.37389,
+    0.92747
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R409",
+   "kind": "part",
+   "page": 20,
+   "x": 2073.6,
+   "y": 672.7,
+   "fx": 0.7072,
+   "fy": 0.1211,
+   "conf": "unsure",
+   "page_xy": [
+    2070.3,
+    683.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2261.8,
+    394.2
+   ],
+   "leader_dir_page": [
+    -0.55203,
+    0.83383
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R406",
+   "kind": "part",
+   "page": 20,
+   "x": 2086.6,
+   "y": 694.8,
+   "fx": 0.7123,
+   "fy": 0.1431,
+   "conf": "unsure",
+   "page_xy": [
+    2083.5,
+    705.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2374.3,
+    394.3
+   ],
+   "leader_dir_page": [
+    -0.68271,
+    0.73069
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "CR402",
+   "kind": "part",
+   "page": 20,
+   "x": 2165.2,
+   "y": 717.5,
+   "fx": 0.7429,
+   "fy": 0.1656,
+   "conf": "unsure",
+   "page_xy": [
+    2162.1,
+    727.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2468.1,
+    395.1
+   ],
+   "leader_dir_page": [
+    -0.67697,
+    0.73601
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L500",
+   "kind": "part",
+   "page": 20,
+   "x": 2088.8,
+   "y": 822.7,
+   "fx": 0.7132,
+   "fy": 0.2703,
+   "conf": "unsure",
+   "page_xy": [
+    2086.5,
+    833.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2584.1,
+    391.0
+   ],
+   "leader_dir_page": [
+    -0.74719,
+    0.66461
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "C407",
+   "kind": "part",
+   "page": 20,
+   "x": 2294.8,
+   "y": 792.2,
+   "fx": 0.7935,
+   "fy": 0.24,
+   "conf": "unsure",
+   "page_xy": [
+    2292.3,
+    801.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2676.0,
+    393.9
+   ],
+   "leader_dir_page": [
+    -0.68518,
+    0.72838
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L403",
+   "kind": "part",
+   "page": 20,
+   "x": 2593.4,
+   "y": 560.6,
+   "fx": 0.91,
+   "fy": 0.0096,
+   "conf": "unsure",
+   "page_xy": [
+    2589.5,
+    568.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2783.2,
+    390.1
+   ],
+   "leader_dir_page": [
+    -0.73659,
+    0.67634
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "J400",
+   "kind": "part",
+   "page": 20,
+   "x": 2688.3,
+   "y": 559.1,
+   "fx": 0.947,
+   "fy": 0.008,
+   "conf": "unsure",
+   "page_xy": [
+    2684.4,
+    565.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2863.9,
+    423.6
+   ],
+   "leader_dir_page": [
+    -0.78392,
+    0.62086
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L402",
+   "kind": "part",
+   "page": 20,
+   "x": 2725.7,
+   "y": 604.6,
+   "fx": 0.9617,
+   "fy": 0.0533,
+   "conf": "unsure",
+   "page_xy": [
+    2722.1,
+    611.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2867.4,
+    510.1
+   ],
+   "leader_dir_page": [
+    -0.82081,
+    0.5712
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R416",
+   "kind": "part",
+   "page": 20,
+   "x": 2692.1,
+   "y": 675.4,
+   "fx": 0.9485,
+   "fy": 0.1238,
+   "conf": "unsure",
+   "page_xy": [
+    2689.0,
+    682.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2864.7,
+    602.5
+   ],
+   "leader_dir_page": [
+    -0.91039,
+    0.41375
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L401",
+   "kind": "part",
+   "page": 20,
+   "x": 2671.6,
+   "y": 735.7,
+   "fx": 0.9406,
+   "fy": 0.1838,
+   "conf": "unsure",
+   "page_xy": [
+    2668.9,
+    742.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2865.5,
+    684.7
+   ],
+   "leader_dir_page": [
+    -0.95887,
+    0.28383
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "C405",
+   "kind": "part",
+   "page": 20,
+   "x": 2750.5,
+   "y": 755.8,
+   "fx": 0.9713,
+   "fy": 0.2038,
+   "conf": "unsure",
+   "page_xy": [
+    2748.0,
+    762.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2869.0,
+    763.0
+   ],
+   "leader_dir_page": [
+    -0.99999,
+    -0.00407
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L400",
+   "kind": "part",
+   "page": 20,
+   "x": 2665.1,
+   "y": 783.3,
+   "fx": 0.938,
+   "fy": 0.2312,
+   "conf": "unsure",
+   "page_xy": [
+    2662.7,
+    790.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2868.4,
+    849.6
+   ],
+   "leader_dir_page": [
+    -0.9613,
+    -0.27549
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R510",
+   "kind": "part",
+   "page": 20,
+   "x": 2480.2,
+   "y": 849.5,
+   "fx": 0.8658,
+   "fy": 0.297,
+   "conf": "unsure",
+   "page_xy": [
+    2478.1,
+    858.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2866.3,
+    936.5
+   ],
+   "leader_dir_page": [
+    -0.98022,
+    -0.19792
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R415",
+   "kind": "part",
+   "page": 20,
+   "x": 2638.2,
+   "y": 947.5,
+   "fx": 0.9275,
+   "fy": 0.3946,
+   "conf": "unsure",
+   "page_xy": [
+    2636.9,
+    955.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2870.5,
+    1022.2
+   ],
+   "leader_dir_page": [
+    -0.96131,
+    -0.27546
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "J500",
+   "kind": "part",
+   "page": 20,
+   "x": 2511.6,
+   "y": 988.7,
+   "fx": 0.8781,
+   "fy": 0.4355,
+   "conf": "unsure",
+   "page_xy": [
+    2510.6,
+    997.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2868.4,
+    1102.5
+   ],
+   "leader_dir_page": [
+    -0.95941,
+    -0.28202
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "P100A",
+   "kind": "part",
+   "page": 20,
+   "x": 2778.1,
+   "y": 1216.8,
+   "fx": 0.9821,
+   "fy": 0.6625,
+   "conf": "unsure",
+   "page_xy": [
+    2778.6,
+    1224.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2870.8,
+    1197.5
+   ],
+   "leader_dir_page": [
+    -0.96046,
+    0.27842
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "J201",
+   "kind": "part",
+   "page": 20,
+   "x": 351.1,
+   "y": 575.4,
+   "fx": 0.0351,
+   "fy": 0.0243,
+   "conf": "unsure",
+   "page_xy": [
+    346.4,
+    597.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    205.5,
+    456.5
+   ],
+   "leader_dir_page": [
+    0.70828,
+    0.70593
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L107",
+   "kind": "part",
+   "page": 20,
+   "x": 607.4,
+   "y": 933.6,
+   "fx": 0.1351,
+   "fy": 0.3807,
+   "conf": "unsure",
+   "page_xy": [
+    605.3,
+    954.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    206.3,
+    552.7
+   ],
+   "leader_dir_page": [
+    0.70494,
+    0.70926
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "CR201",
+   "kind": "part",
+   "page": 20,
+   "x": 364.2,
+   "y": 760.8,
+   "fx": 0.0403,
+   "fy": 0.2087,
+   "conf": "unsure",
+   "page_xy": [
+    360.9,
+    782.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    207.4,
+    623.6
+   ],
+   "leader_dir_page": [
+    0.69461,
+    0.71939
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L200",
+   "kind": "part",
+   "page": 20,
+   "x": 331.9,
+   "y": 763.3,
+   "fx": 0.0277,
+   "fy": 0.2113,
+   "conf": "unsure",
+   "page_xy": [
+    328.6,
+    785.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    208.1,
+    708.4
+   ],
+   "leader_dir_page": [
+    0.8426,
+    0.53854
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "CR202",
+   "kind": "part",
+   "page": 20,
+   "x": 372.3,
+   "y": 820.4,
+   "fx": 0.0434,
+   "fy": 0.268,
+   "conf": "unsure",
+   "page_xy": [
+    369.3,
+    842.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    208.6,
+    793.2
+   ],
+   "leader_dir_page": [
+    0.95651,
+    0.29169
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L203",
+   "kind": "part",
+   "page": 20,
+   "x": 499.7,
+   "y": 936.9,
+   "fx": 0.0932,
+   "fy": 0.384,
+   "conf": "unsure",
+   "page_xy": [
+    497.6,
+    958.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    209.3,
+    875.2
+   ],
+   "leader_dir_page": [
+    0.96092,
+    0.27684
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L202",
+   "kind": "part",
+   "page": 20,
+   "x": 504.5,
+   "y": 954.7,
+   "fx": 0.095,
+   "fy": 0.4017,
+   "conf": "unsure",
+   "page_xy": [
+    502.5,
+    976.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    207.9,
+    960.9
+   ],
+   "leader_dir_page": [
+    0.99869,
+    0.0512
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "Y100",
+   "kind": "part",
+   "page": 20,
+   "x": 356.9,
+   "y": 997.5,
+   "fx": 0.0374,
+   "fy": 0.4443,
+   "conf": "unsure",
+   "page_xy": [
+    355.1,
+    1019.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    210.1,
+    1049.7
+   ],
+   "leader_dir_page": [
+    0.97941,
+    -0.20186
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L102",
+   "kind": "part",
+   "page": 20,
+   "x": 353.2,
+   "y": 1127.2,
+   "fx": 0.036,
+   "fy": 0.5733,
+   "conf": "unsure",
+   "page_xy": [
+    352.3,
+    1149.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    213.0,
+    1128.2
+   ],
+   "leader_dir_page": [
+    0.98826,
+    0.1528
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L103",
+   "kind": "part",
+   "page": 20,
+   "x": 320.0,
+   "y": 1202.3,
+   "fx": 0.023,
+   "fy": 0.648,
+   "conf": "unsure",
+   "page_xy": [
+    319.6,
+    1225.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    211.1,
+    1215.1
+   ],
+   "leader_dir_page": [
+    0.99574,
+    0.09226
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R309",
+   "kind": "part",
+   "page": 20,
+   "x": 278.9,
+   "y": 1280.4,
+   "fx": 0.007,
+   "fy": 0.7258,
+   "conf": "unsure",
+   "page_xy": [
+    279.0,
+    1303.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    213.0,
+    1304.0
+   ],
+   "leader_dir_page": [
+    0.99999,
+    -0.00408
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R310",
+   "kind": "part",
+   "page": 20,
+   "x": 279.0,
+   "y": 1356.1,
+   "fx": 0.007,
+   "fy": 0.8011,
+   "conf": "unsure",
+   "page_xy": [
+    279.6,
+    1379.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    214.8,
+    1385.2
+   ],
+   "leader_dir_page": [
+    0.99622,
+    -0.0869
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "J300",
+   "kind": "part",
+   "page": 20,
+   "x": 274.1,
+   "y": 1437.8,
+   "fx": 0.0051,
+   "fy": 0.8824,
+   "conf": "unsure",
+   "page_xy": [
+    275.3,
+    1461.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    213.9,
+    1469.9
+   ],
+   "leader_dir_page": [
+    0.99063,
+    -0.1366
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L309",
+   "kind": "part",
+   "page": 20,
+   "x": 280.0,
+   "y": 1513.6,
+   "fx": 0.0074,
+   "fy": 0.9578,
+   "conf": "unsure",
+   "page_xy": [
+    281.7,
+    1537.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    215.4,
+    1552.5
+   ],
+   "leader_dir_page": [
+    0.97471,
+    -0.22346
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L308",
+   "kind": "part",
+   "page": 20,
+   "x": 860.2,
+   "y": 1381.4,
+   "fx": 0.2338,
+   "fy": 0.8263,
+   "conf": "unsure",
+   "page_xy": [
+    861.2,
+    1401.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    215.9,
+    1642.6
+   ],
+   "leader_dir_page": [
+    0.9366,
+    -0.3504
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R315",
+   "kind": "part",
+   "page": 20,
+   "x": 791.9,
+   "y": 1430.9,
+   "fx": 0.2071,
+   "fy": 0.8756,
+   "conf": "unsure",
+   "page_xy": [
+    793.2,
+    1451.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    216.9,
+    1700.8
+   ],
+   "leader_dir_page": [
+    0.91766,
+    -0.39736
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L310",
+   "kind": "part",
+   "page": 20,
+   "x": 938.0,
+   "y": 1372.5,
+   "fx": 0.2641,
+   "fy": 0.8174,
+   "conf": "unsure",
+   "page_xy": [
+    938.9,
+    1391.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    220.2,
+    1745.3
+   ],
+   "leader_dir_page": [
+    0.89733,
+    -0.44135
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L311",
+   "kind": "part",
+   "page": 20,
+   "x": 978.4,
+   "y": 1373.0,
+   "fx": 0.2799,
+   "fy": 0.8179,
+   "conf": "unsure",
+   "page_xy": [
+    979.4,
+    1392.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    272.3,
+    1770.5
+   ],
+   "leader_dir_page": [
+    0.88169,
+    -0.47183
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "J100",
+   "kind": "part",
+   "page": 20,
+   "x": 801.3,
+   "y": 1495.7,
+   "fx": 0.2108,
+   "fy": 0.94,
+   "conf": "unsure",
+   "page_xy": [
+    803.1,
+    1516.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    366.8,
+    1774.3
+   ],
+   "leader_dir_page": [
+    0.86051,
+    -0.50944
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R316",
+   "kind": "part",
+   "page": 20,
+   "x": 1097.1,
+   "y": 1332.7,
+   "fx": 0.3262,
+   "fy": 0.7778,
+   "conf": "unsure",
+   "page_xy": [
+    1097.9,
+    1350.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    459.0,
+    1773.5
+   ],
+   "leader_dir_page": [
+    0.834,
+    -0.55177
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L312",
+   "kind": "part",
+   "page": 20,
+   "x": 1017.2,
+   "y": 1395.8,
+   "fx": 0.295,
+   "fy": 0.8406,
+   "conf": "unsure",
+   "page_xy": [
+    1018.3,
+    1414.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    574.0,
+    1773.3
+   ],
+   "leader_dir_page": [
+    0.7781,
+    -0.62814
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L313",
+   "kind": "part",
+   "page": 20,
+   "x": 1066.8,
+   "y": 1381.5,
+   "fx": 0.3144,
+   "fy": 0.8264,
+   "conf": "unsure",
+   "page_xy": [
+    1067.9,
+    1400.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    684.3,
+    1774.3
+   ],
+   "leader_dir_page": [
+    0.71574,
+    -0.69837
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R306",
+   "kind": "part",
+   "page": 20,
+   "x": 1085.3,
+   "y": 1388.7,
+   "fx": 0.3216,
+   "fy": 0.8335,
+   "conf": "unsure",
+   "page_xy": [
+    1086.5,
+    1407.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    780.8,
+    1770.7
+   ],
+   "leader_dir_page": [
+    0.64346,
+    -0.76548
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R330",
+   "kind": "part",
+   "page": 20,
+   "x": 1099.3,
+   "y": 1416.4,
+   "fx": 0.3271,
+   "fy": 0.8611,
+   "conf": "unsure",
+   "page_xy": [
+    1100.7,
+    1434.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    894.5,
+    1769.3
+   ],
+   "leader_dir_page": [
+    0.52469,
+    -0.85129
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R302",
+   "kind": "part",
+   "page": 20,
+   "x": 1144.8,
+   "y": 1415.2,
+   "fx": 0.3448,
+   "fy": 0.8599,
+   "conf": "unsure",
+   "page_xy": [
+    1146.2,
+    1433.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    999.7,
+    1769.7
+   ],
+   "leader_dir_page": [
+    0.39915,
+    -0.91689
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R317",
+   "kind": "part",
+   "page": 20,
+   "x": 1204.2,
+   "y": 1370.9,
+   "fx": 0.368,
+   "fy": 0.8158,
+   "conf": "unsure",
+   "page_xy": [
+    1205.2,
+    1388.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1105.4,
+    1767.6
+   ],
+   "leader_dir_page": [
+    0.25457,
+    -0.96706
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L105",
+   "kind": "part",
+   "page": 20,
+   "x": 1327.7,
+   "y": 1404.9,
+   "fx": 0.4162,
+   "fy": 0.8497,
+   "conf": "unsure",
+   "page_xy": [
+    1329.0,
+    1421.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1207.5,
+    1769.2
+   ],
+   "leader_dir_page": [
+    0.33025,
+    -0.94389
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L114",
+   "kind": "part",
+   "page": 20,
+   "x": 1334.6,
+   "y": 1489.1,
+   "fx": 0.4189,
+   "fy": 0.9335,
+   "conf": "unsure",
+   "page_xy": [
+    1336.5,
+    1506.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1314.3,
+    1769.2
+   ],
+   "leader_dir_page": [
+    0.08406,
+    -0.99646
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L106",
+   "kind": "part",
+   "page": 20,
+   "x": 1360.5,
+   "y": 1432.9,
+   "fx": 0.429,
+   "fy": 0.8775,
+   "conf": "unsure",
+   "page_xy": [
+    1362.0,
+    1449.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1421.0,
+    1767.2
+   ],
+   "leader_dir_page": [
+    -0.18245,
+    -0.98322
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L113",
+   "kind": "part",
+   "page": 20,
+   "x": 1438.7,
+   "y": 1379.6,
+   "fx": 0.4595,
+   "fy": 0.8245,
+   "conf": "unsure",
+   "page_xy": [
+    1439.9,
+    1395.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1528.9,
+    1767.3
+   ],
+   "leader_dir_page": [
+    -0.23296,
+    -0.97249
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L115",
+   "kind": "part",
+   "page": 20,
+   "x": 1491.6,
+   "y": 1486.6,
+   "fx": 0.4802,
+   "fy": 0.9309,
+   "conf": "unsure",
+   "page_xy": [
+    1493.6,
+    1502.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1629.7,
+    1767.7
+   ],
+   "leader_dir_page": [
+    -0.45669,
+    -0.88963
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L111",
+   "kind": "part",
+   "page": 20,
+   "x": 1567.2,
+   "y": 1411.4,
+   "fx": 0.5096,
+   "fy": 0.8562,
+   "conf": "unsure",
+   "page_xy": [
+    1568.7,
+    1426.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1738.2,
+    1766.9
+   ],
+   "leader_dir_page": [
+    -0.44616,
+    -0.89495
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L110",
+   "kind": "part",
+   "page": 20,
+   "x": 1732.5,
+   "y": 1542.1,
+   "fx": 0.5741,
+   "fy": 0.9861,
+   "conf": "unsure",
+   "page_xy": [
+    1734.9,
+    1556.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1844.7,
+    1766.7
+   ],
+   "leader_dir_page": [
+    -0.46316,
+    -0.88628
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L112",
+   "kind": "part",
+   "page": 20,
+   "x": 1737.2,
+   "y": 1440.9,
+   "fx": 0.576,
+   "fy": 0.8854,
+   "conf": "unsure",
+   "page_xy": [
+    1738.9,
+    1455.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1946.2,
+    1766.5
+   ],
+   "leader_dir_page": [
+    -0.55423,
+    -0.83236
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L108",
+   "kind": "part",
+   "page": 20,
+   "x": 1801.6,
+   "y": 1418.2,
+   "fx": 0.6011,
+   "fy": 0.8629,
+   "conf": "unsure",
+   "page_xy": [
+    1803.2,
+    1432.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2054.0,
+    1762.8
+   ],
+   "leader_dir_page": [
+    -0.60416,
+    -0.79686
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L602",
+   "kind": "part",
+   "page": 20,
+   "x": 1862.6,
+   "y": 1314.8,
+   "fx": 0.6249,
+   "fy": 0.76,
+   "conf": "unsure",
+   "page_xy": [
+    1863.5,
+    1328.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2157.1,
+    1764.6
+   ],
+   "leader_dir_page": [
+    -0.55827,
+    -0.82966
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L109",
+   "kind": "part",
+   "page": 20,
+   "x": 2008.4,
+   "y": 1410.2,
+   "fx": 0.6818,
+   "fy": 0.8549,
+   "conf": "unsure",
+   "page_xy": [
+    2010.0,
+    1422.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2267.0,
+    1763.7
+   ],
+   "leader_dir_page": [
+    -0.60185,
+    -0.79861
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R603",
+   "kind": "part",
+   "page": 20,
+   "x": 1946.6,
+   "y": 1250.8,
+   "fx": 0.6577,
+   "fy": 0.6963,
+   "conf": "unsure",
+   "page_xy": [
+    1947.1,
+    1263.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2374.5,
+    1762.5
+   ],
+   "leader_dir_page": [
+    -0.6505,
+    -0.7595
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L604",
+   "kind": "part",
+   "page": 20,
+   "x": 2050.8,
+   "y": 1312.8,
+   "fx": 0.6983,
+   "fy": 0.758,
+   "conf": "unsure",
+   "page_xy": [
+    2051.8,
+    1324.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2482.2,
+    1762.8
+   ],
+   "leader_dir_page": [
+    -0.70111,
+    -0.71305
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "L501",
+   "kind": "part",
+   "page": 20,
+   "x": 2276.2,
+   "y": 1397.5,
+   "fx": 0.7863,
+   "fy": 0.8422,
+   "conf": "unsure",
+   "page_xy": [
+    2277.8,
+    1408.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2592.1,
+    1761.8
+   ],
+   "leader_dir_page": [
+    -0.66441,
+    -0.74736
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R203",
+   "kind": "part",
+   "page": 22,
+   "x": 418.0,
+   "y": 745.5,
+   "fx": 0.0613,
+   "fy": 0.1936,
+   "conf": "unsure",
+   "page_xy": [
+    412.5,
+    820.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    203.2,
+    598.8
+   ],
+   "leader_dir_page": [
+    0.6864,
+    0.72722
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R209",
+   "kind": "part",
+   "page": 22,
+   "x": 336.2,
+   "y": 582.6,
+   "fx": 0.0293,
+   "fy": 0.0314,
+   "conf": "unsure",
+   "page_xy": [
+    331.4,
+    656.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    292.4,
+    595.1
+   ],
+   "leader_dir_page": [
+    0.53374,
+    0.84565
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R202",
+   "kind": "part",
+   "page": 22,
+   "x": 420.5,
+   "y": 575.0,
+   "fx": 0.0622,
+   "fy": 0.0239,
+   "conf": "unsure",
+   "page_xy": [
+    415.6,
+    649.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    395.4,
+    597.5
+   ],
+   "leader_dir_page": [
+    0.36173,
+    0.93228
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R204",
+   "kind": "part",
+   "page": 22,
+   "x": 510.2,
+   "y": 648.7,
+   "fx": 0.0972,
+   "fy": 0.0972,
+   "conf": "unsure",
+   "page_xy": [
+    505.0,
+    724.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    507.1,
+    598.0
+   ],
+   "leader_dir_page": [
+    -0.01613,
+    0.99987
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R200",
+   "kind": "part",
+   "page": 22,
+   "x": 580.4,
+   "y": 648.9,
+   "fx": 0.1246,
+   "fy": 0.0974,
+   "conf": "unsure",
+   "page_xy": [
+    575.2,
+    724.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    610.8,
+    597.4
+   ],
+   "leader_dir_page": [
+    -0.26998,
+    0.96287
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R519",
+   "kind": "part",
+   "page": 22,
+   "x": 1079.4,
+   "y": 756.8,
+   "fx": 0.3193,
+   "fy": 0.2048,
+   "conf": "unsure",
+   "page_xy": [
+    1073.3,
+    834.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    743.0,
+    600.6
+   ],
+   "leader_dir_page": [
+    0.81576,
+    0.57839
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R520",
+   "kind": "part",
+   "page": 22,
+   "x": 1101.9,
+   "y": 691.6,
+   "fx": 0.3281,
+   "fy": 0.1399,
+   "conf": "unsure",
+   "page_xy": [
+    1096.1,
+    769.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    848.9,
+    599.7
+   ],
+   "leader_dir_page": [
+    0.82412,
+    0.56642
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R521",
+   "kind": "part",
+   "page": 22,
+   "x": 1140.6,
+   "y": 662.6,
+   "fx": 0.3432,
+   "fy": 0.1111,
+   "conf": "unsure",
+   "page_xy": [
+    1134.9,
+    740.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    949.3,
+    598.3
+   ],
+   "leader_dir_page": [
+    0.79342,
+    0.60868
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R522",
+   "kind": "part",
+   "page": 22,
+   "x": 1313.1,
+   "y": 757.7,
+   "fx": 0.4105,
+   "fy": 0.2056,
+   "conf": "unsure",
+   "page_xy": [
+    1306.9,
+    836.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1061.9,
+    601.0
+   ],
+   "leader_dir_page": [
+    0.72045,
+    0.6935
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R524",
+   "kind": "part",
+   "page": 22,
+   "x": 1308.4,
+   "y": 710.7,
+   "fx": 0.4087,
+   "fy": 0.1589,
+   "conf": "unsure",
+   "page_xy": [
+    1302.4,
+    789.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1159.0,
+    601.0
+   ],
+   "leader_dir_page": [
+    0.6047,
+    0.79645
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R402",
+   "kind": "part",
+   "page": 22,
+   "x": 1286.6,
+   "y": 617.0,
+   "fx": 0.4002,
+   "fy": 0.0657,
+   "conf": "probable",
+   "page_xy": [
+    1281.0,
+    695.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1251.9,
+    600.0
+   ],
+   "leader_dir_page": [
+    0.29055,
+    0.95686
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R414",
+   "kind": "part",
+   "page": 22,
+   "x": 1381.5,
+   "y": 621.7,
+   "fx": 0.4372,
+   "fy": 0.0704,
+   "conf": "probable",
+   "page_xy": [
+    1375.8,
+    700.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1356.5,
+    601.7
+   ],
+   "leader_dir_page": [
+    0.19135,
+    0.98152
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R516",
+   "kind": "part",
+   "page": 22,
+   "x": 1507.2,
+   "y": 804.0,
+   "fx": 0.4862,
+   "fy": 0.2517,
+   "conf": "unsure",
+   "page_xy": [
+    1500.7,
+    884.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1469.3,
+    600.9
+   ],
+   "leader_dir_page": [
+    0.11037,
+    0.99389
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R404",
+   "kind": "part",
+   "page": 22,
+   "x": 1523.9,
+   "y": 622.4,
+   "fx": 0.4927,
+   "fy": 0.071,
+   "conf": "unsure",
+   "page_xy": [
+    1518.0,
+    702.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1565.6,
+    601.8
+   ],
+   "leader_dir_page": [
+    -0.42854,
+    0.90352
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R405",
+   "kind": "part",
+   "page": 22,
+   "x": 1614.8,
+   "y": 619.1,
+   "fx": 0.5282,
+   "fy": 0.0678,
+   "conf": "unsure",
+   "page_xy": [
+    1608.9,
+    699.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1666.6,
+    602.1
+   ],
+   "leader_dir_page": [
+    -0.51062,
+    0.85981
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R511",
+   "kind": "part",
+   "page": 22,
+   "x": 1656.2,
+   "y": 681.7,
+   "fx": 0.5444,
+   "fy": 0.13,
+   "conf": "unsure",
+   "page_xy": [
+    1650.0,
+    762.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1763.1,
+    603.3
+   ],
+   "leader_dir_page": [
+    -0.57987,
+    0.81471
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R403",
+   "kind": "part",
+   "page": 22,
+   "x": 1706.9,
+   "y": 623.4,
+   "fx": 0.5641,
+   "fy": 0.0721,
+   "conf": "unsure",
+   "page_xy": [
+    1700.9,
+    704.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1869.5,
+    600.1
+   ],
+   "leader_dir_page": [
+    -0.85139,
+    0.52453
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R502",
+   "kind": "part",
+   "page": 22,
+   "x": 1686.3,
+   "y": 693.9,
+   "fx": 0.5561,
+   "fy": 0.1422,
+   "conf": "unsure",
+   "page_xy": [
+    1680.1,
+    774.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1968.1,
+    601.5
+   ],
+   "leader_dir_page": [
+    -0.85727,
+    0.51486
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R417",
+   "kind": "part",
+   "page": 22,
+   "x": 1855.3,
+   "y": 636.2,
+   "fx": 0.6221,
+   "fy": 0.0847,
+   "conf": "unsure",
+   "page_xy": [
+    1849.2,
+    717.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2079.4,
+    598.8
+   ],
+   "leader_dir_page": [
+    -0.88892,
+    0.45805
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R500",
+   "kind": "part",
+   "page": 22,
+   "x": 1826.9,
+   "y": 663.6,
+   "fx": 0.611,
+   "fy": 0.112,
+   "conf": "unsure",
+   "page_xy": [
+    1820.7,
+    744.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2174.4,
+    600.4
+   ],
+   "leader_dir_page": [
+    -0.92583,
+    0.37793
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R518",
+   "kind": "part",
+   "page": 22,
+   "x": 1791.9,
+   "y": 681.7,
+   "fx": 0.5973,
+   "fy": 0.1301,
+   "conf": "unsure",
+   "page_xy": [
+    1785.7,
+    762.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2290.4,
+    601.2
+   ],
+   "leader_dir_page": [
+    -0.95236,
+    0.30498
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R517",
+   "kind": "part",
+   "page": 22,
+   "x": 1991.6,
+   "y": 648.6,
+   "fx": 0.6752,
+   "fy": 0.0971,
+   "conf": "unsure",
+   "page_xy": [
+    1985.3,
+    730.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2405.5,
+    603.4
+   ],
+   "leader_dir_page": [
+    -0.95719,
+    0.28947
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R412",
+   "kind": "part",
+   "page": 22,
+   "x": 2166.2,
+   "y": 616.0,
+   "fx": 0.7434,
+   "fy": 0.0646,
+   "conf": "unsure",
+   "page_xy": [
+    2159.9,
+    698.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2487.5,
+    600.4
+   ],
+   "leader_dir_page": [
+    -0.95796,
+    0.28691
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R514",
+   "kind": "part",
+   "page": 22,
+   "x": 2132.8,
+   "y": 635.4,
+   "fx": 0.7303,
+   "fy": 0.084,
+   "conf": "unsure",
+   "page_xy": [
+    2126.5,
+    717.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2575.7,
+    601.8
+   ],
+   "leader_dir_page": [
+    -0.96819,
+    0.2502
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R411",
+   "kind": "part",
+   "page": 22,
+   "x": 2312.2,
+   "y": 611.4,
+   "fx": 0.8003,
+   "fy": 0.0601,
+   "conf": "unsure",
+   "page_xy": [
+    2305.8,
+    694.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2711.7,
+    603.8
+   ],
+   "leader_dir_page": [
+    -0.97584,
+    0.21847
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R410",
+   "kind": "part",
+   "page": 22,
+   "x": 2405.5,
+   "y": 603.7,
+   "fx": 0.8367,
+   "fy": 0.0524,
+   "conf": "unsure",
+   "page_xy": [
+    2399.1,
+    687.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2823.6,
+    602.1
+   ],
+   "leader_dir_page": [
+    -0.98043,
+    0.19687
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R413",
+   "kind": "part",
+   "page": 22,
+   "x": 2740.0,
+   "y": 578.6,
+   "fx": 0.9672,
+   "fy": 0.0275,
+   "conf": "unsure",
+   "page_xy": [
+    2733.4,
+    663.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2908.4,
+    631.1
+   ],
+   "leader_dir_page": [
+    -0.98301,
+    0.18357
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R408",
+   "kind": "part",
+   "page": 22,
+   "x": 2693.1,
+   "y": 673.3,
+   "fx": 0.9489,
+   "fy": 0.1217,
+   "conf": "unsure",
+   "page_xy": [
+    2686.2,
+    758.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2899.3,
+    717.4
+   ],
+   "leader_dir_page": [
+    -0.98193,
+    0.18925
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R400",
+   "kind": "part",
+   "page": 22,
+   "x": 2581.0,
+   "y": 741.7,
+   "fx": 0.9052,
+   "fy": 0.1898,
+   "conf": "unsure",
+   "page_xy": [
+    2573.9,
+    826.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2900.1,
+    803.7
+   ],
+   "leader_dir_page": [
+    -0.99756,
+    0.0698
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R401",
+   "kind": "part",
+   "page": 22,
+   "x": 2317.1,
+   "y": 802.9,
+   "fx": 0.8022,
+   "fy": 0.2507,
+   "conf": "unsure",
+   "page_xy": [
+    2310.0,
+    886.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2900.0,
+    885.3
+   ],
+   "leader_dir_page": [
+    -1.0,
+    0.0025
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R526",
+   "kind": "part",
+   "page": 22,
+   "x": 2637.8,
+   "y": 920.9,
+   "fx": 0.9273,
+   "fy": 0.368,
+   "conf": "unsure",
+   "page_xy": [
+    2630.0,
+    1006.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2904.2,
+    974.7
+   ],
+   "leader_dir_page": [
+    -0.99339,
+    0.11482
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R506",
+   "kind": "part",
+   "page": 22,
+   "x": 2730.1,
+   "y": 970.0,
+   "fx": 0.9634,
+   "fy": 0.4169,
+   "conf": "unsure",
+   "page_xy": [
+    2722.1,
+    1056.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2905.0,
+    1060.4
+   ],
+   "leader_dir_page": [
+    -0.99972,
+    -0.0237
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R505",
+   "kind": "part",
+   "page": 22,
+   "x": 2707.1,
+   "y": 992.9,
+   "fx": 0.9544,
+   "fy": 0.4397,
+   "conf": "unsure",
+   "page_xy": [
+    2699.0,
+    1078.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2898.1,
+    1145.7
+   ],
+   "leader_dir_page": [
+    -0.94816,
+    -0.31779
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R525",
+   "kind": "part",
+   "page": 22,
+   "x": 2625.2,
+   "y": 1036.2,
+   "fx": 0.9224,
+   "fy": 0.4828,
+   "conf": "unsure",
+   "page_xy": [
+    2617.0,
+    1122.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2898.7,
+    1236.4
+   ],
+   "leader_dir_page": [
+    -0.92646,
+    -0.37639
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R507",
+   "kind": "part",
+   "page": 22,
+   "x": 2710.2,
+   "y": 1100.7,
+   "fx": 0.9556,
+   "fy": 0.547,
+   "conf": "unsure",
+   "page_xy": [
+    2701.7,
+    1187.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2898.6,
+    1304.0
+   ],
+   "leader_dir_page": [
+    -0.8598,
+    -0.51064
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R512",
+   "kind": "part",
+   "page": 22,
+   "x": 2710.7,
+   "y": 1112.2,
+   "fx": 0.9558,
+   "fy": 0.5584,
+   "conf": "unsure",
+   "page_xy": [
+    2702.2,
+    1198.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2899.9,
+    1377.9
+   ],
+   "leader_dir_page": [
+    -0.74071,
+    -0.67183
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R523",
+   "kind": "part",
+   "page": 22,
+   "x": 2666.2,
+   "y": 1156.7,
+   "fx": 0.9384,
+   "fy": 0.6027,
+   "conf": "unsure",
+   "page_xy": [
+    2657.5,
+    1243.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2900.4,
+    1466.4
+   ],
+   "leader_dir_page": [
+    -0.73604,
+    -0.67693
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R508",
+   "kind": "part",
+   "page": 22,
+   "x": 2701.0,
+   "y": 1200.4,
+   "fx": 0.952,
+   "fy": 0.6461,
+   "conf": "unsure",
+   "page_xy": [
+    2692.1,
+    1286.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2896.4,
+    1554.9
+   ],
+   "leader_dir_page": [
+    -0.60638,
+    -0.79517
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R515",
+   "kind": "part",
+   "page": 22,
+   "x": 2773.7,
+   "y": 1326.9,
+   "fx": 0.9804,
+   "fy": 0.7721,
+   "conf": "unsure",
+   "page_xy": [
+    2764.3,
+    1414.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2898.1,
+    1627.7
+   ],
+   "leader_dir_page": [
+    -0.53091,
+    -0.84743
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R208",
+   "kind": "part",
+   "page": 22,
+   "x": 420.2,
+   "y": 761.6,
+   "fx": 0.0621,
+   "fy": 0.2095,
+   "conf": "unsure",
+   "page_xy": [
+    414.7,
+    836.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    168.8,
+    630.4
+   ],
+   "leader_dir_page": [
+    0.76594,
+    0.64291
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R201",
+   "kind": "part",
+   "page": 22,
+   "x": 412.5,
+   "y": 779.2,
+   "fx": 0.0591,
+   "fy": 0.227,
+   "conf": "unsure",
+   "page_xy": [
+    406.9,
+    854.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    173.1,
+    711.5
+   ],
+   "leader_dir_page": [
+    0.85334,
+    0.52135
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R206",
+   "kind": "part",
+   "page": 22,
+   "x": 442.1,
+   "y": 809.6,
+   "fx": 0.0707,
+   "fy": 0.2573,
+   "conf": "unsure",
+   "page_xy": [
+    436.4,
+    885.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    171.6,
+    800.4
+   ],
+   "leader_dir_page": [
+    0.95255,
+    0.30439
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R102",
+   "kind": "part",
+   "page": 22,
+   "x": 615.2,
+   "y": 961.5,
+   "fx": 0.1382,
+   "fy": 0.4084,
+   "conf": "unsure",
+   "page_xy": [
+    608.8,
+    1038.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    175.2,
+    884.5
+   ],
+   "leader_dir_page": [
+    0.94261,
+    0.33388
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R101",
+   "kind": "part",
+   "page": 22,
+   "x": 440.0,
+   "y": 953.8,
+   "fx": 0.0698,
+   "fy": 0.4008,
+   "conf": "unsure",
+   "page_xy": [
+    433.7,
+    1029.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    170.8,
+    964.0
+   ],
+   "leader_dir_page": [
+    0.97032,
+    0.24181
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R311",
+   "kind": "part",
+   "page": 22,
+   "x": 357.5,
+   "y": 1107.7,
+   "fx": 0.0377,
+   "fy": 0.554,
+   "conf": "unsure",
+   "page_xy": [
+    350.7,
+    1183.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    172.3,
+    1060.1
+   ],
+   "leader_dir_page": [
+    0.82236,
+    0.56896
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R313",
+   "kind": "part",
+   "page": 22,
+   "x": 548.7,
+   "y": 1259.6,
+   "fx": 0.1122,
+   "fy": 0.7051,
+   "conf": "unsure",
+   "page_xy": [
+    541.2,
+    1336.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    177.3,
+    1141.2
+   ],
+   "leader_dir_page": [
+    0.88093,
+    0.47325
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R340",
+   "kind": "part",
+   "page": 22,
+   "x": 511.7,
+   "y": 1329.8,
+   "fx": 0.0978,
+   "fy": 0.775,
+   "conf": "unsure",
+   "page_xy": [
+    503.9,
+    1406.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    171.6,
+    1224.7
+   ],
+   "leader_dir_page": [
+    0.8768,
+    0.48085
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R343",
+   "kind": "part",
+   "page": 22,
+   "x": 454.2,
+   "y": 1340.6,
+   "fx": 0.0754,
+   "fy": 0.7856,
+   "conf": "unsure",
+   "page_xy": [
+    446.5,
+    1417.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    171.3,
+    1316.8
+   ],
+   "leader_dir_page": [
+    0.93917,
+    0.34344
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R341",
+   "kind": "part",
+   "page": 22,
+   "x": 280.7,
+   "y": 1339.5,
+   "fx": 0.0077,
+   "fy": 0.7845,
+   "conf": "unsure",
+   "page_xy": [
+    273.1,
+    1415.5
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    174.7,
+    1397.6
+   ],
+   "leader_dir_page": [
+    0.98384,
+    0.17906
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R342",
+   "kind": "part",
+   "page": 22,
+   "x": 277.5,
+   "y": 1400.9,
+   "fx": 0.0064,
+   "fy": 0.8457,
+   "conf": "unsure",
+   "page_xy": [
+    269.7,
+    1477.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    176.9,
+    1484.1
+   ],
+   "leader_dir_page": [
+    0.99718,
+    -0.07503
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R321",
+   "kind": "part",
+   "page": 22,
+   "x": 280.9,
+   "y": 1459.6,
+   "fx": 0.0078,
+   "fy": 0.9041,
+   "conf": "unsure",
+   "page_xy": [
+    272.8,
+    1536.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    175.8,
+    1560.0
+   ],
+   "leader_dir_page": [
+    0.97077,
+    -0.24002
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R323",
+   "kind": "part",
+   "page": 22,
+   "x": 284.3,
+   "y": 1508.5,
+   "fx": 0.0091,
+   "fy": 0.9528,
+   "conf": "unsure",
+   "page_xy": [
+    276.1,
+    1585.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    177.2,
+    1633.3
+   ],
+   "leader_dir_page": [
+    0.89897,
+    -0.43801
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R324",
+   "kind": "part",
+   "page": 22,
+   "x": 549.8,
+   "y": 1402.9,
+   "fx": 0.1127,
+   "fy": 0.8477,
+   "conf": "unsure",
+   "page_xy": [
+    541.8,
+    1480.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    223.7,
+    1677.2
+   ],
+   "leader_dir_page": [
+    0.85038,
+    -0.52617
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R322",
+   "kind": "part",
+   "page": 22,
+   "x": 610.8,
+   "y": 1362.3,
+   "fx": 0.1365,
+   "fy": 0.8073,
+   "conf": "unsure",
+   "page_xy": [
+    602.9,
+    1439.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    326.9,
+    1675.7
+   ],
+   "leader_dir_page": [
+    0.76048,
+    -0.64936
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R338",
+   "kind": "part",
+   "page": 22,
+   "x": 649.2,
+   "y": 1359.4,
+   "fx": 0.1515,
+   "fy": 0.8044,
+   "conf": "unsure",
+   "page_xy": [
+    641.3,
+    1437.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    419.7,
+    1677.6
+   ],
+   "leader_dir_page": [
+    0.67776,
+    -0.73528
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R337",
+   "kind": "part",
+   "page": 22,
+   "x": 626.2,
+   "y": 1456.9,
+   "fx": 0.1425,
+   "fy": 0.9014,
+   "conf": "unsure",
+   "page_xy": [
+    617.9,
+    1534.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    530.0,
+    1675.6
+   ],
+   "leader_dir_page": [
+    0.52961,
+    -0.84824
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R333",
+   "kind": "part",
+   "page": 22,
+   "x": 700.5,
+   "y": 1387.6,
+   "fx": 0.1715,
+   "fy": 0.8325,
+   "conf": "unsure",
+   "page_xy": [
+    692.4,
+    1465.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    636.4,
+    1675.4
+   ],
+   "leader_dir_page": [
+    0.25817,
+    -0.9661
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R336",
+   "kind": "part",
+   "page": 22,
+   "x": 729.5,
+   "y": 1373.5,
+   "fx": 0.1828,
+   "fy": 0.8184,
+   "conf": "unsure",
+   "page_xy": [
+    721.4,
+    1451.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    737.8,
+    1674.1
+   ],
+   "leader_dir_page": [
+    -0.07348,
+    -0.9973
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R335",
+   "kind": "part",
+   "page": 22,
+   "x": 756.8,
+   "y": 1393.1,
+   "fx": 0.1935,
+   "fy": 0.8379,
+   "conf": "unsure",
+   "page_xy": [
+    748.7,
+    1471.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    835.3,
+    1674.7
+   ],
+   "leader_dir_page": [
+    -0.39204,
+    -0.91995
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R314",
+   "kind": "part",
+   "page": 22,
+   "x": 695.8,
+   "y": 1301.4,
+   "fx": 0.1696,
+   "fy": 0.7467,
+   "conf": "unsure",
+   "page_xy": [
+    688.0,
+    1379.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    926.0,
+    1676.8
+   ],
+   "leader_dir_page": [
+    -0.62464,
+    -0.78092
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R339",
+   "kind": "part",
+   "page": 22,
+   "x": 791.8,
+   "y": 1383.9,
+   "fx": 0.2071,
+   "fy": 0.8287,
+   "conf": "unsure",
+   "page_xy": [
+    783.6,
+    1462.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1027.6,
+    1681.6
+   ],
+   "leader_dir_page": [
+    -0.74379,
+    -0.66841
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R334",
+   "kind": "part",
+   "page": 22,
+   "x": 869.9,
+   "y": 1432.0,
+   "fx": 0.2376,
+   "fy": 0.8766,
+   "conf": "unsure",
+   "page_xy": [
+    861.5,
+    1510.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1121.2,
+    1680.2
+   ],
+   "leader_dir_page": [
+    -0.83782,
+    -0.54594
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R332",
+   "kind": "part",
+   "page": 22,
+   "x": 904.0,
+   "y": 1392.9,
+   "fx": 0.2509,
+   "fy": 0.8378,
+   "conf": "unsure",
+   "page_xy": [
+    895.8,
+    1472.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1244.3,
+    1680.2
+   ],
+   "leader_dir_page": [
+    -0.85842,
+    -0.51295
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R312",
+   "kind": "part",
+   "page": 22,
+   "x": 1014.3,
+   "y": 1437.0,
+   "fx": 0.2939,
+   "fy": 0.8816,
+   "conf": "unsure",
+   "page_xy": [
+    1005.8,
+    1516.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1349.6,
+    1680.9
+   ],
+   "leader_dir_page": [
+    -0.90233,
+    -0.43105
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R331",
+   "kind": "part",
+   "page": 22,
+   "x": 996.3,
+   "y": 1405.6,
+   "fx": 0.2869,
+   "fy": 0.8504,
+   "conf": "unsure",
+   "page_xy": [
+    988.0,
+    1485.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1447.2,
+    1682.9
+   ],
+   "leader_dir_page": [
+    -0.91842,
+    -0.3956
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R307",
+   "kind": "part",
+   "page": 22,
+   "x": 951.8,
+   "y": 1377.2,
+   "fx": 0.2695,
+   "fy": 0.8221,
+   "conf": "unsure",
+   "page_xy": [
+    943.5,
+    1456.4
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1561.6,
+    1682.2
+   ],
+   "leader_dir_page": [
+    -0.93929,
+    -0.34313
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R320",
+   "kind": "part",
+   "page": 22,
+   "x": 856.4,
+   "y": 1297.8,
+   "fx": 0.2323,
+   "fy": 0.743,
+   "conf": "unsure",
+   "page_xy": [
+    848.6,
+    1376.3
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1650.5,
+    1681.5
+   ],
+   "leader_dir_page": [
+    -0.93462,
+    -0.35565
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R308",
+   "kind": "part",
+   "page": 22,
+   "x": 1507.7,
+   "y": 1506.9,
+   "fx": 0.4864,
+   "fy": 0.9512,
+   "conf": "unsure",
+   "page_xy": [
+    1498.5,
+    1589.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1769.3,
+    1681.0
+   ],
+   "leader_dir_page": [
+    -0.94686,
+    -0.32165
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R604",
+   "kind": "part",
+   "page": 22,
+   "x": 1734.6,
+   "y": 1300.1,
+   "fx": 0.575,
+   "fy": 0.7454,
+   "conf": "unsure",
+   "page_xy": [
+    1726.1,
+    1382.6
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1897.8,
+    1680.7
+   ],
+   "leader_dir_page": [
+    -0.49923,
+    -0.86647
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R602",
+   "kind": "part",
+   "page": 22,
+   "x": 1878.1,
+   "y": 1267.8,
+   "fx": 0.6309,
+   "fy": 0.7133,
+   "conf": "unsure",
+   "page_xy": [
+    1869.6,
+    1350.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    1995.0,
+    1679.8
+   ],
+   "leader_dir_page": [
+    -0.3564,
+    -0.93433
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R606",
+   "kind": "part",
+   "page": 22,
+   "x": 1951.4,
+   "y": 1317.5,
+   "fx": 0.6595,
+   "fy": 0.7627,
+   "conf": "unsure",
+   "page_xy": [
+    1942.6,
+    1401.0
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2084.8,
+    1677.6
+   ],
+   "leader_dir_page": [
+    -0.45715,
+    -0.88939
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R605",
+   "kind": "part",
+   "page": 22,
+   "x": 1960.5,
+   "y": 1318.6,
+   "fx": 0.6631,
+   "fy": 0.7638,
+   "conf": "unsure",
+   "page_xy": [
+    1951.7,
+    1402.2
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2177.1,
+    1677.7
+   ],
+   "leader_dir_page": [
+    -0.63317,
+    -0.77401
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R300",
+   "kind": "part",
+   "page": 22,
+   "x": 2168.4,
+   "y": 1395.2,
+   "fx": 0.7442,
+   "fy": 0.84,
+   "conf": "unsure",
+   "page_xy": [
+    2159.2,
+    1479.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2291.2,
+    1681.5
+   ],
+   "leader_dir_page": [
+    -0.54779,
+    -0.83662
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R527",
+   "kind": "part",
+   "page": 22,
+   "x": 2356.7,
+   "y": 1419.3,
+   "fx": 0.8177,
+   "fy": 0.864,
+   "conf": "unsure",
+   "page_xy": [
+    2347.2,
+    1504.9
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2396.9,
+    1680.0
+   ],
+   "leader_dir_page": [
+    -0.27329,
+    -0.96193
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R504",
+   "kind": "part",
+   "page": 22,
+   "x": 2651.5,
+   "y": 1432.1,
+   "fx": 0.9327,
+   "fy": 0.8767,
+   "conf": "unsure",
+   "page_xy": [
+    2641.7,
+    1519.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2521.0,
+    1679.8
+   ],
+   "leader_dir_page": [
+    0.60046,
+    -0.79965
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R513",
+   "kind": "part",
+   "page": 22,
+   "x": 2724.8,
+   "y": 1275.8,
+   "fx": 0.9613,
+   "fy": 0.7212,
+   "conf": "unsure",
+   "page_xy": [
+    2715.6,
+    1362.7
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2627.1,
+    1680.6
+   ],
+   "leader_dir_page": [
+    0.26823,
+    -0.96335
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R509",
+   "kind": "part",
+   "page": 22,
+   "x": 2694.7,
+   "y": 1282.3,
+   "fx": 0.9495,
+   "fy": 0.7277,
+   "conf": "unsure",
+   "page_xy": [
+    2685.5,
+    1369.1
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2734.6,
+    1679.2
+   ],
+   "leader_dir_page": [
+    -0.15645,
+    -0.98769
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  },
+  {
+   "label": "R503",
+   "kind": "part",
+   "page": 22,
+   "x": 2804.3,
+   "y": 1495.0,
+   "fx": 0.9923,
+   "fy": 0.9393,
+   "conf": "unsure",
+   "page_xy": [
+    2794.3,
+    1582.8
+   ],
+   "lower_bound": true,
+   "leader_start_page": [
+    2840.1,
+    1678.4
+   ],
+   "leader_dir_page": [
+    -0.43274,
+    -0.90152
+   ],
+   "note": "x,y = end of leader as far as automatically visible; true tip may lie further along the leader"
+  }
+ ],
+ "skipped": [
+  "page 19 (numbered test points 1-90, not requested in priority list; not processed)",
+  "page 21 (all capacitors, ~100 leaders converging; not processed)",
+  "page 20 and 22: true tips NOT determined, only visible-end lower bounds (all unsure except R402,R414 on p22 probable)"
+ ],
+ "notes": [
+  "Coordinates are in page-18 pixels at 200 dpi (3125x2161 px). Pages 20/22 values x,y are converted with pageTransforms; page_xy = same point in that page own pixels (check20/22.png are drawn in own page pixels).",
+  "Page 18: tip = x,y (tipA, end of the arrowhead/taper where measurable); tip_alt = alternative end (end of the line further along). For transistor legs (bump cases) the two candidates differ by about 40 px, hence unsure.",
+  "Page 20/22 leaders are thin dark lines; they disappear into dark ICs/connectors so automatic end detection stops early. leader_start_page + leader_dir_page give the exact straight line (direction fitted from the visible stub and checked along the board); the real tip is somewhere further along it. Page 22 R200 handwritten-note leader (above the label) was ignored.",
+  "Page 21 board photo is scaled about 1/1.134 vs page 18 (affine scale 1.134 page21->page18).",
+  "Pin-text labels PIN 1 / PIN 2 on p20 (J500, P100A, J100) and p22 are separate grey captions; J400 stray stub ignored; L100 (boxed label on p20) leader not auto-detected, omitted."
+ ]
+}

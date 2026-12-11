@@ -244,6 +244,8 @@ details.pinlist summary{cursor:pointer;font-size:13.5px;padding:4px 0}
 /* Unconfirmed pins: dashed outline and a "?" so it does not rely on colour */
 .pinp .unsure-ring{fill:none;stroke:#e8e6df;stroke-width:1.5;stroke-dasharray:3 2;pointer-events:none}
 .legend i.unsure-key{width:14px;height:10px;border:1.5px dashed var(--ink);border-radius:2px;background:transparent;box-shadow:none}
+.pindetail .samsread{margin-top:3px;font-size:12.5px;color:var(--dim)}
+.sams-col{font-size:12px;white-space:normal;min-width:5.5em}
 .pindetail .unsure-note{font-weight:600;color:var(--ink)}
 #info td.unsure-cell{font-family:var(--f-mono);font-weight:600;color:var(--amber);text-align:center}
 .tocheck{margin:0 0 10px}
@@ -286,6 +288,53 @@ textarea.chk-out[hidden]{display:none}
 .boardarea{position:relative}
 #infopanel{position:fixed;left:0;top:0;width:400px;max-width:calc(100vw - 20px);pointer-events:none;z-index:5}
 #infopanel[hidden]{display:none}
+/* Place parts panel: the same look as the pop-up, a little narrower; it is dragged and remembered the same way. */
+#placepanel{position:fixed;left:0;top:0;width:340px;max-width:calc(100vw - 20px);pointer-events:none;z-index:6}
+#placepanel[hidden]{display:none}
+#placebody{position:relative;overflow:auto;padding:8px 12px 10px;flex:1;min-height:0;font-size:14px;line-height:1.35}
+#placebody p{margin:4px 0}
+.pl-cur strong{font:600 20px var(--f-mono);color:var(--amber)}
+.pl-kind{color:var(--dim)}
+.pl-joins,.pl-note{font-size:13px;color:var(--dim)}
+.pl-guide{color:#ffe14a}
+.pl-warn,.pl-msg{color:var(--amber)}
+.pl-prog{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:6px 0}
+.pl-prog select{max-width:100%}
+.pl-row{gap:6px;margin:6px 0}
+.pl-text{width:100%;box-sizing:border-box;font:12px var(--f-mono);background:var(--bg,#0b0c0d);color:inherit;border:1px solid var(--line)}
+.pl-photo{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.pl-photo summary{cursor:pointer;color:var(--dim);font-size:13px}
+.pl-picwrap{border:1px solid var(--line);margin:6px 0}
+.pl-pic{display:block;width:100%;height:auto;touch-action:none;cursor:grab;background:#000}
+.pl-pic .pp-seen{stroke:#ffe14a;opacity:.6}
+.pl-pic .pp-line{stroke:#ffe14a;fill:none}
+.pl-pic .pp-dot{fill:#ffe14a}
+.pl-pic .pp-ring{fill:none;stroke:#ffe14a}
+.pl-pic .pp-ring.alt{stroke-dasharray:3 2}
+.pl-pic .pp-t{fill:#ffe14a;font-family:"IBM Plex Mono",ui-monospace,monospace}
+#placetip{position:fixed;left:0;top:0;z-index:7;width:270px;padding:10px 12px;background:var(--panel);border:1px solid var(--alu);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:14px}
+#placetip[hidden]{display:none}
+.placemenu{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+svg.placing{cursor:crosshair}
+/* The guide line and the owner's markers sit above everything on the board. The guide is bright and dashed; a marker is a ring and a cross with its label. */
+#placeguide .pg-under{stroke:#000;stroke-width:4.5px;opacity:.55;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#placeguide .pg-line{stroke:#ffe14a;stroke-width:2.4px;stroke-dasharray:7 4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#placeguide .pg-dot{fill:#ffe14a;stroke:#000;stroke-width:.8}
+#placeguide .pg-ring{fill:none;stroke:#ffe14a;stroke-width:1.6}
+#placeguide .pg-ring.alt{stroke-dasharray:2.5 2}
+#placeguide .pg-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7px;fill:#ffe14a;stroke:#0b0c0d;stroke-width:1.6px;paint-order:stroke;pointer-events:none}
+#placemarks .plm{cursor:pointer}
+#placemarks .plm-hit{fill:transparent}
+#placemarks .plm-ring{fill:rgba(11,12,13,.45);stroke:var(--amber);stroke-width:1.3}
+#placemarks .plm-dot{fill:var(--amber)}
+#placemarks .plm-t{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7px;fill:#ffe2ab;stroke:#0b0c0d;stroke-width:1.6px;paint-order:stroke;pointer-events:none}
+#placemarks .plm.sel .plm-ring{stroke:#ffe14a;stroke-width:2}
+#placemarks .plm.sel .plm-dot{fill:#ffe14a}
+svg.z2 #placemarks .plm-s{transform:scale(.6)}
+svg.z3 #placemarks .plm-s{transform:scale(.4)}
+svg.z2 #placeguide .pg-label{font-size:4.5px}
+svg.z3 #placeguide .pg-label{font-size:3px}
+svg.under #placeguide,svg.under #placemarks{display:none}
 .infobox{margin:0;pointer-events:auto;display:flex;flex-direction:column;max-height:min(calc(100vh - 40px),760px);background:var(--panel);border:1px solid var(--alu);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 .infobox:focus{outline:none}
 .infobox:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -300,7 +349,7 @@ textarea.chk-out[hidden]{display:none}
 #zoomread{font:500 12px var(--f-mono);color:var(--amber);min-width:5ch}
 #legnote{font-size:13px;color:var(--dim);margin:6px 2px 0;max-width:90ch}
 .toolbar .legend{margin:0}
-#pinreadout{font:500 12.5px/1.45 var(--f-mono);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;padding:5px 10px;margin:8px 0 0;min-height:3em;overflow-wrap:anywhere}
+#pinreadout{font:500 12.5px/1.45 var(--f-mono);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;background:#1c1f23;padding:5px 10px;margin:8px 0 0;box-sizing:border-box;height:calc(4.35em + 12px);overflow-y:auto;overflow-wrap:anywhere}   /* a fixed height (three lines): the text changes as the mouse moves over legs, and a growing box made everything below it jump */
 #pinreadout.hint{color:var(--dim);border-left-color:var(--line)}
 /* Legs. Colour comes from one custom property, --lc, set by a class: t-* is the signal type, s-* is a live state or a supply. */
 .t-gnd{--lc:#8a929b}.t-clock{--lc:#ffffff}.t-addr{--lc:#6fdc6f}.t-data{--lc:#b38cff}.t-ctrl{--lc:#ff8fb8}.t-io{--lc:#ffa94d}.t-nc{--lc:#3a4047}.t-sup{--lc:#e8c07a}.t-p5{--lc:#ff5a4f}.t-p12{--lc:#ffe45e}.t-m5{--lc:#5ec8ff}.t-none{--lc:#6b727a}
@@ -350,6 +399,7 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
   .menuwrap{position:static}
   .menupanel,.menupanel.wide{left:0;right:0;width:auto;max-width:none}
   #infopanel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:60vh}
+  #placepanel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:50vh}
   .infobox{position:static;margin:0;height:100%;max-height:none;border-radius:10px 10px 0 0}
   .infobar{cursor:default;touch-action:auto}
 }
@@ -415,6 +465,10 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
               <input type="range" id="seethru" min="0" max="100" step="1" value="60" aria-valuetext="60 percent">
               <output id="seethruval" for="seethru">60%</output>
             </div>
+            <div class="placemenu">
+              <button id="placebtn" aria-pressed="false" title="Mark where each small part (R, C, L, CR, W, Q) sits on your board">Place parts</button>
+              <button id="placeshow" aria-pressed="true" title="Keep the parts you have placed visible on the board">Show placed parts</button>
+            </div>
           </div>
         </span>
         <span class="menuwrap">
@@ -452,6 +506,17 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
           <div id="info" aria-live="off"></div>
         </div>
       </div>
+      <div id="placepanel" role="dialog" aria-modal="false" aria-labelledby="placetitle" hidden>
+        <div class="infobox" id="placebox" tabindex="-1">
+          <div class="infobar" id="placebar" tabindex="0" aria-label="Move the Place parts panel: arrow keys" title="Drag here to move. Double-click to put it back.">
+            <strong id="placetitle">Place parts</strong>
+            <button id="placeclose">Close</button>
+          </div>
+          <div id="placebody" aria-live="off"></div>
+        </div>
+      </div>
+      <div id="placetip" role="dialog" aria-label="Placed part" hidden></div>
+      <input type="file" id="placefile" accept="image/*" multiple hidden>
     </div>
     <div id="pinreadout" class="hint" aria-live="polite">Hover over a leg on the board, or pick one, to see what it is joined to.</div>
   </section>
@@ -503,7 +568,7 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
   <p><b>What is real here.</b> The processor is a full TMS9900 emulator running your own ROM and GROM files. The video chip, GROMs, sound chip and TMS9901 are modelled as whole chips. When you pull a chip, the result is worked out by running the machine without it.</p>
   <p><b>What is simplified.</b> Buses are treated as whole groups of wires, so you cannot lift a single pin. An empty socket reads as all ones. Timing is approximate. Sound plays the three tone channels only.</p>
   <p><b>Pin numbers.</b> Rows marked SAMS were checked against the text of the 1984 SAMS Computerfacts for the TI-99/4A, read from a machine-scanned copy, so a digit could still be misread. Unmarked rows are from the standard chip datasheets as recalled. Confirm a pin before you put a probe on it. The Pinout diagrams use the sources named under each one. A pin drawn with a dashed outline and a "?" has not been confirmed. The list at the bottom, "To confirm on a real board", says how to check each one on your own console.</p>
-  <p>Chip numbers follow Rob Krenicki's KiCad redraw of the console schematic (based on HackMac's, CC BY-SA 3.0), which its author says may still contain errors. Chip positions were first read from Michael Zapf's photo of a TI-99/4A mainboard on Ninerpedia, then lined up with a straightened photo of the owner's own board. Addresses and power-up order come from TI's console technical data and Thierry Nouspikel's TI-99/4A Tech Pages.</p>
+  <p>Chip numbers follow Rob Krenicki's KiCad redraw of the console schematic (based on HackMac's, CC BY-SA 3.0), which its author says may still contain errors. Chip positions were first read from Michael Zapf's photo of a TI-99/4A mainboard on Ninerpedia, then lined up with a straightened photo of the owner's own board. Addresses and power-up order come from TI's console technical data and Thierry Nouspikel's TI-99/4A Tech Pages. The pin-by-pin cross-check uses TI's own console schematic and, for the pins where that differs from the wiring list, the SAMS ComputerFacts CC2 service manual for the TI-99/4A (Model PHC004A, Howard W. Sams, 1984). Agreement between drawings is not a check on the board.</p>
 </footer>
 </div>
 
@@ -511,6 +576,8 @@ svg#board.z3 .comp text.lbl{font-size:calc(var(--fs) * 1.4);opacity:.4}   /* big
 <script src="pins.js"></script>
 <script src="nets.js"></script>
 <script src="crosscheck.js"></script>
+<script src="sams.js"></script>
+<script src="guides.js"></script>
 <script>
 "use strict";
 const NS="http://www.w3.org/2000/svg";
@@ -581,7 +648,7 @@ const PARTS=[
   dead:"The processor gets no ticks and freezes where it is."},
  {id:"x12",ref:"Y600",part:"Crystal",title:"Processor crystal",x:606.8,y:275.8,w:28.2,h:15.5,kind:"xtal",pull:1,label:"Y600",
   what:"A slice of quartz that vibrates at a fixed rate. It is the metronome for the processor.",
-  facts:[["Position","Confirmed on the owner's board: a silver can next to the clock driver"],["Check","SAMS says to expect 12.00 MHz at pin 1 of the clock driver"],["Result","A 3 MHz processor clock"]],
+  facts:[["Position","Confirmed on the owner's board: a silver can next to the clock driver"],["Frequency","TI and SAMS both give the can as 48 MHz (not confirmed on this board). SAMS says to expect 12.00 MHz at pin 1 of the clock driver."],["Result","A 3 MHz processor clock"]],
   dead:"No ticks for the processor. It freezes where it is."},
  {id:"romh",ref:"U610",part:"TMS4732 (4K ROM)",title:"Console ROM, high bytes",x:692.9,y:187.1,w:82.4,h:34.5,pins:24,kind:"chip",pull:1,chip:"ROM",
   what:"Half of the built-in machine code: the start-up code, keyboard scan, interrupt routine and the interpreter that runs GROM programs. This chip holds the top byte of every word.",
@@ -782,7 +849,7 @@ const CHECKS=[
   how:"Console unplugged, meter on continuity. Check clock driver pin 13 against processor pin 27 (+12 V).",
   expect:"A beep."},
  {id:"clk-outputs",part:"clk",pins:[8,9,11,12],kind:"meter-off",title:"Clock driver outputs",
-  why:"The four clock outputs (pins 12, 11, 8 and 9) come from a single source for the whole chip. TI's own sheet prints the phase 3 output as pin 3, where the wiring list and the pin table say pin 8; the printed 3 may be a broken 8. To settle it, see which of clock driver pins 3 and 8 reaches processor pin 28 through a small resistor (R602), and whether pin 3 beeps to ground. Write down which pin it is.",
+  why:"The four clock outputs (pins 12, 11, 8 and 9) come from a single source for the whole chip. TI's own sheet prints the phase 3 output as pin 3, where the wiring list and the pin table say pin 8; the printed 3 may be a broken 8. SAMS ComputerFacts (page 11) draws phase 3 from pin 8 through R602 to processor pin 28, with pin 3 tied to ground with pin 10, and its text (page 26) lists the phases at pins 12, 11, 8 and 9. So SAMS sides with the wiring list, but no drawing is a check of the board. To settle it, see which of clock driver pins 3 and 8 reaches processor pin 28 through a small resistor (R602), and whether pin 3 beeps to ground. Write down which pin it is.",
   how:"Console unplugged, meter on resistance. Each of clock driver pins 12, 11, 8 and 9 should lead to one of processor pins 8, 9, 28 and 25 through a small resistor. Note which goes to which.",
   expect:"A low reading (tens of ohms or less). Not a dead short and not open."},
  {id:"ram-selects",part:"ram",pins:[10,11,12,13,14,15],kind:"meter-off",title:"Scratchpad RAM chip-select pins",
@@ -826,7 +893,7 @@ const CHECKS=[
   how:"Console unplugged, meter on continuity. Pick a pin in the tool, read its Joined to list, and check two or three of the joins on the board.",
   expect:"Write down which joins beeped and any that did not."},
  {id:"y600-frequency",part:"x12",kind:"look",title:"Processor crystal frequency",
-  why:window.WIRING&&window.WIRING.parts&&window.WIRING.parts.Y600?"The schematic gives the value of Y600 as "+window.WIRING.parts.Y600.value+". That is not confirmed.":"The wiring list is not loaded, so the schematic value of Y600 cannot be shown here.",
+  why:window.WIRING&&window.WIRING.parts&&window.WIRING.parts.Y600?"The schematic gives the value of Y600 as "+window.WIRING.parts.Y600.value+". TI and SAMS ComputerFacts both give the can as 48 MHz, and SAMS says to expect 12.00 MHz at pin 1 of the clock driver. None of that is confirmed on this board, so read the can.":"The wiring list is not loaded, so the schematic value of Y600 cannot be shown here.",
   how:"Read the marking on the crystal can.",
   expect:"Write down the frequency printed."},
  {id:"pin1-ends",part:"s9901",also:["op","til1","til2"],kind:"look",title:"Which end is pin 1 on four chips",
@@ -834,19 +901,19 @@ const CHECKS=[
   how:"Look at each of the four chips on the board: the TMS9901, the RC4558 and both TIL119 chips. Find the notch (a small half-moon dip in one end of the chip) or the dot in one corner, and note which end it is at.",
   expect:"For each chip, write down which end the notch (or the dot) is at, as the board is drawn here: left, right, top or bottom."},
  {id:"l74-pin1",part:"l74",pins:[1],kind:"meter-off",title:"74LS74 pin 1 (U607)",
-  why:"TI's own sheet prints -5 V on this pin. The wiring list has +5 V. A lost stroke in the print is possible. Neither is confirmed on the board.",
+  why:"TI's own sheet prints -5 V on this pin. The wiring list has +5 V. A lost stroke in the print is possible. SAMS ComputerFacts (page 12) ties this pin to its +5 V supply, so it sides with the wiring list. Neither drawing is a check of the board.",
   how:"Console unplugged, meter on continuity. Check pin 1 against the chip's own pin 14 (+5 V).",
   expect:"Write down whether it beeps."},
  {id:"write-line",part:"ram",pins:[16],kind:"meter-off",title:"Write line to both scratchpad RAM chips",
-  why:"The wiring list joins the processor's write line (pin 61) to pin 16 of both scratchpad RAM chips. TI's own drawing has no joining dot for one of them, so it may be a slip in the drawing. Not confirmed on the board.",
+  why:"The wiring list joins the processor's write line (pin 61) to pin 16 of both scratchpad RAM chips. TI's own drawing has no joining dot for one of them, so it may be a slip in the drawing. SAMS ComputerFacts (page 12) draws joining dots from the write line to U602 pin 5 and to pin 16 of both RAM chips, which sides with the wiring list. Not confirmed on the board.",
   how:"Console unplugged, meter on continuity. Check processor pin 61 against pin 16 of each scratchpad RAM chip, one at a time.",
   expect:"Write down which of the two RAM chips beep."},
  {id:"snd-pin9-cassette",part:"snd",pins:[9],kind:"meter-off",title:"Sound chip pin 9 and the cassette circuit",
-  why:"TI's own drawing also joins sound chip pin 9 to the cassette circuit (the cassette socket pin 4 side, at resistor R417). The wiring list does not. Neither is confirmed on the board.",
+  why:"TI's own drawing also joins sound chip pin 9 to the cassette circuit (the cassette socket pin 4 side, at resistor R417). The wiring list does not. SAMS ComputerFacts (pages 11 and 13) probably agrees with TI: it joins sound chip pin 9 to R510 and, through a wire labelled SND IN, to the cassette point at R403 and R417. That link rests on matching the label across two pages. Neither drawing is a check of the board.",
   how:"Console unplugged, meter on continuity. A direct beep from sound chip pin 9 to cassette socket pin 4 may not happen, so just note whether sound chip pin 9 reaches anything on the cassette socket.",
   expect:"Write down what it reaches."},
  {id:"joy-resistors",part:"joy",kind:"look",title:"Joystick driver resistors R322 and R324",
-  why:"TI's own drawing takes these two 1.5 k resistors to filtered +5 V. The wiring list takes them to -5 V. This is a known difference between the two drawings.",
+  why:"TI's own drawing takes these two 1.5 k resistors to filtered +5 V. The wiring list takes them to -5 V. SAMS ComputerFacts (page 11) takes both to -5 V (printed as -5.21 V), so it sides with the wiring list against TI. No drawing is a check of the board.",
   how:"These resistors are not marked on the board, so this cannot be checked yet. Leave it in the list. If you do find them, note which supply their far ends go to.",
   expect:"Write \"cannot check yet\", or what you found."}
 ];
@@ -1357,6 +1424,7 @@ function drawPinout(add,p){
   const det=add("div","pindetail");det.id="pindetail";
   const w0=wiringOf(p), pj=w0&&w0.ref?add("div","pinjoins"):null;   // "Joined to" block: only when the wiring list is loaded and the chip is known
   if(pj)pj.id="pinjoins";
+  const sref=SR&&w0&&w0.ref?w0.ref:null;             // the U number whose SAMS readings to show; none when the chip is not known or sams.js is missing
   const show=e=>{
     det.textContent="";
     if(!e){det.className="pindetail hint";det.textContent="Hover over a pin, or tap one, to see what it does.";return;}
@@ -1366,6 +1434,7 @@ function drawPinout(add,p){
     det.appendChild(document.createTextNode(" "+pinBody(e)));
     const un=um.get(e[0]);
     if(un){det.appendChild(document.createTextNode(" "));add("span","unsure-note","Not confirmed yet."+(un.length?" To check: "+un.join(", ")+".":""),det);}
+    if(sref)samsLines(sref,e[0]).forEach(t=>add("div","samsread",t,det));   // what a working console shows here (SAMS manual), one or two short lines
   };
   const cur=()=>S.pin!=null?byNum[S.pin]:null;
   let gate=null;                                     // the "What's inside" drawing under the pinout, if this chip has one
@@ -1403,15 +1472,18 @@ function drawPinout(add,p){
 
   const dt=add("details","pinlist");add("summary","","All pins as a list",dt);
   const tb=add("table","",null,dt), hd=add("tr","",null,tb);
-  ["Pin","?","Name","What it does"].forEach(h=>{const th=add("th","",h,hd);if(h==="?")th.setAttribute("title","Not confirmed");});
+  const scol=sref&&data.list.some(e=>samsRec(sref,e[0]));   // a "Working console" column only when this chip has SAMS readings
+  ["Pin","?","Name","What it does"].concat(scol?["Working console"]:[]).forEach(h=>{const th=add("th",h==="Working console"?"sams-col":"",h,hd);if(h==="?")th.setAttribute("title","Not confirmed");});
   data.list.forEach(e=>{
     const tr=add("tr","",null,tb), un=um.has(e[0]);
     add("td","",String(e[0]),tr);
     const q=add("td","unsure-cell",un?"?":"",tr);if(un)q.setAttribute("title","Not confirmed");
     add("td","pn",e[1],tr);add("td","",pinBody(e)+(un?" (not confirmed)":""),tr);
+    if(scol){const sc=add("td","sams-col",samsCell(sref,e[0]),tr);const sl=samsLines(sref,e[0]).join(" ");if(sl)sc.setAttribute("title",sl);}
   });
   if(data.note)add("div","pinsrc","Note: "+data.note);
   add("div","pinsrc","Source: "+data.source);
+  if(scol)add("div","pinsrc",SAMSSRC);
 }
 
 /* ---------- Wiring list: what a picked pin joins to ----------
@@ -1436,6 +1508,40 @@ function xcodeOf(rec){                               // a leg's code for Drawing
   if(!ref&&WR&&S.pinPart===rec.part){const w=wiringOf(P[rec.part]);ref=w&&w.ref;}
   return xcodeFor(ref,rec.pin)||"n";                 // not drawn and not compared are both dim grey
 }
+/* ---------- Working console readings (SAMS manual) ----------
+   sams.js (window.SAMSREAD) holds what the SAMS Computerfacts manual prints for a working console: a logic-probe reading, a meter voltage and sometimes a scope picture, for each chip pin.
+   They are shown as text under a picked pin and in the pin list. They are never mixed into the Live colours, which come from the emulator.
+   If sams.js is missing, SR is null and none of this appears. */
+const SR=window.SAMSREAD&&window.SAMSREAD.pins&&window.SAMSREAD.key?window.SAMSREAD:null;
+const SLOGIC={H:"high",L:"low",P:"pulsing","*":"open (nothing driving it)"};
+const SAMSSRC="Working console readings: SAMS Computerfacts manual for the TI-99/4A, taken with the console on its main title screen (the voltages of U100 pins 3 to 11 and 25 to 32 and of U102 to U109 were taken in BASIC). A ? after a voltage means the decimal point was faint in the scan.";
+const samsRec=(ref,pin)=>(SR&&ref&&SR.pins[ref+"."+pin])||null;
+const samsVolt=v=>v==="varies"?"varies":v.replace(/V$/,"").replace(/^(-?)\./,(m,sg)=>sg+"0.")+" V";   // ".02V" -> "0.02 V"
+const samsTime=t=>t.replace(/^\./,"0.").replace(/(µs|ms|s)$/," $1");                             // ".2µs" -> "0.2 µs"
+function samsCaption(c){                             // "WAVEFORM TAKEN WHILE PRESSING THE 2 KEY" -> "taken while pressing the 2 key"
+  return c.replace(/^WAVEFORM\s+/,"").toLowerCase().replace(/\bthe ([a-z]) key/g,(m,k)=>"the "+k.toUpperCase()+" key").replace(/\bfctn\b/,"FCTN");
+}
+function samsLines(ref,pin){                         // up to two short lines of plain words for one chip pin
+  const r=samsRec(ref,pin), out=[];if(!r)return out;
+  const parts=[];
+  if(r.s){const f=r.fn&&SR.fnPlain&&SR.fnPlain[r.fn];parts.push((SLOGIC[r.s]||r.s)+(f?", but "+f:""));}
+  if(r.v)parts.push((r.v==="varies"?"reading varies":samsVolt(r.v)+(r.vq?"?":""))+" on a meter"+(r.b?" (in BASIC)":""));
+  if(parts.length)out.push("Working console (SAMS, title screen): "+parts.join(", ")+".");
+  const w=(r.wf||[]).map(id=>SR.waveforms&&SR.waveforms[id]).find(x=>x&&x.sure);   // a scope picture only when SAMS's target for it is sure
+  if(w){
+    let t="Scope (SAMS): about "+samsVolt(w.vpp)+" from bottom to top, "+samsTime(w.time)+" per division"+(w.tnote?" ("+w.tnote+")":"")+", "+w.shape;
+    if(w.caption)t+=", "+samsCaption(w.caption);
+    if(w.base&&w.base!=="0V")t+=", bottom of the picture at "+samsVolt(w.base);
+    t+=".";
+    if(r.dis)t+=" (SAMS's chart and drawing differ here)";
+    out.push(t);
+  }
+  return out;
+}
+const samsCell=(ref,pin)=>{                          // the short form for the pin list, e.g. "P 2.27 V"
+  const r=samsRec(ref,pin);if(!r)return "";
+  return [r.s?r.s+(r.fn?"("+r.fn+")":""):"",r.v?(r.v==="varies"?"varies":samsVolt(r.v)+(r.vq?"?":"")):"",r.b?"(BASIC)":""].filter(Boolean).join(" ");
+};
 const WKIND={U:"chip",R:"resistor",C:"capacitor",L:"coil",CR:"diode",Q:"transistor",W:"link",Y:"crystal",J:"connector"};
 const wkind=ref=>WKIND[(/^[A-Z]+/.exec(ref)||[""])[0]]||"part";
 const WNOTE_UNKNOWN="It is not known which of these this chip is. The wiring differs for each, so pick one to see it.";
@@ -1532,6 +1638,11 @@ function renderJoins(add,pj,p,w){
     const k=w.ref+"."+S.pin, c=XC.pins[k], sh=XC.sheet&&XC.sheet[k], note=XC.notes&&XC.notes[k], src="TI's own drawing"+(sh?" (sheet "+sh+")":"");
     const txt=c==="a"?src+" shows the same joins."+(note?" "+note:""):c==="d"?src+" differs here: "+(note||"see the list at the bottom of the page."):c==="u"?"TI's own drawing could not be read at this pin.":c==="n"?"TI's own drawing does not show this pin.":"Not compared with TI's own drawing.";
     const xl=add("div","pj-x"+(c==="d"?" diff":""),txt,pj);xl.id="pinxcheck";
+    // A second line when the SAMS manual says something about this pin (the block may be missing, so every part is guarded)
+    const sm=XC.sams, sc=sm&&sm.pins&&sm.pins[k];
+    if(sc==="a"||sc==="t"){
+      const sl=add("div","pj-x pj-sams",(sc==="a"?"SAMS ComputerFacts agrees with the wiring list. ":"SAMS ComputerFacts agrees with TI's drawing, so the wiring list is probably wrong here. ")+((sm.notes&&sm.notes[k])||""),pj);sl.id="pinsams";
+    }
   }
   if(p.id==="vdp")add("div","pj-caution","Caution: the schematic was drawn for the US console's video chip ("+WR.parts[w.ref].value+"). This board has a TMS9929A.",pj);
   const j=wjoin(w.ref,String(S.pin));
@@ -1914,8 +2025,10 @@ function loadPopupPos(){                              // the remembered spot, or
 }
 function savePopupPos(){try{if(S.pos)localStorage.setItem(POS_KEY,JSON.stringify(S.pos));else localStorage.removeItem(POS_KEY);}catch(e){}}
 function winSize(){const d=document.documentElement;return {w:(d&&d.clientWidth)||window.innerWidth||1000,h:(d&&d.clientHeight)||window.innerHeight||700};}
-function clampPopup(pos){                             // keep the whole title bar inside the window
-  const pn=$("infopanel"), bar=$("infobar"), w=winSize();
+const POPUP_INFO={panel:"infopanel",bar:"infobar",box:"infobox"};   // the ids of one movable pop-up (the Place parts panel has its own set)
+function clampPopup(pos,ids){                         // keep the whole title bar inside the window
+  ids=ids||POPUP_INFO;
+  const pn=$(ids.panel), bar=$(ids.bar), w=winSize();
   const pw=pn.getBoundingClientRect().width||400, bh=bar.getBoundingClientRect().height||40;
   return {left:Math.round(Math.max(0,Math.min(pos.left,w.w-pw))),top:Math.round(Math.max(0,Math.min(pos.top,w.h-Math.max(bh,200))))};   // at least 200px of it stays in view
 }
@@ -1923,8 +2036,8 @@ function defaultPopupPos(){                           // top-right of the board 
   const r=$("boardarea").getBoundingClientRect(), pw=$("infopanel").getBoundingClientRect().width||400;
   return {left:r.right-pw-10,top:r.top+10};
 }
-function showPopupAt(pos){const c=clampPopup(pos), st=$("infopanel").style;st.left=c.left+"px";st.top=c.top+"px";
-  $("infobox").style.maxHeight=Math.min(760,winSize().h-c.top-10)+"px";   // shrink to fit, so its foot is never below the window
+function showPopupAt(pos,ids){ids=ids||POPUP_INFO;const c=clampPopup(pos,ids), st=$(ids.panel).style;st.left=c.left+"px";st.top=c.top+"px";
+  $(ids.box).style.maxHeight=Math.min(760,winSize().h-c.top-10)+"px";   // shrink to fit, so its foot is never below the window
   return c;}
 function placePanel(){                                // put the pop-up where it belongs (or clear it for the phone layout)
   const st=$("infopanel").style;
@@ -1932,8 +2045,10 @@ function placePanel(){                                // put the pop-up where it
   if(!S.pos)S.pos=loadPopupPos();
   showPopupAt(S.pos||defaultPopupPos());
 }
-function wirePopupMove(){
-  const bar=$("infobar"), pn=$("infopanel");
+// One pop-up that can be dragged by its title bar. "ids" names its three elements; "spot" says where its place is kept (see POPUP_INFO_SPOT).
+function wirePopupMove(ids,spot){
+  ids=ids||POPUP_INFO;spot=spot||POPUP_INFO_SPOT;
+  const bar=$(ids.bar), pn=$(ids.panel);
   const onButton=t=>!!(t&&t.closest&&t.closest("button"));
   const shown=()=>({left:parseFloat(pn.style.left)||0,top:parseFloat(pn.style.top)||0});
   let drag=null;
@@ -1950,20 +2065,20 @@ function wirePopupMove(){
     if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<3)return;     // a tiny wobble is still a click
     drag.moved=true;
     if(e.preventDefault)e.preventDefault();
-    S.pos=showPopupAt({left:drag.left+dx,top:drag.top+dy});
+    spot.set(showPopupAt({left:drag.left+dx,top:drag.top+dy},ids));
   });
   const finish=e=>{
     if(!drag||e.pointerId!==drag.id)return;
     bar.classList.remove("dragging");
     try{bar.releasePointerCapture(e.pointerId);}catch(err){}
-    if(drag.moved){savePopupPos();S.dragAt=Date.now();}      // remember it; the drag is not a click on the board
+    if(drag.moved){spot.save();S.dragAt=Date.now();}      // remember it; the drag is not a click on the board
     drag=null;
   };
   bar.addEventListener("pointerup",finish);
   bar.addEventListener("pointercancel",finish);
   bar.addEventListener("dblclick",e=>{                // back to the default spot, and forget the old one
     if(!popupWide()||onButton(e.target))return;
-    S.pos=null;savePopupPos();placePanel();
+    spot.set(null);spot.save();spot.place();
   });
   bar.addEventListener("keydown",e=>{
     if(e.target!==bar||!popupWide())return;
@@ -1971,12 +2086,13 @@ function wirePopupMove(){
     if(!d)return;
     e.preventDefault();
     const at=shown();
-    S.pos=showPopupAt({left:at.left+d[0],top:at.top+d[1]});savePopupPos();
+    spot.set(showPopupAt({left:at.left+d[0],top:at.top+d[1]},ids));spot.save();
   });
   if(window.addEventListener)window.addEventListener("resize",()=>{   // re-fit what is shown; the remembered spot is left alone
-    if(S.open)placePanel();else $("infopanel").style.left=$("infopanel").style.top="";
+    if(spot.open())spot.place();else $(ids.panel).style.left=$(ids.panel).style.top="";
   });
 }
+const POPUP_INFO_SPOT={set:v=>{S.pos=v;},save:()=>savePopupPos(),place:()=>placePanel(),open:()=>S.open};   // the chip pop-up keeps its spot in S.pos
 function focusEl(id){const e=$(id);if(!e)return;try{e.setAttribute("tabindex","-1");e.focus({preventScroll:true});}catch(err){}}
 function scrollPanelTo(id){                          // scroll inside the pop-up only, never the page
   const b=$("info"), e=$(id);
@@ -2752,6 +2868,7 @@ function setUnder(on){
     +"The photo lines up with the drawing well: half of the pads are within about "+UNDERFIT.median+" unit (1 unit is 1/64 inch) of their dots and nine in ten within "+UNDERFIT.p90+" units, though a few chips are 2 to 3 units out. "
     +"Parts of the board are under the foil shield, so some pads (most of the video chip and the 9901) were not measured, only checked by eye.":"";
   applyPhoto();
+  if(PL.open)plRender("");                            // the Place parts panel warns when the underside is showing
   if(was!==on)setView(V.x,VB.h-V.y-h,V.w);          // the same part of the board stays on screen
 }
 
@@ -2827,6 +2944,368 @@ function updateWireCount(){                           // the Wires button says h
   $("menu-wires").textContent="Wires ("+n+")";
 }
 
+/* ---------- Place parts ----------
+   The board drawing has the chips but not the ~250 small parts (resistors R, capacitors C, coils L, diodes CR, links W, transistors Q): the owner's board has no
+   printed part numbers. Here the owner places them himself by clicking on the board, one part at a time, helped by guide lines worked out from the photos in the
+   SAMS Computerfacts manual (guides.js, window.SAMSGUIDE). A guide line is only a hint: the part sits somewhere along it. Placed spots are only the owner's marks:
+   they are saved in this browser, never confirmed, and never used by the wiring, the legs or the tests of the board itself.
+   If guides.js is missing, GD is null: the panel still works, with the list of all parts. If nets.js is missing there is no Place parts entry. */
+const GD=window.SAMSGUIDE&&window.SAMSGUIDE.g&&window.SAMSGUIDE.q&&window.SAMSGUIDE.fit?window.SAMSGUIDE:null;
+const PLACE_KEY="ti99-placed-parts", PLACE_SHOW_KEY="ti99-place-show", PLACE_POS_KEY="ti99.placePos";
+const PLKINDS=["R","C","L","CR","Q","W"];            // the small parts, in the order the list shows them
+const POPUP_PLACE={panel:"placepanel",bar:"placebar",box:"placebox"};
+const PLACE_TEXT_HEAD="TI-99/4A placed parts: ref, x, y in board units (1 unit = 1/64 inch). Placed by hand, not confirmed.";
+const plKey=r=>{const m=/^([A-Z]+)(\d+)$/.exec(r);return [PLKINDS.indexOf(m[1]),+m[2]];};
+const plCompare=(a,b)=>{const x=plKey(a),y=plKey(b);return x[0]-y[0]||x[1]-y[1];};
+const PLREFS=WR?Object.keys(WR.parts).filter(r=>/^(R|C|L|CR|Q|W)\d+$/.test(r)).sort(plCompare):[];
+const PLSET=new Set(PLREFS);
+const plHasGuide=r=>!!(GD&&(GD.g[r]||GD.q[r]));
+const PL={open:false,show:true,filter:"guide",cur:null,placed:{},undo:[],pos:null,msg:"",photo:{},pic:null,gg:null,mg:null,lastCopy:"",pasteOpen:false,tipRef:null,fill:"",photoOpen:false};
+const plAdd=(parent,tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;parent.appendChild(e);return e;};
+const plR1=v=>Math.round(v*10)/10;
+const plValue=ref=>(WR.parts[ref]&&WR.parts[ref].value)||"";
+const plWhat=ref=>ref+", "+wkind(ref)+(plValue(ref)?", "+plValue(ref):"");
+function plLoadSaved(){                               // the owner's placements from this browser
+  try{
+    const o=JSON.parse(localStorage.getItem(PLACE_KEY)||"null");
+    if(o&&typeof o==="object")Object.keys(o).forEach(r=>{const v=o[r];if(PLSET.has(r)&&Array.isArray(v)&&isFinite(v[0])&&isFinite(v[1]))PL.placed[r]=[plR1(+v[0]),plR1(+v[1])];});
+    PL.show=localStorage.getItem(PLACE_SHOW_KEY)!=="0";
+  }catch(e){}
+}
+function plSave(){try{localStorage.setItem(PLACE_KEY,JSON.stringify(PL.placed));}catch(e){}}
+function plSavePos(){try{if(PL.pos)localStorage.setItem(PLACE_POS_KEY,JSON.stringify(PL.pos));else localStorage.removeItem(PLACE_POS_KEY);}catch(e){}}
+function plLoadPos(){try{const o=JSON.parse(localStorage.getItem(PLACE_POS_KEY)||"null");if(o&&isFinite(o.left)&&isFinite(o.top))return {left:+o.left,top:+o.top};}catch(e){}return null;}
+const plCount=()=>PLREFS.filter(r=>PL.placed[r]).length;
+// The part list for the chosen filter
+function plList(){
+  if(PL.filter==="placed")return PLREFS.filter(r=>PL.placed[r]);
+  if(PL.filter==="guide"&&GD)return PLREFS.filter(plHasGuide);
+  return PLREFS.slice();
+}
+// The next (dir 1) or previous (dir -1) part in the list; with skipPlaced, only parts not placed yet. null when there is none.
+function plNext(from,dir,skipPlaced){
+  const L=plList();if(!L.length)return null;
+  const i=L.indexOf(from), start=i<0?(dir>0?-1:0):i;
+  for(let k=1;k<=L.length;k++){const r=L[((start+dir*k)%L.length+L.length)%L.length];if(!skipPlaced||!PL.placed[r])return r;}
+  return null;
+}
+// One line about what a part joins to, from the wiring list
+function plJoins(ref){
+  const q=WR.parts[ref], bits=[];
+  for(let pin=1;pin<=q.pins;pin++){
+    const net=WIDX.pin[ref+"."+pin];
+    if(net===undefined){bits.push("pin "+pin+" is not in the wiring list");continue;}
+    if(wnetPower(net)){bits.push("pin "+pin+" to the "+wrail(net).toLowerCase());continue;}
+    const others=WR.nets[net].filter(m=>!(m[0]===ref&&String(m[1])===String(pin))), first=others.find(m=>wkind(m[0])==="chip")||others[0];
+    const nm=wnetLabel(net), named=/^no name/.test(nm)?"":" ("+nm+")";
+    bits.push("pin "+pin+" to "+(first?first[0]+" pin "+first[1]+(others.length>1?" and "+(others.length-1)+" more":""):"nothing else")+named);
+  }
+  return "Joins: "+bits.join("; ")+".";
+}
+function plPageOf(ref){const g=GD&&GD.g[ref];return g?g.pg:GD&&GD.q[ref]?18:/^C\d/.test(ref)?21:null;}
+const plGuideSentence=ref=>"SAMS's photo label line for "+ref+" runs along here. The part sits somewhere on it, usually where it meets a part, past the solid end.";
+
+/* ---- what is placed: place, move, remove, undo ---- */
+function plRecord(changes){PL.undo.push(changes);if(PL.undo.length>200)PL.undo.shift();}   // changes: {ref: the old spot, or null}
+function plPlace(ref,x,y){
+  const was=PL.placed[ref]||null, moved=!!was;
+  plRecord({[ref]:was});
+  PL.placed[ref]=[plR1(x),plR1(y)];plSave();
+  const nx=plNext(ref,1,true);
+  if(PL.filter!=="placed"&&nx&&nx!==ref){PL.cur=nx;PL.msg=ref+(moved?" moved. Next: ":" placed. Next: ")+nx+".";}
+  else PL.msg=ref+(moved?" moved.":" placed.")+(PL.filter==="placed"?"":" Every part in this list is placed.");
+  plUpdate("");
+}
+function plRemove(ref){
+  if(!PL.placed[ref])return;
+  plRecord({[ref]:PL.placed[ref]});
+  delete PL.placed[ref];plSave();
+  PL.msg=ref+" removed.";plUpdate("place-remove");
+}
+function plUndo(){
+  const c=PL.undo.pop();if(!c)return;
+  const refs=Object.keys(c);
+  refs.forEach(r=>{if(c[r])PL.placed[r]=c[r];else delete PL.placed[r];});
+  plSave();
+  const last=refs[refs.length-1];
+  if(last&&plList().indexOf(last)<0)PL.filter="all";
+  if(last)PL.cur=last;
+  PL.msg=refs.length>1?"Undone: "+refs.length+" parts.":"Undone: "+last+".";
+  plUpdate("place-undo");
+}
+// The text list for the clipboard, and reading it back (the same format both ways; lines it cannot read are skipped)
+function plText(){
+  return [PLACE_TEXT_HEAD].concat(Object.keys(PL.placed).sort(plCompare).map(r=>r+", "+PL.placed[r][0].toFixed(1)+", "+PL.placed[r][1].toFixed(1))).join("\n")+"\n";
+}
+function plParse(text){
+  const out=[];let skipped=0;
+  String(text||"").split(/\r?\n/).forEach(line=>{
+    if(!line.trim())return;
+    const m=/^\s*([A-Z]{1,2}\d+)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/.exec(line);
+    if(m&&PLSET.has(m[1])&&+m[2]>=-20&&+m[2]<=1020&&+m[3]>=-20&&+m[3]<=430)out.push({ref:m[1],x:plR1(+m[2]),y:plR1(+m[3])});
+    else if(!/^TI-99/.test(line.trim()))skipped++;
+  });
+  return {list:out,skipped:skipped};
+}
+function plLoadText(text){
+  const r=plParse(text);
+  if(!r.list.length){PL.msg="Nothing to load: no line looked like  R601, 512.3, 204.7.";plUpdate("place-load");return r;}
+  const ch={};r.list.forEach(p=>{ch[p.ref]=PL.placed[p.ref]||null;PL.placed[p.ref]=[p.x,p.y];});
+  plRecord(ch);plSave();PL.pasteOpen=false;
+  PL.msg="Loaded "+r.list.length+" placed part"+(r.list.length===1?"":"s")+(r.skipped?" ("+r.skipped+" line"+(r.skipped===1?"":"s")+" skipped)":"")+".";
+  plUpdate("place-paste");return r;
+}
+function plCopy(){
+  const text=plText();PL.lastCopy=text;
+  const done=ok=>{PL.msg=ok?"Copied "+plCount()+" placed part"+(plCount()===1?"":"s")+". Paste them into the chat.":"The browser would not copy. Select the text below and copy it yourself.";if(!ok){PL.pasteOpen=true;PL.fill=text;}plRender("place-copy");};
+  try{navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false));}catch(e){done(false);}
+}
+
+/* ---- drawing on the board: the guide for the current part, and the owner's markers ---- */
+function plDrawGuide(){
+  const g=PL.gg;if(!g)return;
+  g.textContent="";
+  if(!PL.open||!PL.cur||!GD)return;
+  const ref=PL.cur, d=GD.g[ref], q=GD.q[ref];
+  if(d){
+    el("line",{class:"pg-under",x1:d.a[0],y1:d.a[1],x2:d.b[0],y2:d.b[1]},g);
+    el("line",{class:"pg-line",x1:d.a[0],y1:d.a[1],x2:d.b[0],y2:d.b[1]},g);
+    el("circle",{class:"pg-dot",cx:d.a[0],cy:d.a[1],r:2.3},g);   // the solid end: where the line stops being visible in SAMS's photo
+    const L=d.len||1, t=Math.min(14,L/2), ux=(d.b[0]-d.a[0])/L, uy=(d.b[1]-d.a[1])/L;
+    el("text",{class:"pg-label",x:d.a[0]+ux*t-uy*3.5,y:d.a[1]+uy*t+ux*3.5},g,ref+" SAMS line");
+  }
+  if(q)["B","C","E"].forEach(leg=>{
+    const e=q[leg];if(!e)return;
+    e.u.forEach((p,i)=>{
+      el("circle",{class:"pg-ring"+(i?" alt":""),cx:p[0],cy:p[1],r:i?2.4:3},g);
+      if(!i)el("text",{class:"pg-label",x:p[0]+4,y:p[1]-3},g,ref+" "+leg+"?");
+    });
+  });
+}
+function plDrawMarks(){
+  const g=PL.mg;if(!g)return;
+  g.textContent="";
+  g.setAttribute("display",PL.show||PL.open?"inline":"none");      // hidden only when the panel is shut and the owner switched them off
+  Object.keys(PL.placed).sort(plCompare).forEach(ref=>{
+    const x=PL.placed[ref][0], y=PL.placed[ref][1];
+    const m=el("g",{class:"plm"+(PL.open&&ref===PL.cur?" sel":""),"data-place":ref,role:"button",tabindex:"-1","aria-label":ref+", placed by you, not confirmed",transform:"translate("+x+" "+y+")"},g);
+    el("title",{},m,ref+" ?  placed by you, not confirmed");
+    const s=el("g",{class:"plm-s"},m);                  // drawn round 0,0 so CSS can make it smaller when the board is zoomed in
+    el("circle",{class:"plm-hit",cx:0,cy:0,r:6},s);
+    el("circle",{class:"plm-ring",cx:0,cy:0,r:4},s);
+    el("circle",{class:"plm-dot",cx:0,cy:0,r:1.5},s);
+    el("text",{class:"plm-t",x:5.6,y:-3.6},s,ref+" ?");
+  });
+}
+function plKeepInView(){                              // zoomed in: bring the guide's solid end into view (the board view moves, never the page)
+  const ref=PL.cur, d=GD&&GD.g[ref], q=GD&&GD.q[ref], p=d?d.a:q&&(q.B||q.C||q.E)?(q.B||q.C||q.E).u[0]:null;
+  if(!p||V.w>=VB.w-0.5)return;
+  const h=viewH();
+  if(p[0]<V.x+V.w*.1||p[0]>V.x+V.w*.9||p[1]<V.y+h*.1||p[1]>V.y+h*.9)setView(p[0]-V.w/2,p[1]-h/2,V.w);
+}
+function plUpdate(focusId){plDrawGuide();plDrawMarks();if(PL.open){plKeepInView();plRender(focusId);}}
+
+/* ---- the panel ---- */
+function plPlacePanel(){                              // put the panel where it belongs (or clear it for the phone layout)
+  const st=$("placepanel").style;
+  if(!popupWide()){st.left="";st.top="";$("placebox").style.maxHeight="";return;}
+  if(!PL.pos)PL.pos=plLoadPos();
+  const r=$("boardarea").getBoundingClientRect(), pw=$("placepanel").getBoundingClientRect().width||340;
+  showPopupAt(PL.pos||{left:r.right-pw-10,top:r.top+10},POPUP_PLACE);
+}
+function openPlace(ref){
+  if(!WR)return;
+  hidePlaceTip();
+  if(S.open)closePanel();                             // the chip pop-up would sit on top of this panel
+  if(S.under)setUnder(false);                         // parts are placed on the top side
+  const was=PL.open;
+  PL.open=true;
+  if(ref&&PLSET.has(ref)){if(plList().indexOf(ref)<0)PL.filter="all";PL.cur=ref;PL.msg=PL.placed[ref]?ref+" is placed. Click the board to move it, or press Remove.":"";}
+  else if(!PL.cur||plList().indexOf(PL.cur)<0)PL.cur=plNext(null,1,true)||plNext(null,1,false);
+  $("placepanel").hidden=false;
+  $("placebtn").setAttribute("aria-pressed","true");
+  $("board").classList.add("placing");
+  if(!was)plPlacePanel();
+  plDrawGuide();plDrawMarks();plKeepInView();plRender("");
+  if(!was)focusEl("placebox");
+}
+function closePlace(){
+  if(!PL.open)return;
+  PL.open=false;PL.pasteOpen=false;
+  $("placepanel").hidden=true;$("placebtn").setAttribute("aria-pressed","false");$("board").classList.remove("placing");
+  plDrawGuide();plDrawMarks();
+  const b=$("menu-photo");if(b&&b.focus)b.focus();
+}
+function plSetShow(on){
+  PL.show=!!on;
+  try{localStorage.setItem(PLACE_SHOW_KEY,PL.show?"1":"0");}catch(e){}
+  $("placeshow").setAttribute("aria-pressed",PL.show?"true":"false");
+  if(!PL.show)hidePlaceTip();
+  plDrawMarks();
+}
+function plRender(focusId){
+  const b=$("placebody");b.textContent="";
+  const ref=PL.cur, add=(tag,cls,txt,parent)=>plAdd(parent||b,tag,cls,txt);
+  if(S.under){add("p","pl-warn","You are looking at the underside. Switch to the Top view to place parts.");}
+  if(!ref){add("p","","There is no part in this list.");}
+  else{
+    const c=add("div","pl-cur");add("strong","",ref,c);add("span","pl-kind"," "+wkind(ref)+(plValue(ref)?", "+plValue(ref):""),c);
+    add("p","pl-joins",plJoins(ref));
+  }
+  const pr=add("div","pl-prog");
+  add("strong","pl-count",plCount()+" of "+PLREFS.length+" placed",pr);
+  const sel=add("select","",null,pr);sel.id="place-filter";sel.setAttribute("aria-label","Which parts to go through");
+  const gcount=PLREFS.filter(plHasGuide).length, opts=(GD?[["guide","With a SAMS guide line ("+gcount+")"]]:[]).concat([["all","All ("+PLREFS.length+")"],["placed","Placed ("+plCount()+")"]]);
+  opts.forEach(o=>{const op=add("option","",o[1],sel);op.setAttribute("value",o[0]);if(o[0]===PL.filter)op.setAttribute("selected","selected");});
+  sel.value=PL.filter;
+  sel.addEventListener("change",()=>{PL.filter=sel.value;if(plList().indexOf(PL.cur)<0)PL.cur=plNext(null,1,true)||plNext(null,1,false);PL.msg="";plUpdate("place-filter");});
+  if(ref){
+    const d=GD&&GD.g[ref], q=GD&&GD.q[ref];
+    if(d){add("p","pl-guide",plGuideSentence(ref));add("p","pl-note","Solid dot: where the line stops being visible in SAMS's photo (page "+d.pg+"; "+(d.c==="probable"?"direction fairly sure":"direction not sure")+").");}
+    else if(q)add("p","pl-guide","SAMS's photo shows the legs of "+ref+" here: two possible spots for each leg (B, C and E, as SAMS labels them). The part sits where they are. Click where it sits.");
+    else add("p","pl-guide","SAMS's photos give no label line for "+ref+" that we could use"+(/^C\d/.test(ref)?" (the capacitors are on page 21, with no line measured)":"")+". Find it from what it joins to, then click where it sits.");
+    add("p","pl-note",PL.placed[ref]?ref+" is placed. Click the board to move it.":"Click the board where "+ref+" sits.");
+  }
+  if(PL.msg){const m=add("p","pl-msg",PL.msg);m.setAttribute("role","status");}
+  const row=add("div","row pl-row");
+  const btn=(id,txt,fn,dis)=>{const x=add("button","",txt,row);x.id=id;if(dis)x.disabled=true;x.addEventListener("click",fn);return x;};
+  btn("place-prev","Previous",()=>{PL.cur=plNext(PL.cur,-1,false)||PL.cur;PL.msg="";plUpdate("place-prev");},!ref);
+  btn("place-skip","Skip",()=>{PL.cur=plNext(PL.cur,1,false)||PL.cur;PL.msg="";plUpdate("place-skip");},!ref);
+  btn("place-undo","Undo",plUndo,!PL.undo.length);
+  if(ref&&PL.placed[ref])btn("place-remove","Remove",()=>plRemove(ref));
+  btn("place-done","Done",closePlace);
+  const row2=add("div","row pl-row");
+  const b2=(id,txt,fn)=>{const x=add("button","",txt,row2);x.id=id;x.addEventListener("click",fn);return x;};
+  b2("place-copy","Copy my placements",plCopy);
+  b2("place-paste","Paste placements",()=>{PL.pasteOpen=!PL.pasteOpen;PL.fill="";plRender(PL.pasteOpen?"place-text":"place-paste");});
+  if(PL.pasteOpen){
+    const ta=add("textarea","pl-text");ta.id="place-text";ta.setAttribute("rows","4");ta.setAttribute("aria-label","Placed parts as text: one line each, like R601, 512.3, 204.7");
+    ta.value=PL.fill||"";ta.setAttribute("spellcheck","false");
+    b2("place-load","Load these",()=>plLoadText(ta.value));
+    try{if(!PL.fill&&navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{if(PL.pasteOpen&&!ta.value&&/\b[A-Z]{1,2}\d+\s*[,;\s]\s*-?\d/.test(t||""))ta.value=t;},()=>{});}catch(e){}
+  }
+  plPhotoSection(b,ref);
+  if(focusId)focusEl(focusId);
+}
+
+/* ---- the owner's own SAMS photo: shown only in this panel, never stored or sent anywhere ---- */
+function plTakePhotos(fileList){
+  const files=Array.from(fileList||[]).filter(f=>/^image\//.test(f.type||"")||/\.(png|jpe?g|webp)$/i.test(f.name||""));
+  let n=0;
+  files.forEach(f=>{
+    const m=/(?:^|[^a-z0-9])(?:p|page)[ _-]*(18|20|21|22)(?!\d)/i.exec(f.name||"");
+    const pg=m?+m[1]:files.length===1?(plPageOf(PL.cur)||18):0;
+    if(!pg)return;
+    if(PL.photo[pg]&&PL.photo[pg].url&&window.URL&&URL.revokeObjectURL)try{URL.revokeObjectURL(PL.photo[pg].url);}catch(e){}
+    const rec={url:window.URL&&URL.createObjectURL?URL.createObjectURL(f):"",name:f.name||"",w:0,h:0};
+    PL.photo[pg]=rec;n++;
+    if(typeof Image==="function"){const im=new Image();im.onload=()=>{rec.w=im.naturalWidth;rec.h=im.naturalHeight;if(PL.open)plRender("");};im.src=rec.url;}
+  });
+  PL.pic=null;
+  PL.msg=n?"Photo kept in this browser tab only.":"No page number in the file name. Name it like sams-photo-p18.png.";
+  if(PL.open)plRender("place-photo");
+  return n;
+}
+function plPicView(ref,page){                         // the part of the page picture to show first: round the leader's visible end, or the whole page
+  const g=GD&&GD.g[ref], q=GD&&GD.q[ref];
+  if(g&&g.pg===page)return {page:page,x:g.ps[0]-450,y:g.ps[1]-330,w:900};
+  if(q&&page===18){const e=q.B||q.C||q.E;return {page:page,x:e.p18[0][0]-450,y:e.p18[0][1]-330,w:900};}
+  return {page:page,x:0,y:0,w:3125};
+}
+function plPhotoSection(b,ref){
+  const sec=plAdd(b,"details","pl-photo"), page=ref?plPageOf(ref):null;   // folded away until wanted, so the panel stays small
+  if(PL.photoOpen||Object.keys(PL.photo).length)sec.setAttribute("open","open");
+  sec.addEventListener("toggle",()=>{PL.photoOpen=!!sec.open;});
+  plAdd(sec,"summary","","My SAMS photo (optional)");
+  const bt=plAdd(sec,"button","","Use my SAMS photo");bt.id="place-photo";
+  bt.addEventListener("click",()=>$("placefile").click());
+  plAdd(sec,"p","pl-note","SAMS's board may be another revision from yours. Pick the page pictures from your own PC, or drop them here (sams-photo-p18.png, p20, p21, p22). They stay in this browser tab: nothing is sent or saved.");
+  if(!page||!PL.photo[page]){if(page&&Object.keys(PL.photo).length)plAdd(sec,"p","pl-note","Add the page "+page+" picture to see "+ref+" on it.");return;}
+  if(!PL.pic||PL.pic.page!==page||PL.pic.ref!==ref){PL.pic=plPicView(ref,page);PL.pic.ref=ref;}
+  const ph=PL.photo[page], P0=PL.pic, W=ph.w||(page===18?3125:3120), H=ph.h||(page===18?2161:2154), w=P0.w, h=w*0.62;
+  const wrap=plAdd(sec,"div","pl-picwrap");
+  const sv=el("svg",{class:"pl-pic",viewBox:P0.x+" "+P0.y+" "+w+" "+h,role:"img","aria-label":"SAMS page "+page+" picture, with the line for "+ref+" drawn on it"},wrap);
+  sv.id="place-pic";
+  el("image",ph.w?{href:ph.url,x:0,y:0,width:W,height:H}:{href:ph.url,x:0,y:0},sv);
+  const g=GD&&GD.g[ref], q=GD&&GD.q[ref], k=w/320;     // k: page pixels per screen pixel, so strokes keep one look at any zoom
+  if(g&&g.pg===page){
+    el("line",{class:"pp-seen",x1:g.p0[0],y1:g.p0[1],x2:g.ps[0],y2:g.ps[1],"stroke-width":2*k},sv);
+    el("line",{class:"pp-line",x1:g.ps[0],y1:g.ps[1],x2:g.ps[0]+g.pd[0]*1500,y2:g.ps[1]+g.pd[1]*1500,"stroke-width":2.4*k,"stroke-dasharray":(7*k)+" "+(4*k)},sv);
+    el("circle",{class:"pp-dot",cx:g.ps[0],cy:g.ps[1],r:3.5*k},sv);
+  }
+  if(q&&page===18)["B","C","E"].forEach(leg=>{const e=q[leg];if(!e)return;e.p18.forEach((p,i)=>{el("circle",{class:"pp-ring"+(i?" alt":""),cx:p[0],cy:p[1],r:(i?4:5)*k,"stroke-width":1.6*k},sv);if(!i)el("text",{class:"pp-t",x:p[0]+7*k,y:p[1]-5*k,"font-size":11*k},sv,leg);});});
+  const zr=plAdd(sec,"div","row pl-row");
+  const z=(id,txt,f)=>{const x=plAdd(zr,"button","",txt);x.id=id;x.addEventListener("click",f);return x;};
+  const zoom=f=>{const cx=P0.x+w/2, cy=P0.y+h/2, nw=Math.max(300,Math.min(W,w*f));P0.w=nw;P0.x=cx-nw/2;P0.y=cy-nw*0.31;plRender("");};
+  z("place-zin","Zoom in",()=>zoom(1/1.6));z("place-zout","Zoom out",()=>zoom(1.6));
+  z("place-zfit","Show the line",()=>{PL.pic=null;plRender("");});
+  // drag the picture to move it
+  let drag=null;
+  sv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY};try{sv.setPointerCapture(e.pointerId);}catch(err){}});
+  sv.addEventListener("pointermove",e=>{if(!drag)return;const r=sv.getBoundingClientRect?sv.getBoundingClientRect():{width:320},s=w/((r&&r.width)||320);P0.x-= (e.clientX-drag.x)*s;P0.y-=(e.clientY-drag.y)*s;drag.x=e.clientX;drag.y=e.clientY;sv.setAttribute("viewBox",P0.x+" "+P0.y+" "+w+" "+h);});
+  const end=()=>{drag=null;};sv.addEventListener("pointerup",end);sv.addEventListener("pointercancel",end);
+}
+
+/* ---- the small pop-up for a placed marker when the panel is shut ---- */
+function plUnitsToClient(x,y){const r=svg.getBoundingClientRect(),k=(r.width||VB.w)/V.w;return [(r.left||0)+(x-V.x)*k,(r.top||0)+(y-V.y)*k];}
+function hidePlaceTip(){const t=$("placetip");if(t)t.hidden=true;PL.tipRef=null;}
+function showPlaceTip(ref){
+  const t=$("placetip"), at=PL.placed[ref];if(!t||!at)return;
+  t.textContent="";PL.tipRef=ref;
+  plAdd(t,"strong","",ref+" ?");plAdd(t,"span",""," "+wkind(ref)+(plValue(ref)?", "+plValue(ref):""));
+  plAdd(t,"p","pl-note","Placed by you, not confirmed.");
+  plAdd(t,"p","pl-joins",plJoins(ref));
+  const row=plAdd(t,"div","row pl-row");
+  const mv=plAdd(row,"button","","Move or remove");mv.id="placetip-move";mv.addEventListener("click",()=>{hidePlaceTip();openPlace(ref);});
+  const cl=plAdd(row,"button","","Close");cl.id="placetip-close";cl.addEventListener("click",hidePlaceTip);
+  const c=plUnitsToClient(at[0],at[1]), w=winSize();
+  t.style.left=Math.round(Math.max(8,Math.min(c[0]+14,w.w-290)))+"px";t.style.top=Math.round(Math.max(8,Math.min(c[1]+14,w.h-190)))+"px";
+  t.hidden=false;
+}
+const plRefOf=n=>{for(;n;n=n.parentNode){const r=n.getAttribute&&n.getAttribute("data-place");if(r)return r;}return null;};
+
+/* ---- clicks on the board ---- */
+function plBoardClick(e){
+  if(!PL.open||dragEnded())return;
+  const ref=plRefOf(e.target);
+  if(e.stopPropagation)e.stopPropagation();if(e.preventDefault)e.preventDefault();   // while placing, a click is never a click on a chip
+  if(ref){PL.cur=ref;if(plList().indexOf(ref)<0)PL.filter="all";PL.msg=ref+" is placed. Click the board to move it, or press Remove.";plUpdate("");return;}
+  if(S.under){PL.msg="Switch to the Top view first.";plRender("");return;}
+  if(!PL.cur)return;
+  const u=plUnitsAt(e.clientX,e.clientY);
+  if(u[0]<0||u[0]>VB.w||u[1]<0||u[1]>VB.h){PL.msg="That is off the board. Click on the board.";plRender("");return;}
+  plPlace(PL.cur,u[0],u[1]);
+}
+function plUnitsAt(cx,cy){const r=svg.getBoundingClientRect?svg.getBoundingClientRect():{left:0,top:0,width:VB.w},k=V.w/(r.width||VB.w);return [V.x+(cx-(r.left||0))*k,V.y+(cy-(r.top||0))*k];}
+function wirePlace(){
+  const ok=!!WR;
+  $("placebtn").hidden=!ok;$("placeshow").hidden=!ok;
+  if(!ok)return;
+  $("placepanel").hidden=true;$("placetip").hidden=true;
+  plLoadSaved();
+  PL.filter=GD&&PLREFS.some(plHasGuide)?"guide":"all";
+  PL.gg=el("g",{id:"placeguide","pointer-events":"none"},flip);
+  PL.mg=el("g",{id:"placemarks"},flip);
+  $("placeshow").setAttribute("aria-pressed",PL.show?"true":"false");
+  $("placebtn").addEventListener("click",()=>{closeMenus(false);if(PL.open)closePlace();else openPlace();});
+  $("placeshow").addEventListener("click",()=>plSetShow(!PL.show));
+  $("placeclose").addEventListener("click",closePlace);
+  svg.addEventListener("click",plBoardClick,true);    // capture: while placing, the click is ours before any chip or leg sees it
+  PL.mg.addEventListener("click",e=>{if(PL.open)return;const r=plRefOf(e.target);if(r)showPlaceTip(r);});   // panel shut: a tiny pop-up
+  document.addEventListener("pointerdown",e=>{if(PL.tipRef&&!insideNode($("placetip"),e.target)&&!plRefOf(e.target))hidePlaceTip();});
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape")return;
+    if(PL.tipRef){hidePlaceTip();return;}
+    if(PL.open&&insideNode($("placepanel"),e.target))closePlace();
+  });
+  wirePopupMove(POPUP_PLACE,{set:v=>{PL.pos=v;},save:plSavePos,place:plPlacePanel,open:()=>PL.open});
+  $("placefile").onchange=e=>{if(e.target.files.length)plTakePhotos(e.target.files);e.target.value="";};
+  const pn=$("placepanel");
+  pn.addEventListener("dragover",e=>e.preventDefault());
+  pn.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files.length)plTakePhotos(e.dataTransfer.files);});
+  plDrawMarks();
+}
+
 /* ---------- Controls ---------- */
 function build(){
   drawBoard();
@@ -2872,9 +3351,14 @@ function build(){
   $("legmode-check").hidden=!XC;
   $("legmode-check").addEventListener("click",()=>setLegMode("check"));
   $("xcnote").hidden=!XC;
-  if(XC){const c=XC.count||{};$("xcnote").textContent="Wiring compared with TI's own drawing: "+c.a+" pins agree, "+c.d+" differ, "+c.u+" could not be read.";}
+  if(XC){const c=XC.count||{};$("xcnote").textContent="Wiring compared with TI's own drawing: "+c.a+" pins agree, "+c.d+" differ, "+c.u+" could not be read.";
+    // One more sentence for the SAMS manual, when its block is present
+    const sm=XC.sams;
+    if(sm&&sm.count)$("xcnote").textContent+=" A third drawing (SAMS ComputerFacts) sides with the wiring list on "+sm.count.a+" of the "+c.d+" differences and with TI on "+sm.count.t+"."+(sm.extra?" It also reads "+sm.extra+" of the "+sm.extraOf+" pins TI's drawing could not be read at, the same way as the wiring list.":"")+" Agreement between drawings is not a check on the board.";
+  }
   wireBoard();
   wireMenus();
+  wirePlace();
   $("infoclose").addEventListener("click",closePanel);
   wirePopupMove();
   document.addEventListener("keydown",e=>{

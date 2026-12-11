@@ -60,6 +60,28 @@ t(/TI drawing: DIFFERS/.test(readout()),"clk pin 8: the readout says 'TI drawing
   t(xl().length===1&&xl()[0].textContent.indexOf(w[1])>0,"code "+w[0]+" ("+k+"): '"+w[1]+"' -> "+(xl()[0]&&xl()[0].textContent));});}
 t(/Wiring compared with TI's own drawing: \d+ pins agree, \d+ differ, \d+ could not be read\./.test(document.getElementById("xcnote").textContent)&&document.getElementById("xcnote").hidden===false&&document.getElementById("xcnote").textContent.indexOf(XC.count.a+" pins agree, "+XC.count.d+" differ, "+XC.count.u+" could not")>0,"the cross-check counts sentence is on the page, from XCHECK.count");
 
+// ---- the SAMS layer
+{const S9=XC.sams, diff=["U601.3","U601.8","U607.1","U600.61","U608.16","U602.5","U511.9","U504.16","U505.16","U506.14","J400.8","J400.9"];
+ const extra=["U609.5","U609.6","U615.5","U615.6","U616.6","U616.8","U616.10","U400.5","U400.6","U510.5","U503.5","U509.5","U600.1","J100.5","J100.6","J100.15"];
+ t(!!S9&&/SAMS ComputerFacts CC2/.test(S9.source)&&/not a check on the board/.test(S9.source),"the sams block is there, with its source");
+ t(Object.keys(S9.pins).sort().join()===diff.concat(extra).sort().join(),"the sams block has exactly the 12 differences and the 16 extra pins");
+ t(Object.keys(S9.pins).every(k=>(S9.pins[k]==="a"||S9.pins[k]==="t")&&/page/.test(S9.notes[k]||"")),"every SAMS pin has code a or t and a note naming a page");
+ t(diff.every(k=>XC.pins[k]==="d")&&extra.every(k=>XC.pins[k]==="u"),"the 12 are TI differences and the 16 are pins TI could not read (TI's own verdicts unchanged)");
+ t(S9.count.a===8&&S9.count.t===4&&S9.count.a+S9.count.t===XC.count.d,"SAMS settles the 12 differences 8 with the wiring list and 4 with TI");
+ t(["U511.9","U504.16","U505.16","U506.14"].every(k=>S9.pins[k]==="t")&&diff.filter(k=>S9.pins[k]==="a").length===8,"the four 't' pins are the sound chip pin 9 and the three bead pins");
+ t(S9.extra===16&&S9.extraOf===XC.count.u&&extra.every(k=>S9.pins[k]==="a"),"16 of the 24 unreadable pins are read by SAMS, all as the wiring list has them");
+ t(XC.count.a===839&&XC.count.d===12&&XC.count.u===24&&XC.count.n===32,"TI's own counts are unchanged");
+ leg("clk",0,8).fire("click");
+ t(info.find(e=>e.id==="pinsams").length===1&&/^SAMS ComputerFacts agrees with the wiring list\./.test(info.find(e=>e.id==="pinsams")[0].textContent)&&/page 11/.test(info.find(e=>e.id==="pinsams")[0].textContent),"clk pin 8: the SAMS line is shown");
+ {const pj=info.find(e=>e.id==="pinjoins")[0],ids=pj.children.map(c=>c.id);t(ids.indexOf("pinsams")===ids.indexOf("pinxcheck")+1,"the SAMS line sits directly under the TI line");}
+ t(/sides with the wiring list on 8 of the 12 differences and with TI on 4/.test(document.getElementById("xcnote").textContent)&&/16 of the 24 pins/.test(document.getElementById("xcnote").textContent),"the counts sentence mentions SAMS");
+ {const r=LEGS.find(x=>x.ref==="U504"&&String(x.pin)==="16");if(r){r.g.fire("click");t(/agrees with TI's drawing/.test(info.find(e=>e.id==="pinsams")[0].textContent),"U504 pin 16: SAMS agrees with TI");}else t(true,"(U504 pin 16 not drawn)");}
+ {const r=LEGS.find(x=>x.ref==="U600"&&String(x.pin)==="1");if(r){r.g.fire("click");t(info.find(e=>e.id==="pinsams").length===1,"U600 pin 1 (TI unreadable): SAMS line shown");}else t(true,"(U600 pin 1 not drawn)");}
+ leg("cpu",0,6).fire("click");
+ t(info.find(e=>e.id==="pinsams").length===0,"cpu pin 6: no SAMS line");
+ t(/SAMS/.test(CHECKS.find(c=>c.id==="y600-frequency").why)&&/48 MHz/.test(CHECKS.find(c=>c.id==="y600-frequency").why)&&/12\.00 MHz/.test(CHECKS.find(c=>c.id==="y600-frequency").why)&&/read the can/.test(CHECKS.find(c=>c.id==="y600-frequency").why),"the Y600 checklist item gives 48 MHz, 12.00 MHz and still says read the can");
+ t(["clk-outputs","l74-pin1","write-line","snd-pin9-cassette","joy-resistors"].every(x=>/SAMS/.test(CHECKS.find(c=>c.id===x).why)),"the five other checklist items mention SAMS");}
+
 // ---- the third colour mode
 const cb=document.getElementById("legmode-check");
 t(cb.hidden===false&&/<button id="legmode-check"[^>]*>Drawings compared<\/button>/.test(fs_html),"the third button is there, visible, and labelled Drawings compared");
@@ -110,6 +132,7 @@ leg=(id,r,n)=>document.getElementById("leg-"+id+"-"+r+"-"+n);
 leg("cpu",0,6).fire("click");
 t(S.pin===6&&info.find(e=>e.id==="pinjoins").length===1&&info.find(e=>e.id==="pinxcheck").length===0,"no #pinxcheck line, the Joined to block is still there");
 t(!/TI drawing/.test(document.getElementById("pinreadout").textContent),"no segment in the readout");
+t(info.find(e=>e.id==="pinsams").length===0,"no #pinsams line either");
 t(document.getElementById("legmode-check").hidden===true&&document.getElementById("xcnote").hidden===true,"the third button and the counts sentence are hidden");
 setLegMode("check");t(S.legmode!=="check","the mode cannot be chosen");
 setPower(true);setPower(false);t(S.legmode==="type","power on and off still switch Live and Signal type");
