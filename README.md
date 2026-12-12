@@ -22,6 +22,7 @@ The board is a UK (PAL) console, board number 1039026-5, drawn from photos of th
 - **Underside view.** The solder side photo, lined up with the top view: each pad sits exactly under its leg, so nothing moves when you flip (press F, or use the Flip button in bench mode). Writing on the photo reads backwards.
 - **Bare board and Draw, for tracing tracks.** Press H (or Bare board) to hide every label and badge and see just the photo. Press D (or Draw) to draw straight lines over the photo as you follow a track: click to add points, double-click to finish; points snap to legs. Lines are kept in your browser and show faintly on the other side.
 - **Picks up where you left off.** Close the page and open it again: the side, zoom, Bench mode, Bare board, the pen (even a half-drawn line), the open pop-up and any broken pins come back. "Start fresh" under Key clears them and keeps your drawn lines.
+- **Snapshot.** Press S (or Snapshot) for a picture of exactly the board view you see, with a caption naming the side, zoom, open chip and picked leg, ready to save or paste into a chat.
 - **A "To confirm" checklist** of facts that still need checking on a real board.
 
 ## Load your own console ROMs

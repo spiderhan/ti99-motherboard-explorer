@@ -501,6 +501,14 @@ body.bench #drawbar.on{position:fixed;left:50%;bottom:var(--drawbot,80px);z-inde
 body.bench #drawbar button{min-height:calc(40px * var(--bt));font-size:calc(17px * var(--bt))}
 body.bench #drawbar .dsw{width:calc(34px * var(--bt));height:calc(34px * var(--bt));min-height:0}
 body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
+
+/* Snapshot: a small panel over everything, with the picture and its buttons */
+#snappanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:200;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);box-sizing:border-box;overflow:auto;padding:12px;background:var(--panel);border:1px solid var(--alu);border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+#snappanel[hidden]{display:none}
+#snappanel img{display:block;max-width:70vw;max-height:60vh;margin:0 auto 10px;border:1px solid var(--line)}
+#snappanel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#snappanel p{margin:8px 0 0;font-size:13px;color:var(--dim);text-align:center}
+#snappanel p#snapmsg{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -553,6 +561,7 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
       </div>
       <div class="tb-group" id="benchgroup">
         <button id="benchbtn" aria-pressed="false" title="Fill the whole screen with the board, for use at a real bench. Press B to switch it on or off, Esc to leave.">Bench</button>
+        <button id="snapbtn" title="Make a picture of the board as you see it now (S key)">Snapshot</button>
       </div>
       <div class="tb-group tb-menus" id="menubar">
         <span class="menuwrap">
@@ -591,7 +600,7 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
           <button class="menubtn" id="menu-key" aria-expanded="false" aria-controls="panel-key">Key</button>
           <div class="menupanel wide" id="panel-key" role="group" aria-label="Key and notes" hidden>
             <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them. Pick a leg, then use Break this pin to lift it or short it, and watch what the TV does.</p>
-            <p class="note" id="drawnote">Bare board (H) hides every label, chip outline and leg number so you can see the photo on its own. Draw (D) lets you click along a copper track to leave a coloured line: double-click or press Enter to finish it. Your lines are kept in this browser.</p>
+            <p class="note" id="drawnote">Bare board (H) hides every label, chip outline and leg number so you can see the photo on its own. Draw (D) lets you click along a copper track to leave a coloured line: double-click or press Enter to finish it. Your lines are kept in this browser. Snapshot (S) makes a picture of the board as you see it, with a short caption, to save or paste into a chat.</p>
             <p class="note" id="freshnote"><button id="freshbtn">Start fresh</button> Clears the saved view, Bench, Bare board, pen and broken pins. Your drawn lines and checklist are kept.</p>
             <p class="menuhead">Leg colours</p>
             <div class="legend" id="leglegend"></div>
@@ -2621,6 +2630,7 @@ function buildBench(){
   bb.setAttribute("aria-pressed","false");bb.title="Bare board (H key)";
   const bd=btn("benchdraw","Draw","Draw lines over the photo",()=>drawSet(!DR.on));
   bd.setAttribute("aria-pressed","false");bd.title="Draw (D key)";
+  const bs=btn("benchsnap","Snapshot","Make a picture of the board as you see it now",()=>snapTake());bs.title="Snapshot (S key)";
   btn("benchsmaller","A−","Smaller text",()=>benchStep(-1));
   btn("benchbigger","A+","Bigger text",()=>benchStep(1));
   const tr=mk("output","","100%",bar);tr.id="benchtext";tr.setAttribute("aria-label","Text size");
@@ -2916,6 +2926,125 @@ function sesWireFresh(){
     b.textContent="Really start fresh?";
     SES.confirmT=setTimeout(()=>{SES.confirmT=0;b.textContent="Start fresh";},3000);
   });
+}
+
+/* ---------- Snapshot ----------
+   A PNG of exactly the board view on screen. The board svg is copied, the page's own style sheet is put inside the copy (the :root rules there give the copy its colour
+   variables), the photo is swapped for a data: address (a picture inside a picture cannot load files), and the copy is drawn onto a canvas. A caption strip under it
+   says what is shown, so the picture carries the context the pop-up would. The pop-up itself is not drawn. Nothing here is kept in the saved session. */
+const SNAP={open:false,url:"",blob:null,photos:Object.create(null),from:null,t:0};
+const SNAP_DL=(async()=>{try{return (window.claude&&window.claude.use?await window.claude.use("downloads"):null)||null;}catch(e){return null;}})();   // asked for once at start-up
+async function snapPhotoData(href){                    // the photo as a data: address, fetched once and kept
+  if(SNAP.photos[href])return SNAP.photos[href];
+  const r=await fetch(href), b=await r.blob();
+  const d=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b);});
+  return (SNAP.photos[href]=d);
+}
+function snapCaption(){                                // the caption lines
+  const d=new Date(), z=n=>String(n).padStart(2,"0");
+  const when=d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes());
+  const lines=["TI-99/4A board 1039026-5 (UK) · "+(S.under?"Underside":"Top side")+" · zoom "+(Math.round(VB.w/V.w*10)/10)+"x"+(BARE.on?" · Bare board":"")+" · "+when];
+  if(S.open&&S.chosen&&P[S.sel]){const p=P[S.sel];lines.push("Open: "+[p.ref,p.title,p.part].filter(Boolean).join(" "));}
+  const rd=$("pinreadout");
+  if(S.pin!=null&&rd&&!rd.classList.contains("hint")&&rd.textContent)lines.push(rd.textContent);
+  return lines;
+}
+async function snapRender(){                           // -> {blob, url}
+  const vw=V.w, vh=viewH(), r=boardRect(), onW=r.width||vw;
+  let k=2;const long=Math.max(onW,onW*vh/vw)*k;if(long>3000)k=k*3000/long;
+  const W=Math.round(onW*k), H=Math.round(W*vh/vw);
+  const c=svg.cloneNode(true);
+  c.removeAttribute("tabindex");c.removeAttribute("role");c.removeAttribute("aria-label");
+  c.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  c.setAttribute("width",W);c.setAttribute("height",H);
+  c.setAttribute("viewBox",V.x+" "+V.y+" "+vw+" "+vh);
+  c.setAttribute("preserveAspectRatio","xMidYMid meet");
+  c.style.background="#0b0c0d";
+  const imgs=c.querySelectorAll("image");
+  for(const im of imgs){const h=im.getAttribute("href");if(h&&h.indexOf("data:")!==0){try{im.setAttribute("href",await snapPhotoData(h));}catch(e){}}}
+  const st=document.createElementNS("http://www.w3.org/2000/svg","style");
+  st.textContent=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  c.insertBefore(st,c.firstChild);
+  const xml=new XMLSerializer().serializeToString(c);
+  const url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));
+  const img=new Image();
+  try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error("picture"));img.src=url;});}finally{URL.revokeObjectURL(url);}
+  const lines=snapCaption(), fs=Math.round(15*k), lh=Math.round(fs*1.4), pad=Math.round(8*k);
+  const cv=document.createElement("canvas"), g=cv.getContext("2d");
+  g.font=fs+"px 'IBM Plex Sans',system-ui,sans-serif";
+  const wrapped=[];                                    // wrap each line to the picture width
+  lines.forEach(t=>{let cur="";t.split(" ").forEach(w=>{const n=cur?cur+" "+w:w;if(cur&&g.measureText(n).width>W-2*pad){wrapped.push(cur);cur=w;}else cur=n;});wrapped.push(cur);});
+  cv.width=W;cv.height=H+2*pad+wrapped.length*lh;
+  g.fillStyle="#0b0c0d";g.fillRect(0,0,cv.width,cv.height);
+  g.drawImage(img,0,0,W,H);
+  g.fillStyle="#14171a";g.fillRect(0,H,W,cv.height-H);
+  g.font=fs+"px 'IBM Plex Sans',system-ui,sans-serif";g.fillStyle="#e8e6df";g.textBaseline="top";
+  wrapped.forEach((t,i)=>g.fillText(t,pad,H+pad+i*lh));
+  const blob=await new Promise(ok=>cv.toBlob(ok,"image/png"));
+  return {blob:blob,url:URL.createObjectURL(blob)};
+}
+function snapMsg(txt){const m=$("snapmsg");if(m)m.textContent=txt||"";}
+function snapClose(){
+  if(!SNAP.open)return;
+  SNAP.open=false;$("snappanel").hidden=true;
+  if(SNAP.url){URL.revokeObjectURL(SNAP.url);SNAP.url="";}
+  SNAP.blob=null;$("snapimg").removeAttribute("src");
+  const f=SNAP.from;SNAP.from=null;if(f&&f.focus)try{f.focus({preventScroll:true});}catch(e){}
+}
+async function snapTake(){
+  if(SNAP.open||SNAP.busy)return;
+  SNAP.busy=true;SNAP.from=document.activeElement;
+  try{
+    const r=await snapRender();
+    SNAP.blob=r.blob;SNAP.url=r.url;$("snapimg").src=r.url;snapMsg("");
+    SNAP.open=true;$("snappanel").hidden=false;
+    const b=$("snapclose");if(b&&b.focus)b.focus({preventScroll:true});
+  }catch(e){SNAP.from=null;}
+  SNAP.busy=false;
+}
+function snapName(){const d=new Date(), z=n=>String(n).padStart(2,"0");return "ti99-board-"+d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+"-"+z(d.getHours())+z(d.getMinutes())+".png";}
+async function snapSave(){
+  if(!SNAP.blob)return;
+  const name=snapName(), dl=await SNAP_DL;
+  if(dl){
+    try{await dl.save({filename:name,data:SNAP.blob});}
+    catch(e){if(!(e&&e.code==="declined"))snapMsg("Saving is not available here. Right-click the picture and choose Save image as.");}
+    return;
+  }
+  const a=document.createElement("a");a.href=SNAP.url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();   // plain browsers: an ordinary download
+}
+async function snapCopy(){
+  if(!SNAP.blob)return;
+  try{await navigator.clipboard.write([new ClipboardItem({"image/png":SNAP.blob})]);snapMsg("Copied. Paste it into the chat with Ctrl+V.");}
+  catch(e){snapMsg("The browser would not copy here. Right-click the picture and choose Copy image.");}
+}
+function snapKey(e){                                   // Escape closes the panel before anything else; S takes a snapshot
+  if(e.target&&insideNode($("tvbox"),e.target))return;
+  if(e.key==="Escape"){
+    if(!SNAP.open)return;
+    if(e.preventDefault)e.preventDefault();
+    if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+    snapClose();return;
+  }
+  if((e.key==="s"||e.key==="S")&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.repeat){
+    if(benchTyping(e.target))return;
+    if(e.preventDefault)e.preventDefault();
+    snapTake();
+  }
+}
+function buildSnap(){
+  const mk=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;};
+  const pn=mk("div","",null,document.body);
+  pn.id="snappanel";pn.hidden=true;pn.setAttribute("role","dialog");pn.setAttribute("aria-label","Snapshot");
+  const im=mk("img","",null,pn);im.id="snapimg";im.alt="Snapshot of the board as shown";
+  const row=mk("div","row",null,pn);
+  const sv=mk("button","primary","Save picture",row);sv.id="snapsave";sv.addEventListener("click",snapSave);
+  const cp=mk("button","","Copy picture",row);cp.id="snapcopy";cp.addEventListener("click",snapCopy);
+  const cl=mk("button","","Close",row);cl.id="snapclose";cl.addEventListener("click",snapClose);
+  mk("p","","Right-click the picture to copy or save it another way.",pn);
+  const m=mk("p","",null,pn);m.id="snapmsg";m.setAttribute("role","status");
+  $("snapbtn").addEventListener("click",()=>snapTake());
+  document.addEventListener("keydown",snapKey,true);   // capture, and wired before Draw's handler, so Escape closes this panel first
 }
 
 /* ---------- Render the parts that change on a click ---------- */
@@ -4249,6 +4378,7 @@ function build(){
   wirePlace();
   wireFaults();
   sesWireFresh();
+  buildSnap();
   buildDraw();                                        // after every other layer exists, so the user's lines sit on top
   $("infoclose").addEventListener("click",closePanel);
   wirePopupMove();
