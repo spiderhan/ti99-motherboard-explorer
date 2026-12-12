@@ -257,6 +257,7 @@ g.bmark.off{display:none}
 .pinjoins .pj-amb,.pinjoins .pj-unknown{color:var(--dim);font-size:12.5px}
 #info p.pj-unknown{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
 #trace .tr-line{pointer-events:none;vector-effect:non-scaling-stroke;stroke-width:1.6px}
+.pinway{font-size:12.5px;color:var(--ink);margin:0 0 6px}
 .pinsrc{font-size:11.5px;color:var(--dim);margin:0 0 6px;overflow-wrap:anywhere}
 details.pinlist{margin:8px 0}
 details.pinlist summary{cursor:pointer;font-size:13.5px;padding:4px 0}
@@ -1550,17 +1551,28 @@ function drawPinout(add,p){
   });
   if(um.size){const sp=add("span","",null,lg);add("i","unsure-key",null,sp);sp.appendChild(document.createTextNode("? Not confirmed"));}
 
-  // Geometry: pin 1 top left, numbers run down the left side then up the right side (standard DIP numbering).
-  const N=data.pins, n=N/2, rowH=20, nameW=86, legW=28, bodyW=92, padX=6, top=22;
-  const xb0=padX+nameW+legW, xb1=xb0+bodyW, W=xb1+legW+nameW+padX, bodyH=n*rowH+12, H=top+bodyH+8;
+  // Geometry: drawn the way the chip sits on the board (LEGDIR / legPos). Notch "bottom": upright, pin 1 bottom right, up the right side, then down the left.
+  // Notch "left": lying down, pin 1 bottom left, along the bottom, then back along the top. Sideways chips scale down to the pop-up width, never scroll across.
+  const dir=LEGDIR[p.id]||{notch:"bottom",sure:true}, side=dir.notch==="left", N=data.pins, n=N/2, legW=28, padX=6, rowH=20, colW=14;
+  const way=side?"notch at the left, pin 1 bottom left":"notch at the bottom, pin 1 bottom right";
+  add("div","pinway","Drawn the way it sits on the board: "+way+(dir.sure?".":" (not confirmed)."));
+  const nameLen=Math.max.apply(null,data.list.map(e=>String(e[1]).length)), nameH=Math.round(nameLen*7.3+6);   // room for the longest name written upright
+  const nameW=86, top=22;
+  let bodyW=92,W,H,bodyH,xb0,xb1,bodyTop,bodyBot;
+  if(side){xb0=padX;bodyW=n*colW+12;xb1=xb0+bodyW;W=xb1+padX;bodyH=56;bodyTop=nameH+legW+4;bodyBot=bodyTop+bodyH;H=bodyBot+legW+nameH+4;}
+  else{xb0=padX+nameW+legW;xb1=xb0+bodyW;W=xb1+legW+nameW+padX;bodyH=n*rowH+12;bodyTop=top;bodyBot=top+bodyH;H=top+bodyH+8;}
   const wrap=add("div","pinwrap");
-  const sv=el("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"group","aria-label":data.title+" pinout, pin 1 at top left"},wrap);
-  sv.style.display="block";sv.style.maxWidth="none";  // fixed pixel size so the text never shrinks; the box scrolls instead
-  el("rect",{x:xb0,y:top,width:bodyW,height:bodyH,rx:6,fill:"#16181b",stroke:"#3d434b","stroke-width":1.5},sv);
-  const cx=xb0+bodyW/2, cy=top+bodyH/2;
-  el("path",{d:"M"+(cx-9)+" "+top+" A9 9 0 0 0 "+(cx+9)+" "+top,fill:"#1c1f23",stroke:"#3d434b","stroke-width":1.5},sv);   // notch
-  el("circle",{cx:xb0+11,cy:top+10,r:3,fill:"#9aa1a9"},sv);                                                           // pin 1 dot
-  el("text",{x:cx,y:cy,"text-anchor":"middle","dominant-baseline":"middle",fill:"#9aa1a9","font-family":"IBM Plex Mono","font-size":14,transform:"rotate(-90 "+cx+" "+cy+")"},sv,key.replace(/^SN74LS/,"74LS"));
+  const sv=el("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,role:"group","aria-label":data.title+" pinout, drawn as on the board: "+way},wrap);
+  sv.style.display="block";
+  if(side){sv.style.maxWidth="100%";sv.style.height="auto";}   // the wide sideways chip shrinks to the pop-up width instead of scrolling
+  else sv.style.maxWidth="none";                       // fixed pixel size so the text never shrinks; the box scrolls instead
+  el("rect",{x:xb0,y:bodyTop,width:bodyW,height:bodyH,rx:6,fill:"#16181b",stroke:"#3d434b","stroke-width":1.5},sv);
+  const cx=xb0+bodyW/2, cy=bodyTop+bodyH/2, chipText=key.replace(/^SN74LS/,"74LS");
+  el("path",{d:side?"M"+xb0+" "+(cy-9)+" A9 9 0 0 1 "+xb0+" "+(cy+9):"M"+(cx-9)+" "+bodyBot+" A9 9 0 0 1 "+(cx+9)+" "+bodyBot,fill:"#1c1f23",stroke:"#3d434b","stroke-width":1.5},sv);   // notch, at the end the board drawing puts it
+  el("circle",{cx:side?xb0+11:xb1-11,cy:bodyBot-10,r:3,fill:"#9aa1a9"},sv);                                           // pin 1 dot, in the pin 1 corner
+  const tt={x:cx,y:cy,"text-anchor":"middle","dominant-baseline":"middle",fill:"#9aa1a9","font-family":"IBM Plex Mono","font-size":14};
+  if(!side)tt.transform="rotate(-90 "+cx+" "+cy+")";   // upright chips: the type text reads upwards; sideways chips read left to right
+  el("text",tt,sv,chipText);
 
   const byNum={}, groups={};
   data.list.forEach(e=>byNum[e[0]]=e);
@@ -1596,16 +1608,27 @@ function drawPinout(add,p){
     updateReadout();
   };
   data.list.forEach(e=>{
-    const num=e[0], left=num<=n, y=top+6+(left?num-1:N-num)*rowH, col=(PINTYPES[e[3]]||PINTYPES.nc)[1];
-    const legX=left?padX+nameW:xb1;
-    const unsure=um.has(num), numCol=e[3]==="nc"?"#9aa1a9":"#14161a";
+    const num=e[0], first=num<=n, col=(PINTYPES[e[3]]||PINTYPES.nc)[1];
+    const unsure=um.has(num), numCol=e[3]==="nc"?"#9aa1a9":"#14161a", nameCol=e[3]==="nc"?"#9aa1a9":"#e8e6df";
     const g=el("g",{class:"pinp"+(unsure?" unsure":""),tabindex:0,role:"button","aria-pressed":"false","aria-label":pinHead(e)+" "+pinBody(e)+(unsure?" Not confirmed yet.":"")},sv);
-    el("rect",{class:"hit",x:left?padX:xb1,y:y,width:nameW+legW,height:rowH},g);
-    POUT.rects[num]=el("rect",{class:"leg",x:legX,y:y+2,width:legW,height:rowH-4,rx:3,fill:col},g);
-    if(unsure)el("rect",{class:"unsure-ring",x:legX-1.5,y:y+.5,width:legW+3,height:rowH-1,rx:4},g);   // dashed outline
-    el("text",{x:unsure?legX+9:legX+legW/2,y:y+rowH/2+4,"text-anchor":"middle",fill:numCol,"font-family":"IBM Plex Mono","font-size":11,"font-weight":500},g,String(num));
-    if(unsure)el("text",{x:legX+22,y:y+rowH/2+4,"text-anchor":"middle",fill:e[3]==="nc"?"#e8e6df":"#14161a","font-family":"IBM Plex Mono","font-size":12,"font-weight":700},g,"?");
-    el("text",{x:left?legX-5:legX+legW+5,y:y+rowH/2+4,"text-anchor":left?"end":"start",fill:e[3]==="nc"?"#9aa1a9":"#e8e6df","font-family":"IBM Plex Mono","font-size":11},g,e[1]);
+    if(side){                                        // bottom row = pins 1..n left to right, top row = pins n+1..N right to left
+      const x=xb0+6+(first?num-1:N-num)*colW, ly=first?bodyBot:bodyTop-legW, y0=first?bodyBot:0, nx=x+colW/2+3.5;
+      el("rect",{class:"hit",x:x,y:y0,width:colW,height:legW+nameH+4},g);
+      POUT.rects[num]=el("rect",{class:"leg",x:x+1,y:ly,width:colW-2,height:legW,rx:3,fill:col},g);
+      if(unsure)el("rect",{class:"unsure-ring",x:x+.5,y:ly-1.5,width:colW-1,height:legW+3,rx:4},g);
+      const my=ly+legW/2+(unsure?(first?-6:6):0), ny=first?ly+legW+4:ly-4;
+      el("text",{x:nx,y:my,"text-anchor":"middle",fill:numCol,"font-family":"IBM Plex Mono","font-size":11,"font-weight":500,transform:"rotate(-90 "+nx+" "+my+")"},g,String(num));
+      if(unsure)el("text",{x:nx-3.5,y:ly+legW/2+(first?8:-8),"text-anchor":"middle",fill:e[3]==="nc"?"#e8e6df":"#14161a","font-family":"IBM Plex Mono","font-size":12,"font-weight":700},g,"?");
+      el("text",{x:nx,y:ny,"text-anchor":first?"end":"start",fill:nameCol,"font-family":"IBM Plex Mono","font-size":12,transform:"rotate(-90 "+nx+" "+ny+")"},g,e[1]);
+    }else{                                           // right side = pins 1..n bottom to top, left side = pins n+1..N top to bottom
+      const left=!first, y=top+6+(left?num-n-1:n-num)*rowH, legX=left?padX+nameW:xb1;
+      el("rect",{class:"hit",x:left?padX:xb1,y:y,width:nameW+legW,height:rowH},g);
+      POUT.rects[num]=el("rect",{class:"leg",x:legX,y:y+2,width:legW,height:rowH-4,rx:3,fill:col},g);
+      if(unsure)el("rect",{class:"unsure-ring",x:legX-1.5,y:y+.5,width:legW+3,height:rowH-1,rx:4},g);   // dashed outline
+      el("text",{x:unsure?legX+9:legX+legW/2,y:y+rowH/2+4,"text-anchor":"middle",fill:numCol,"font-family":"IBM Plex Mono","font-size":11,"font-weight":500},g,String(num));
+      if(unsure)el("text",{x:legX+22,y:y+rowH/2+4,"text-anchor":"middle",fill:e[3]==="nc"?"#e8e6df":"#14161a","font-family":"IBM Plex Mono","font-size":12,"font-weight":700},g,"?");
+      el("text",{x:left?legX-5:legX+legW+5,y:y+rowH/2+4,"text-anchor":left?"end":"start",fill:nameCol,"font-family":"IBM Plex Mono","font-size":11},g,e[1]);
+    }
     const pick=()=>{S.pin=num;paint();};
     g.addEventListener("mouseenter",()=>show(e));
     g.addEventListener("mouseleave",()=>show(cur()));

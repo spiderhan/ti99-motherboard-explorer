@@ -83,7 +83,9 @@ t(info.find(e=>e.tag==="details").length===1&&info.find(e=>e.tag==="summary")[0]
 t(info.find(e=>e.className==="pinsrc").some(e=>e.textContent.startsWith("Source: "))&&info.find(e=>e.className==="pinsrc").some(e=>e.textContent.startsWith("Note: ")),"source and note shown");
 // svg size scales with pin count and text stays at 11px
 S.sel="cpu";render();const sv=info.find(e=>e.tag==="svg")[0];
-t(+sv.attrs.height>600&&+sv.attrs.width<400,"64-pin svg is tall ("+sv.attrs.width+"x"+sv.attrs.height+") and fixed-size");
+t(+sv.attrs.width>+sv.attrs.height&&sv.style.maxWidth==="100%"&&sv.style.height==="auto","64-pin svg lies sideways ("+sv.attrs.width+"x"+sv.attrs.height+") and shrinks to the pop-up width");
+S.sel="vdp";render();{const g=info.find(e=>e.tag==="svg")[0];t(+g.attrs.height>+g.attrs.width&&g.style.maxWidth==="none","upright chips stay fixed-size ("+g.attrs.width+"x"+g.attrs.height+")");}
+S.sel="cpu";render();
 t(info.find(e=>e.tag==="text").every(e=>+e.attrs["font-size"]>=11),"no pin text below 11px");
 // existing status refresh must not touch the pinout
 S.sel="cpu";render();groups()[9].fire("click");const before=groups().length;updateStatus();t(S.pin===10&&groups().length===before&&detail().startsWith("Pin 10,"),"updateStatus leaves the pinout alone");

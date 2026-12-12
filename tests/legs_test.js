@@ -309,6 +309,26 @@ global.__scrolled=[];fitBoard();S.sel="cpu";S.chosen=true;S.open=true;render();
  S.sel="clk";render();t(info.find(e=>e.id==="tocheck-btn").length===1,"(clk still has its own items)");}
 S.sel="s9901";render();t(info.find(e=>e.className==="pinsrc").some(e=>/^Pin 1 is drawn at the bottom right/.test(e.textContent)&&/\? Not confirmed\./.test(e.textContent)),"the pinout in the pop-up says where pin 1 is drawn and that the 9901 end is not confirmed");
 S.sel="cpu";render();t(info.find(e=>e.className==="pinsrc").some(e=>/^Pin 1 is drawn at the bottom left .* notch at the left end\. Read from the owner's photo/.test(e.textContent)),"the cpu pinout says pin 1 is bottom left, notch at the left");
+// ---- the pop-up pinout is drawn the way the chip sits on the board: pin 1 corner and direction of travel match legPos()
+{const sgn=v=>Math.abs(v)<0.5?0:Math.sign(v);
+ const popBox=()=>{const sv=info.find(e=>e.tag==="svg")[0],body=sv.find(e=>e.tag==="rect"&&e.attrs.rx==="6")[0];return [+body.attrs.x+ +body.attrs.width/2,+body.attrs.y+ +body.attrs.height/2];};
+ const popPos=n=>{const r=POUT.rects[n];return [+r.attrs.x+ +r.attrs.width/2,+r.attrs.y+ +r.attrs.height/2];};
+ for(const id of ["g0","snd","cpu","romh","l32b","s9901"]){
+  S.sel=id;S.rect=0;render();const N=P[id].pins,nn=N/2,c=popBox(),bc=cx(id,0),pins=[1,2,nn,nn+1,N];
+  const pop=pins.map(k=>{const q=popPos(k);return [sgn(q[0]-c[0]),sgn(q[1]-c[1])];}), brd=pins.map(k=>{const q=legPos(id,0,k);return [sgn(q.x-bc[0]),sgn(q.y-bc[1])];});
+  t(JSON.stringify(pop)===JSON.stringify(brd),id+": pop-up pins 1, 2, n, n+1 and N sit on the same sides as on the board -> "+JSON.stringify(pop));
+  const a=popPos(1),b=popPos(2),z=popPos(N),bb=[legPos(id,0,1),legPos(id,0,2),legPos(id,0,N)];
+  t(sgn(b[0]-a[0])===sgn(bb[1].x-bb[0].x)&&sgn(b[1]-a[1])===sgn(bb[1].y-bb[0].y),id+": pop-up numbering runs the same way as on the board (pin 1 to pin 2)");
+  t(sgn(z[0]-a[0])===sgn(bb[2].x-bb[0].x)&&sgn(z[1]-a[1])===sgn(bb[2].y-bb[0].y),id+": pin N is on the same side of pin 1 as on the board");
+  t(info.find(e=>e.className==="pinway").some(e=>e.textContent.indexOf(LEGDIR[id].notch==="left"?"notch at the left, pin 1 bottom left":"notch at the bottom, pin 1 bottom right")>=0&&(LEGDIR[id].sure||/\(not confirmed\)/.test(e.textContent))),id+": the line above the drawing says where the notch and pin 1 are");
+  t(/pin 1 at bottom (left|right)/.test(info.find(e=>e.tag==="svg")[0].attrs["aria-label"])||info.find(e=>e.tag==="svg")[0].attrs["aria-label"].indexOf(LEGDIR[id].notch==="left"?"pin 1 bottom left":"pin 1 bottom right")>=0,id+": the drawing's aria-label says where pin 1 is");
+ }
+ S.sel="cpu";S.rect=0;render();const sv=info.find(e=>e.tag==="svg")[0];
+ t(sv.style.maxWidth==="100%"&&+sv.attrs.width<760,"cpu drawn sideways fits the pop-up width by scaling (natural "+sv.attrs.width+" wide)");
+ S.sel="ram";render();t(info.find(e=>e.tag==="text"&&e.textContent==="?").length>0,"unsure pins keep their ? marks in the new layout");
+ S.sel="cpu";S.pin=33;render();const g33=document.getElementById("info").find(e=>e.classList.contains("pinp")&&e.attrs["aria-label"].indexOf("Pin 33")===0);
+ g33[0].fire("click");t(S.pin===33,"clicking a leg in the sideways pop-up still picks the pin");
+ S.pin=null;}
 // the no-pin rect on every render: rebuilt legs? no
 t(legsG().length===all.length&&legsG()[0]===all[0],"the pads are built once and are not rebuilt by render()");
 `;
