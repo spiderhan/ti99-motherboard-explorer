@@ -24,6 +24,9 @@ global.fs_html=fs.readFileSync(__dirname+'/../index.html','utf8');
 global.TI99=require(__dirname+'/../core.js');
 let bad=0;global.__t=(c,m)=>{if(!c){bad++;console.log("FAIL",m);}else console.log("ok  ",m);};
 const test=`
+// Ian's built-in board results (BOARD_RESULTS) are put aside for this long block, which tests what a tick made in this browser does from a blank start.
+// They are tested in their own block further down, with the object untouched.
+Object.keys(BOARD_RESULTS).forEach(k=>delete BOARD_RESULTS[k]);buildChecklist();render();   // the card was built at start-up with them, so build it again
 const info=document.getElementById("info");
 const groups=()=>info.find(e=>e.classList.contains("pinp"));
 const detail=()=>document.getElementById("pindetail").textContent;
@@ -202,18 +205,18 @@ const marked=id=>{S.sel=id;render();return groups().filter(g=>g.classList.contai
 const setStat=(id,s)=>{const r=byid("chk-"+id+"-"+s);r.checked=true;r.fire("change");};
 const stored=()=>JSON.parse(__store["ti99-board-checks"]||"{}");
 const progress=()=>byid("chk-progress").textContent;
-const wantIds=["grom-power","clk-12v","clk-outputs","ram-selects","snd-pin9","rom-which","vram-bits","pwr-order","bars-which","rom-pin13","logic-refs","rails-live","wiring-list","y600-frequency","pin1-ends","l74-pin1","write-line","snd-pin9-cassette","joy-resistors","fg-ukvideo"];
-t(CHECKS.map(c=>c.id).join()===wantIds.join(),"CHECKS holds the 20 items in order (four added after pin1-ends, then the Find a fault UK video item)");
+const wantIds=["grom-power","clk-12v","clk-outputs","ram-selects","snd-pin9","rom-which","vram-bits","pwr-order","bars-which","rom-pin13","logic-refs","rails-live","wiring-list","y600-frequency","pin1-ends","l74-pin1","write-line","snd-pin9-cassette","joy-resistors","fg-ukvideo","plug-volts","clk-pin17","small-parts"];
+t(CHECKS.map(c=>c.id).join()===wantIds.join(),"CHECKS holds the 23 items in order (four added after pin1-ends, then the Find a fault UK video item, the transformer plug, then clock driver pin 17)");
 t(CHECKS.every(c=>P[c.part]&&["meter-off","look","meter-on"].indexOf(c.kind)>=0&&c.title&&c.why&&c.how&&c.expect),"every item has a real part, a kind and why/how/expect");
 t(CHECKS.filter(c=>c.pins).every(c=>c.pins.every(n=>n>=1&&n<=PINS[PINCHIP[c.part]].pins)),"every listed pin exists on that part's pinout");
-t(TP.clk.pw.some(r=>r[0]==="+12 V"&&r[1]==="pin 13 (to confirm)"),"clk power table: +12 V pin 13 (to confirm)");
-t(TP.g0.pw.length===2&&TP.g0.pw[0].join("|")==="+5 V|pin 9 (to confirm)"&&TP.g0.pw[1].join("|")==="-5 V|pin 14 (to confirm)"&&TP.g1===TP.g0&&TP.g2===TP.g0,"g0/g1/g2 power table: +5 V pin 9, -5 V pin 14, both to confirm");
+t(TP.clk.pw.some(r=>r[0]==="+12 V"&&r[1]==="pin 13 (confirmed on Ian's board, 12 Dec 2026)"),"clk power table: +12 V pin 13, confirmed on Ian's board");
+t(TP.g0.pw.length===2&&TP.g0.pw[0].join("|")==="+5 V|pin 9 (confirmed on Ian's board, 12 Dec 2026)"&&TP.g0.pw[1].join("|")==="-5 V|pin 14 (confirmed on Ian's board, 12 Dec 2026)"&&TP.g1===TP.g0&&TP.g2===TP.g0,"g0/g1/g2 power table: +5 V pin 9, -5 V pin 14, both confirmed on Ian's board");
 
 // card contents
 t(card.find(e=>e.tag==="h2")[0].textContent==="To confirm on a real board","checklist card has its heading");
 t(card.find(e=>e.className==="intro")[0].textContent.indexOf("only with the console unplugged")>0&&card.find(e=>e.className==="intro")[0].textContent.indexOf("black lead on ground")>0,"intro carries the safety line");
-t(progress()==="0 of 20 checked","progress starts at 0 of 20 -> "+progress());
-t(card.find(e=>e.tag==="input"&&e.type==="radio").length===60&&card.find(e=>e.tag==="input"&&e.type==="text").length===20,"60 radios and 20 note fields");
+t(progress()==="0 of 23 checked","progress starts at 0 of 20 -> "+progress());
+t(card.find(e=>e.tag==="input"&&e.type==="radio").length===69&&card.find(e=>e.tag==="input"&&e.type==="text").length===23,"69 radios and 23 note fields");
 t(card.find(e=>e.tag==="input"&&e.type==="radio").every(e=>e.id&&e.name),"every radio has an id and a group name");
 t(card.find(e=>e.tag==="input"&&e.type==="text").every(e=>e.id)&&byid("chk-copy").id&&byid("chk-clear").id&&byid("chk-out").id,"every control has a stable id");
 t(card.find(e=>e.className==="chk-tag").map(e=>e.textContent).filter((v,i,a)=>a.indexOf(v)===i).sort().join("|")==="Look at the board|Running, meter|Unplugged, meter","three kinds of tag");
@@ -221,7 +224,7 @@ t(byid("chk-out").hidden===true&&byid("chk-out").readOnly===true,"textarea start
 
 // unsure marks
 const want=(id,arr)=>{const m=marked(id);t(m.join()===arr.join(),id+" unsure pins: "+m.join());};
-want("ram",[10,11,12,13,14,15,16]);want("snd",[9]);want("g0",[9,14]);want("clk",[8,9,11,12,13]);want("romh",[13]);want("cpu",[]);want("g1",[]);
+want("ram",[10,11,12,13,14,15,16]);want("snd",[9]);want("g0",[9,14]);want("clk",[8,9,11,12,13,17]);want("romh",[13]);want("cpu",[]);want("g1",[]);
 S.sel="ram";render();
 t(info.find(e=>e.className==="legend pinlegend")[0].textContent.indexOf("? Not confirmed")>=0,"legend names 'Not confirmed'");
 t(info.find(e=>e.tag==="text").every(e=>+e.attrs["font-size"]>=11),"no pin text below 11px, marks included");
@@ -235,25 +238,25 @@ t(groups().find(g=>g.attrs["aria-label"].startsWith("Pin 10,")).attrs["aria-labe
 
 // "things to confirm" line
 S.sel="ram";render();t(byid("tocheck-btn").textContent==="2 things to confirm on this chip","ram has two items (selects and write line) -> "+byid("tocheck-btn").textContent);
-S.sel="clk";render();t(byid("tocheck-btn").textContent==="2 things to confirm on this chip","two items -> "+byid("tocheck-btn").textContent);
+S.sel="clk";render();t(byid("tocheck-btn").textContent==="3 things to confirm on this chip","three items -> "+byid("tocheck-btn").textContent);
 S.sel="cpu";render();t(info.find(e=>e.id==="tocheck-btn").length===0,"no line when nothing is open");
-S.sel="pwr";render();t(byid("tocheck-btn").textContent==="2 things to confirm on this part","power connector says 'part'");
+S.sel="pwr";render();t(byid("tocheck-btn").textContent==="3 things to confirm on this part","power connector says 'part' (wire order, live rails and the transformer plug)");
 scrolled=[];S.sel="clk";render();byid("tocheck-btn").onclick();t(scrolled.join()==="checkcard","the line scrolls to the checklist");
 scrolled=[];byid("chk-title-grom-power").fire("click");t(S.sel==="g0"&&S.open===true&&scrolled.join()==="boardcard"&&info.textContent.indexOf("GROM 0")>=0,"clicking a title selects the part, opens the pop-up and scrolls to the board (the pop-up floats over it)");
 
 // marking Confirmed removes the marks, Different does not
 const rowObj=byid("chk-ram-selects"), noteIn=byid("chk-ram-selects-note");
 setStat("ram-selects","ok");
-t(rowObj.classList.contains("ok")&&progress()==="1 of 20 checked","Confirmed colours the row and counts -> "+progress());
+t(rowObj.classList.contains("ok")&&progress()==="1 of 23 checked","Confirmed colours the row and counts -> "+progress());
 want("ram",[16]);setStat("write-line","ok");want("ram",[]);S.sel="ram";render();t(info.find(e=>e.id==="tocheck-btn").length===0,"no 'things to confirm' line once all are Confirmed");
 t(info.find(e=>e.className==="legend pinlegend")[0].textContent.indexOf("Not confirmed")<0,"legend drops 'Not confirmed' when nothing is unsure");setStat("write-line","none");want("ram",[16]);
-setStat("clk-12v","diff");want("clk",[8,9,11,12,13]);t(progress()==="2 of 20 checked","Different counts as checked");
-setStat("clk-12v","ok");want("clk",[8,9,11,12]);
-setStat("clk-outputs","ok");want("clk",[]);
+setStat("clk-12v","diff");want("clk",[8,9,11,12,13,17]);t(progress()==="2 of 23 checked","Different counts as checked");
+setStat("clk-12v","ok");want("clk",[8,9,11,12,17]);
+setStat("clk-outputs","ok");want("clk",[17]);
 setStat("snd-pin9","ok");want("snd",[9]);setStat("snd-pin9-cassette","ok");want("snd",[]);setStat("snd-pin9-cassette","none");
 setStat("grom-power","ok");want("g0",[]);
 setStat("grom-power","none");want("g0",[9,14]);
-t(progress()==="4 of 20 checked","progress after changes -> "+progress());
+t(progress()==="4 of 23 checked","progress after changes -> "+progress());
 
 // results and notes survive re-render and status refresh
 noteIn.value="pins 10 and 11 to +5 V";noteIn.fire("input");
@@ -287,15 +290,15 @@ __after.push(async()=>{
 
 // Clear needs two clicks
 const clr=byid("chk-clear");
-clr.fire("click");t(clr.textContent==="Click again to clear"&&progress()==="4 of 20 checked"&&byid("chk-ram-selects-ok").checked===true,"first click only changes the label");
+clr.fire("click");t(clr.textContent==="Click again to clear"&&progress()==="4 of 23 checked"&&byid("chk-ram-selects-ok").checked===true,"first click only changes the label");
 clr.fire("blur");t(clr.textContent==="Clear my results","moving away cancels the confirm step");
 clr.fire("click");t(clr.textContent==="Click again to clear","armed again");
 clr.fire("click");
-t(clr.textContent==="Clear my results"&&progress()==="0 of 20 checked","second click clears -> "+progress());
+t(clr.textContent==="Clear my results"&&progress()==="0 of 23 checked","second click clears -> "+progress());
 t(noteIn.value===""&&byid("chk-ram-selects-none").checked===true&&byid("chk-ram-selects-ok").checked===false&&!rowObj.classList.contains("ok"),"form controls are reset");
 t(Object.keys(stored()).length===0,"storage is emptied -> "+__store["ti99-board-checks"]);
 t(byid("chk-out").hidden===true,"textarea is hidden again");
-want("ram",[10,11,12,13,14,15,16]);want("clk",[8,9,11,12,13]);
+want("ram",[10,11,12,13,14,15,16]);want("clk",[8,9,11,12,13,17]);
 
 // set up what the reload test (run after this block) will look for
 setStat("ram-selects","ok");noteIn.value="kept";noteIn.fire("input");setStat("pwr-order","diff");
@@ -307,11 +310,44 @@ try{
 try{
   const src=fs.readFileSync(__dirname+'/.page-script.js','utf8');
   const t2=["const byid=id=>document.getElementById(id);",
-    "__t(byid('chk-progress').textContent==='2 of 20 checked','reload: progress restored -> '+byid('chk-progress').textContent);",
+    "__t(byid('chk-progress').textContent==='19 of 23 checked','reload: progress restored (pwr-order from this browser, also among the thirteen built-in board results) -> '+byid('chk-progress').textContent);",
     "__t(byid('chk-ram-selects-ok').checked===true&&byid('chk-pwr-order-diff').checked===true&&byid('chk-ram-selects-note').value==='kept','reload: choices and note restored');",
-    "__t(unsureMap('ram',PINS.MCM6810).size===1&&unsureMap('clk',PINS.TIM9904).size===5,'reload: confirmed item leaves only the write line pin 16 unsure on ram, clk still unsure');",
+    "__t(unsureMap('ram',PINS.MCM6810).size===0&&unsureMap('clk',PINS.TIM9904).size===1&&unsureMap('clk',PINS.TIM9904).has(17),'reload: with the board results, no ram pin is unsure and the clock driver has only pin 17 (its own check)');",
     "__t(S.see===35&&S.photo===false&&byid('seethru').value==='35'&&byid('seethruval').textContent==='35%'&&byid('board').style['--see']==='0.35'&&byid('photobtn').attrs['aria-pressed']==='false'&&!byid('board').classList.contains('photo'),'reload: slider 35 and photo off are restored from storage');"].join("\n");
   eval(src+"\n;"+t2.replace(/\bt\(/g,"__t("));
 }catch(e){console.log("EXCEPTION in reload test",e.stack.split("\n").slice(0,5).join("\n"));bad++;}
+
+// Ian's built-in board results (BOARD_RESULTS), tested with the object untouched and nothing in storage, as on a device that has never been used.
+try{
+  Object.keys(__store).forEach(k=>delete __store[k]);
+  const src=fs.readFileSync(__dirname+'/.page-script.js','utf8');
+  const t3=String.raw`
+const byid=id=>document.getElementById(id), info=byid("info");
+t(Object.keys(BOARD_RESULTS).length===19&&Object.keys(BOARD_RESULTS).every(id=>CHECKS.some(c=>c.id===id)),"every BOARD_RESULTS id is a real check id (19 results)");
+t(Object.keys(BOARD_RESULTS).every(id=>["ok","diff","open"].indexOf(BOARD_RESULTS[id].s)>=0&&BOARD_RESULTS[id].date==="12 Dec 2026"&&BOARD_RESULTS[id].found.length>10),"every board result has a status, the date and a plain-English finding");
+t(byid("chk-progress").textContent==="19 of 23 checked","empty storage: the thirteen confirmed or different board results count as checked -> "+byid("chk-progress").textContent);
+t(["grom-power","clk-12v","ram-selects","snd-pin9","l74-pin1","write-line"].every(id=>chkStatus(id)==="ok"&&byid("chk-"+id+"-ok").checked===true&&byid("chk-state-"+id).textContent==="Confirmed (your board)"),"empty storage: the six confirmed board results show as Confirmed on their lines");
+t(chkStatus("y600-frequency")==="diff"&&byid("chk-y600-frequency-diff").checked===true&&byid("chk-state-y600-frequency").textContent==="Different (your board)","empty storage: the crystal check shows Different");
+t(chkStatus("rom-which")==="ok"&&byid("chk-board-rom-which").textContent.indexOf("On your board, 12 Dec 2026: The lying-down chip (marked CD3226A-NL) is U610")===0,"rom-which is confirmed and shows what was found");
+t(byid("chk-board-grom-power").textContent.indexOf("On your board, 12 Dec 2026: ")===0&&byid("chk-body-grom-power").children.some(e=>e.id==="chk-board-grom-power"),"a board result is shown in the check's details as 'On your board, 12 Dec 2026: ...'");
+t(CHECKS.filter(c=>!boardRes(c.id)).every(c=>chkStatus(c.id)==="none"&&!byid("chk-body-"+c.id).children.some(e=>e.id==="chk-board-"+c.id)),"checks without a board result are untouched");
+{ // the RAM pins: not drawn as unsure, and the active-low stars
+  S.sel="ram";render();
+  const rings=info.find(e=>e.className==="unsure-ring").length;
+  t(unsureMap("ram",PINS.MCM6810).size===0&&rings===0,"RAM pins 10 to 16 are no longer drawn unsure ("+rings+" dashed rings)");
+  const L=PINS.MCM6810.list, nm=n=>L.find(e=>e[0]===n)[1];
+  t([11,12,14,15].every(n=>/\*$/.test(nm(n)))&&[10,13].every(n=>!/\*$/.test(nm(n))),"pins 11, 12, 14 and 15 carry the active-low star; 10 and 13 do not ("+[10,11,12,13,14,15].map(nm).join(" ")+")");
+  t([10,11,12,13,14,15].every(n=>!L.find(e=>e[0]===n)[5]),"pins.js has no unsure flag left on MCM6810 pins 10 to 15");
+  S.sel="snd";render();t(!unsureMap("snd",PINS.SN94624).has(9),"sound chip pin 9 is no longer unsure: both its checks are settled on the board");
+  S.sel="clk";render();t(unsureMap("clk",PINS.TIM9904).size===1&&unsureMap("clk",PINS.TIM9904).has(17),"clock driver pin 13 and the four output pins are no longer unsure (both checks settled on the board); pin 17 is, with its own check");
+}
+// a result made in this browser still wins over the board result
+byid("chk-grom-power-diff").checked=true;byid("chk-grom-power-diff").fire("change");
+t(chkStatus("grom-power")==="diff"&&byid("chk-state-grom-power").textContent==="Different"&&JSON.parse(__store["ti99-board-checks"])["grom-power"].s==="diff","a local record overrides the board result (Different, saved)");
+t(unsureMap("g0",PINS.GROM).size===2,"and then the GROM 0 supply pins are unsure again");
+byid("chk-copy").fire("click");t(byid("chk-out").value.indexOf("grom-power | Different")>=0&&byid("chk-out").value.indexOf("clk-12v | Confirmed | On your board, 12 Dec 2026:")>=0,"Copy my results uses the status in force and the board line when there is no note");
+`;
+  eval(src+"\n;"+t3.replace(/\bt\(/g,"__t("));
+}catch(e){console.log("EXCEPTION in board results test",e.stack.split("\n").slice(0,5).join("\n"));bad++;}
 
 (async()=>{for(const f of global.__after)await f();console.log(bad?bad+" FAILURE(S)":"all pinout tests passed");process.exit(bad?1:0);})();

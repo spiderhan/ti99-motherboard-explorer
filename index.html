@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TI-99/4A Motherboard Explorer</title>
-<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench; F flips to the solder side, lined up under the top view. Click a chip for a draggable notes pop-up with its pinout and probe points (the board slides so the chip stays in view); trace pins, step through walkthroughs shown above the board, see live leg colours, break a chip pin to see what the fault does, and use the test TV and scope tabs while a built-in emulator runs the console. Like a hardware simulator or an interactive schematic, drawn over a photo of a real board.">
+<meta name="claude:search" content="An interactive, clickable diagram of a TI-99/4A home computer motherboard for learning and repair. Bench mode (B) fills the screen with the board for a real bench; F flips to the solder side, lined up under the top view. Click a chip for a draggable notes pop-up with its pinout and probe points; trace pins, step through walkthroughs shown above the board, see live leg colours, break a chip pin to see what the fault does, keep a private repair log of your own checks, and use the test TV and scope tabs while a built-in emulator runs the console. Like an interactive schematic over a real board photo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -283,6 +283,7 @@ button.linkish:hover{background:none;color:#ffd07a}
 .chk.open .chk-head{margin-bottom:6px}
 .chk-body{padding:4px 0 8px;cursor:default}
 .chk-body[hidden]{display:none}
+.chk-board{margin:4px 0 6px;padding:5px 8px;border-left:3px solid var(--dim);font-size:13px}
 .chk-head .chk-title{flex:0 1 auto;min-width:0;max-width:100%;text-align:left}
 .chk-head .chk-meta{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chk-state{margin-left:auto;font:500 12px var(--f-mono);color:var(--dim);white-space:nowrap}
@@ -357,6 +358,29 @@ svg.z3 #placemarks .plm-s{transform:scale(.4)}
 svg.z2 #placeguide .pg-label{font-size:4.5px}
 svg.z3 #placeguide .pg-label{font-size:3px}
 svg.under #placeguide,svg.under #placemarks{display:none}
+/* Small parts layer: thin outlines (a capsule along the two legs, or a small circle), one calm colour for each kind. Solid = probable or confirmed, dashed = unsure.
+   It sits above the chip bodies and below the chip legs, so a leg always wins a click where they overlap. Labels show only when zoomed in (z2 and z3). */
+#smallparts .sp{cursor:pointer}
+#smallparts .sp.k-R{--sp:#ffd166}
+#smallparts .sp.k-C{--sp:#4fd8c8}
+#smallparts .sp.k-L{--sp:#c9a2ff}
+#smallparts .sp.k-CR{--sp:#ff8a96}
+#smallparts .sp.k-Q{--sp:#79b8ff}
+#smallparts .sp.k-W{--sp:#d6d6d6}
+#smallparts .sp-halo{fill:none;stroke:#000;stroke-opacity:.5;stroke-width:3px;vector-effect:non-scaling-stroke;pointer-events:none}
+#smallparts .sp-body{fill:var(--sp);fill-opacity:.1;stroke:var(--sp);stroke-width:1.3px;vector-effect:non-scaling-stroke;pointer-events:none}
+#smallparts .sp.unsure .sp-body{stroke-dasharray:3 2}
+#smallparts .sp-hit{fill:transparent;stroke:none}
+#smallparts .sp:focus,#smallparts .sp:focus-visible{outline:none}
+#smallparts .sp.sel .sp-body,#smallparts .sp:focus-visible .sp-body{fill-opacity:.35;stroke-width:2px}
+#smallparts .sp-t{display:none;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:3.4px;fill:var(--sp);stroke:#0b0c0d;stroke-width:1px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+svg#board.z2 #smallparts .sp-t,svg#board.z3 #smallparts .sp-t{display:inline}
+svg#board.z3 #smallparts .sp-t{font-size:2.5px;stroke-width:.6px}
+.smallnote{margin:6px 0 0;font-size:12px;color:var(--dim)}
+.sp-sure{margin:6px 0}
+.sp-check{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.sp-check ul{margin:4px 0 0;padding-left:18px}
+.sp-leg{margin-top:10px}
 .infobox{margin:0;pointer-events:auto;display:flex;flex-direction:column;max-height:min(calc(100vh - 40px),760px);background:var(--panel);border:1px solid var(--alu);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 .infobox:focus{outline:none}
 .infobox:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -575,6 +599,9 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
         <span class="menuwrap" id="faultwrap">
           <button id="menu-fault" title="Step-by-step guide for a console with a black screen">Find a fault</button>
         </span>
+        <span class="menuwrap" id="logwrap" hidden>
+          <button id="menu-log" aria-pressed="false" title="Your own notes of each check you try, kept only in this browser (L key)">Repair log (0)</button>
+        </span>
         <span class="menuwrap">
           <button class="menubtn" id="menu-wires" aria-expanded="false" aria-controls="panel-wires">Wires (0)</button>
           <div class="menupanel" id="panel-wires" role="group" aria-label="Show wires" hidden>
@@ -595,14 +622,18 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
               <button id="placebtn" aria-pressed="false" title="Mark where each small part (R, C, L, CR, W, Q) sits on your board">Place parts</button>
               <button id="placeshow" aria-pressed="true" title="Keep the parts you have placed visible on the board">Show placed parts</button>
             </div>
+            <div class="placemenu" id="smallmenu" hidden>
+              <button id="smallbtn" aria-pressed="true" title="Show the small parts (resistors, capacitors, coils, diodes, transistors) found on your board photo from SAMS's photo pages. Click one to see what it is.">Small parts</button>
+              <p class="smallnote" id="smallnote"></p>
+            </div>
           </div>
         </span>
         <span class="menuwrap">
           <button class="menubtn" id="menu-key" aria-expanded="false" aria-controls="panel-key">Key</button>
           <div class="menupanel wide" id="panel-key" role="group" aria-label="Key and notes" hidden>
             <p class="note" id="aboutnote">A working console on the bench. Load your console ROMs, switch on, then pull chips out while it runs and watch what the TV does. Switch on Power rails (under Wires) to see which supply each chip needs and where to probe. Chips glow when the processor uses them. Pick a leg, then use Break this pin to lift it or short it, and watch what the TV does.</p>
-            <p class="note" id="drawnote">Bare board (H) hides every label, chip outline and leg number so you can see the photo on its own. Draw (D) lets you click along a copper track to leave a coloured line: double-click or press Enter to finish it. Your lines are kept in this browser. Snapshot (S) makes a picture of the board as you see it, with a short caption, to save or paste into a chat.</p>
-            <p class="note" id="freshnote"><button id="freshbtn">Start fresh</button> Clears the saved view, Bench, Bare board, pen and broken pins. Your drawn lines and checklist are kept.</p>
+            <p class="note" id="drawnote">Bare board (H) hides every label, chip outline and leg number so you can see the photo on its own. Draw (D) lets you click along a copper track to leave a coloured line: double-click or press Enter to finish it. Your lines are kept in this browser. Snapshot (S) makes a picture of the board as you see it, with a short caption, to save or paste into a chat. Repair log (L) keeps your own notes of each check you try, in this browser only.</p>
+            <p class="note" id="freshnote"><button id="freshbtn">Start fresh</button> Clears the saved view, Bench, Bare board, pen and broken pins. Your drawn lines, repair logs and checklist are kept.</p>
             <p class="menuhead">Leg colours</p>
             <div class="legend" id="leglegend"></div>
             <div class="legend" id="raillegend" hidden><span><i style="background:#ff5a4f"></i>+5 V</span><span><i style="background:#ffe45e"></i>+12 V</span><span><i style="background:#5ec8ff"></i>-5 V</span><span>A grey dot means that supply is switched off. Click a chip for its power pins and probe points. Click Power in to switch a supply off.</span></div>
@@ -710,6 +741,7 @@ body.bench #drawbar .dhelp{font-size:calc(15px * var(--bt))}
 <script src="crosscheck.js"></script>
 <script src="sams.js"></script>
 <script src="guides.js"></script>
+<script src="passives.js"></script>
 <script src="faults.js"></script>
 <script src="breaks.js"></script>
 <script>
@@ -720,7 +752,11 @@ function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(
 const ti=new TI99();
 
 /* ---------- Parts on the board ---------- */
-const VR=[60.7,96.2,131.5,167.2,202.8,238.2,273.6,309.6].map(x=>[x,215.1]);
+// The eight video RAM chips, left to right along the row: [x, y, RD line, U number].
+// Checked on Ian's board with a meter on 12 Dec 2026 (item 36): each chip's pin 14 against the video chip's pins 25 to 32.
+// TI numbers the video chip's data lines RD0 to RD7 with RD0 as the TOP bit. The emulator's own byte counts the other way (the lowest bit is bit 0, mask 1<<i),
+// so the chip on RD(k) is the emulator's bit 7-k, and its part id is "v"+(7-k). That is why the ids below do not run in order along the row.
+const VR=[[60.7,7,"U102"],[96.2,4,"U103"],[131.5,6,"U104"],[167.2,3,"U105"],[202.8,2,"U106"],[238.2,1,"U107"],[273.6,5,"U108"],[309.6,0,"U109"]].map(c=>[c[0],215.1,c[1],c[2]]);
 /* Small logic chips that used to be dim, unlabelled boxes. They are drawn and clickable but have no `pull`, so the simulation ignores them. */
 const JOB_TIMING="Runs part of the timing of the 16-bit to 8-bit converter: it helps decide when each half of a word goes through and when the processor must wait. Several of these chips are also used by the decoding and port logic.";
 const JOB_DECODE="Helps the address decoders pick the right chip.";
@@ -729,16 +765,16 @@ function LOGIC_PARTS(){
   // [id, ref, part marking, on-chip label, pinout key, title, x, y, w, h, pins, what it is, job, position note (only where several chips look alike)]
   const T=[
    ["l156","U301","SN74LS156N","LS156","SN74LS156","Keyboard column picker",348.2,216,22.6,47.8,16,"Four-in-one decoder chip.","Picks one column of the keyboard for the TMS9901.",""],
-   ["l04a","U602 or U604","SN74LS04N","LS04","SN74LS04","Inverters",438.4,144.8,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_TIMING,"Left of the processor, inner column, top row"],
-   ["l04b","U602 or U604","SN74LS04N","LS04","SN74LS04","Inverters",406.8,198.8,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_TIMING,"Left of the processor, outer column, middle row"],
+   ["l04a","U602","SN74LS04N","LS04","SN74LS04","Inverters",438.4,144.8,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_TIMING,"Left of the processor, inner column, top row"],
+   ["l04b","U604","SN74LS04N","LS04","SN74LS04","Inverters",406.8,198.8,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_TIMING,"Left of the processor, outer column, middle row"],
    ["l32a","U605","SN74LS32N","LS32","SN74LS32","Logic gates (OR)",438.4,198.8,14.8,47.9,14,"Four OR gates.",JOB_TIMING,""],
-   ["l00a","U603, U606 or U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",406.3,251.1,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Left of the processor, outer column, bottom row"],
-   ["l00b","U603, U606 or U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",438.6,251.2,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Left of the processor, inner column, bottom row"],
-   ["l00c","U603, U606 or U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",484.5,264.8,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Below the processor, leftmost of the three"],
+   ["l00a","U603","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",406.3,251.1,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Left of the processor, outer column, bottom row"],
+   ["l00b","U606","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",438.6,251.2,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Left of the processor, inner column, bottom row"],
+   ["l00c","U612","SN74LS00N","LS00","SN74LS00","Logic gates (NAND)",484.5,264.8,14.8,47.9,14,"Four NAND gates.",JOB_TIMING,"Below the processor, leftmost of the three"],
    ["l74","U607","SN74LS74AN","LS74","SN74LS74","Flip-flops",518,263.7,14.8,47.9,14,"Two flip-flops: each one remembers a single bit.",JOB_TIMING,""],
    ["l194","U613","SN74LS194AN","LS194","SN74LS194","Shift register",549,260.2,14.8,49,16,"A 4-bit shift register.",JOB_TIMING,""],
-   ["l367a","U503 or U509","SN74LS367AN","LS367","SN74LS367","Buffer",842.2,209.4,15.8,49.3,16,"Six one-way buffers with switch-off outputs.",JOB_BUFFER,"Right side, upper"],
-   ["l367b","U503 or U509","SN74LS367AN","LS367","SN74LS367","Buffer",839.2,268.4,15.8,49.3,16,"Six one-way buffers with switch-off outputs.",JOB_BUFFER,"Right side, lower"],
+   ["l367a","U509","SN74LS367AN","LS367","SN74LS367","Buffer",842.2,209.4,15.8,49.3,16,"Six one-way buffers with switch-off outputs.",JOB_BUFFER,"Right side, upper"],
+   ["l367b","U503","SN74LS367AN","LS367","SN74LS367","Buffer",839.2,268.4,15.8,49.3,16,"Six one-way buffers with switch-off outputs.",JOB_BUFFER,"Right side, lower"],
    ["l03","U506","SN74LS03N","LS03","SN74LS03","Logic gates (NAND)",872.8,296.8,14.8,47.9,14,"Four NAND gates whose outputs can only pull low.",JOB_DECODE,""],
    ["l04c","U508","SN74LS04N","LS04","SN74LS04","Inverters",903.4,296.9,14.8,47.9,14,"Six inverters: each output is the opposite of its input.",JOB_DECODE,""],
    ["l32b","U507","SN74LS32N","LS32","SN74LS32","Logic gates (OR)",798.3,325.3,49.9,18.2,14,"Four OR gates. This chip lies on its side.",JOB_DECODE,""],
@@ -757,10 +793,10 @@ function LOGIC_PARTS(){
    {id:"op",ref:"U400",part:"RC4558P",title:"Cassette input amplifier",x:751.2,y:108,w:17.1,h:22.6,v:1,chip:"RC4558",pins:8,kind:"chip",nolabel:1,pinkey:"RC4558",
     what:"An amplifier that cleans up the sound coming in from the cassette recorder.",
     facts:[["Chip","RC4558 dual op-amp, 8 pins. A very small box on the drawing."],["Job","Amplifies and cleans up the tape signal on its way in"],["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]]},
-   {id:"til1",ref:"U401 or U402",part:"TIL119",title:"Cassette motor switch",x:816.7,y:110.9,w:21.3,h:21.7,v:0,chip:"TIL119",pins:6,kind:"chip",nolabel:1,pinkey:"TIL119",pos:"Left of the pair",
+   {id:"til1",ref:"U401",part:"TIL119",title:"Cassette motor switch",x:816.7,y:110.9,w:21.3,h:21.7,v:0,chip:"TIL119",pins:6,kind:"chip",nolabel:1,pinkey:"TIL119",pos:"Left of the pair",
     what:"A switch that turns one of the two cassette recorder motors on and off, keeping the recorder electrically separate from the console.",
     facts:[["Chip","TIL119 opto-isolator, 6 pins. A very small box on the drawing."],["Job","Switches a cassette recorder motor on and off, with no electrical connection between the recorder and the console"],["Which U number","Not known which of these two is U401 and which is U402."],["Where on the board","Left of the pair"],["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]]},
-   {id:"til2",ref:"U401 or U402",part:"TIL119",title:"Cassette motor switch",x:844.5,y:103.6,w:20.4,h:22.7,v:0,chip:"TIL119",pins:6,kind:"chip",nolabel:1,pinkey:"TIL119",pos:"Right of the pair",
+   {id:"til2",ref:"U402",part:"TIL119",title:"Cassette motor switch",x:844.5,y:103.6,w:20.4,h:22.7,v:0,chip:"TIL119",pins:6,kind:"chip",nolabel:1,pinkey:"TIL119",pos:"Right of the pair",
     what:"A switch that turns one of the two cassette recorder motors on and off, keeping the recorder electrically separate from the console.",
     facts:[["Chip","TIL119 opto-isolator, 6 pins. A very small box on the drawing."],["Job","Switches a cassette recorder motor on and off, with no electrical connection between the recorder and the console"],["Which U number","Not known which of these two is U401 and which is U402."],["Where on the board","Right of the pair"],["In the model","Drawn for reference. The simulation does not use it and it cannot be pulled out."]]}
   );
@@ -782,7 +818,7 @@ const PARTS=[
   dead:"The processor gets no ticks and freezes where it is."},
  {id:"x12",ref:"Y600",part:"Crystal",title:"Processor crystal",x:606.8,y:275.8,w:28.2,h:15.5,kind:"xtal",pull:1,label:"Y600",
   what:"A slice of quartz that vibrates at a fixed rate. It is the metronome for the processor.",
-  facts:[["Position","Confirmed on the owner's board: a silver can next to the clock driver"],["Frequency","TI and SAMS both give the can as 48 MHz (not confirmed on this board). SAMS says to expect 12.00 MHz at pin 1 of the clock driver."],["Result","A 3 MHz processor clock"]],
+  facts:[["Position","Confirmed on the owner's board: a silver can next to the clock driver"],["Frequency","Confirmed on the owner's board (photo, 12 Dec 2026): the can is marked NYMPH 12.000 NMP120R, so it is a 12 MHz crystal. TI and SAMS both give the can as 48 MHz, and TI's Servicing Manual notes that some units use a 12 MHz crystal. SAMS says to expect 12.00 MHz at pin 1 of the clock driver."],["Result","A 3 MHz processor clock"]],
   dead:"No ticks for the processor. It freezes where it is."},
  {id:"romh",ref:"U610",part:"TMS4732 (4K ROM)",title:"Console ROM, high bytes",x:692.9,y:187.1,w:82.4,h:34.5,pins:24,kind:"chip",pull:1,chip:"ROM",
   what:"Half of the built-in machine code: the start-up code, keyboard scan, interrupt routine and the interpreter that runs GROM programs. This chip holds the top byte of every word.",
@@ -810,12 +846,12 @@ const PARTS=[
   dead:"No picture. The GROMs and sound chip also lose their clock, so the processor gets stuck waiting for them."},
  {id:"x10",ref:"Y100",part:"10.7 MHz crystal",title:"Video crystal",x:179.2,y:156.2,w:36.6,h:11.9,kind:"xtal",pull:1,label:"10.7 MHz",
   what:"The metronome for the video chip. Every screen timing is counted from it.",
-  facts:[["Position","Confirmed on the owner's board: a silver can between the video chip and its adjusting coil"],["Divided by 3","Gives the 3.58 MHz clock for the sound chip"],["Divided by 24","Gives the slow clock for the GROMs"]],
+  facts:[["Position","Confirmed on the owner's board: a silver can between the video chip and its adjusting coil"],["Marking","Owner's photo, 12 Dec 2026: NYMPH 10.738635 NYP107R32, so a 10.738635 MHz crystal (10.7 MHz as drawn)"],["Divided by 3","Gives the 3.58 MHz clock for the sound chip"],["Divided by 24","Gives the slow clock for the GROMs"]],
   dead:"The video chip stops, and it takes the GROM and sound clocks with it."}
-].concat(VR.map((r,i)=>({id:"v"+i,ref:"One of U102 to U109",part:"TMS4116",title:"Video RAM, bit "+i,x:r[0],y:r[1],w:17,h:50,v:1,pins:16,kind:"chip",pull:1,
+].concat(VR.map(r=>({id:"v"+(7-r[2]),ref:r[3],part:"TMS4116",title:"Video RAM, RD"+r[2]+" ("+r[3]+")",x:r[0],y:r[1],w:17,h:50,v:1,pins:16,kind:"chip",pull:1,
   what:"One of eight chips that make up the video chip's 16K of memory. Each chip holds a single bit of every byte, so all eight are needed.",
-  facts:[["Reached","Only through the video chip. The processor cannot see it directly."],["Power","Needs +12 V, +5 V and -5 V"],["Make","On the owner's board these are Mostek MK4116N-2"],["Which chip is which bit","Not checked against the schematic yet. The order here is a guess."]],
-  dead:"Bit "+i+" of every video byte reads as 1. Characters, colours and positions that need a 0 there come out wrong."})),[
+  facts:[["Reached","Only through the video chip. The processor cannot see it directly."],["Power","Needs +12 V, +5 V and -5 V"],["Make","On the owner's board these are Mostek MK4116N-2"],["Which chip is which bit","Checked on the owner's board with a meter on 12 Dec 2026: each chip's pin 14 goes to the video chip pin shown in its name (RD0 is pin 32, RD7 is pin 25). The chip numbers U102 to U109 come from the schematic redraw."]],
+  dead:"RD"+r[2]+" (bit "+(7-r[2])+" counting the lowest bit as 0) of every video byte reads as 1. Characters, colours and positions that need a 0 there come out wrong."})),[
  {id:"s9901",ref:"U300",part:"TMS9901",title:"Input and output chip",x:335.1,y:55.3,w:35.8,h:130.4,v:1,pins:40,kind:"chip",pull:1,
   what:"The processor's hands and ears. It reads the keyboard and joysticks, runs the cassette recorder and passes interrupts to the processor.",
   facts:[["Make","On the owner's board this is an AMI S9901P, a second-source copy of the TMS9901"],["Talks by","CRU, a one-bit-at-a-time link, not the data bus"],["Keyboard","Picks one column of keys through a small helper chip (U301), then reads eight row wires"],["Interrupts","Collects the video chip's frame pulse and the side port's request"]],
@@ -936,7 +972,7 @@ const TP={
       ["63","Memory enable","Pulses low all the time. A flat line means the processor is not running.","Scope"],
       ["62","Ready","Mostly high, dipping low when a slow chip asks it to wait. Stuck low means something is holding the processor.","Scope"],
       ["32","Interrupt request","Short low pulse once per frame","Scope"]]},
- clk:{pw:[["+5 V","pin 20"],["Ground","pin 10"],["+12 V","pin 13 (to confirm)"]],
+ clk:{pw:[["+5 V","pin 20"],["Ground","pin 10"],["+12 V","pin 13 (confirmed on Ian's board, 12 Dec 2026)"]],
   tp:[["1","Oscillator","12.00 MHz","Scope or counter (SAMS)"],["12, 11, 8, 9","Clock phases 1 to 4","The four 12 V clock phases, before they reach the processor","Scope (SAMS)"],["14, 15, 7, 6","The same four phases at 5 V","Logic-level copies of the clocks","Scope (SAMS)"]]},
  x12:{pw:[],tp:[["Either leg","Crystal","A fast sine-like wave. Use a x10 probe, because the probe can stop a crystal.","Scope"]]},
  x10:{pw:[],tp:[["Either leg","Crystal","10.7 MHz wave. Use a x10 probe.","Scope"]]},
@@ -954,7 +990,7 @@ const TP={
  s9901:{pw:[["+5 V","pin 40"],["Ground","pin 16"]],
   tp:[["10","Clock","3 MHz","Probe or scope (SAMS)"],["18","Frame interrupt in","Low pulse once per frame from the video chip","Probe or scope (SAMS)"],["11","Interrupt request out","Low pulse passed on to the processor","Probe or scope (SAMS)"],["5","Chip enable","Bursts of low pulses during each keyboard scan","Probe or scope (SAMS)"],
       ["6 to 9, 31 to 34","Keyboard lines","Pulses that change when keys are pressed","Scope (SAMS)"],["19, 23","Cassette motor 1 and 2","About 0.02 V when the recorder should be off","Meter (SAMS)"],["30","Cassette in","Tape signal while loading","Scope (SAMS)"],["28","Cassette out","Tape signal while saving","Scope (SAMS)"]]},
- g0:{pw:[["+5 V","pin 9 (to confirm)"],["-5 V","pin 14 (to confirm)"]],
+ g0:{pw:[["+5 V","pin 9 (confirmed on Ian's board, 12 Dec 2026)"],["-5 V","pin 14 (confirmed on Ian's board, 12 Dec 2026)"]],
   tp:[["Data pins","Data","Activity whenever the console reads GROM, which is most of the time in BASIC","Scope"],
       ["Swap test","SAMS advice","Blank screen: try GROM 0 (U500). Insert cartridge message after pressing 1: try GROM 1 (U501). No new line on ENTER: try GROM 2 (U502).","SAMS"]]},
  snd:{pw:[["+5 V","pin 16"],["Ground","pin 8"]],
@@ -987,7 +1023,7 @@ const CHECKS=[
   how:"Console unplugged, meter on resistance. Each of clock driver pins 12, 11, 8 and 9 should lead to one of processor pins 8, 9, 28 and 25 through a small resistor. Note which goes to which.",
   expect:"A low reading (tens of ohms or less). Not a dead short and not open."},
  {id:"ram-selects",part:"ram",pins:[10,11,12,13,14,15],kind:"meter-off",title:"Scratchpad RAM chip-select pins",
-  why:"It is not confirmed which of pins 10 to 15 are active-high (on when high) and which are active-low (on when low).",
+  why:"Which of pins 10 to 15 are active-high (on when high) and which are active-low (on when low) was not known. Ian checked this on his board on 12 Dec 2026; see the result under this check.",
   how:"Console unplugged. Check continuity from each of pins 10 to 15 to pin 24 (+5 V) and to pin 1 (ground).",
   expect:"For each pin, write down: tied to +5 V, tied to ground, or neither."},
  {id:"snd-pin9",part:"snd",pins:[9],kind:"meter-off",title:"Sound chip pin 9",
@@ -997,9 +1033,9 @@ const CHECKS=[
  {id:"rom-which",part:"romh",kind:"meter-off",title:"Which ROM chip is U610",
   why:"There are no printed part numbers on the board, so the labels on the two ROM chips are a guess. TI's own drawing and the redraw agree with each other on this; the board itself is still to be checked.",
   how:"Console unplugged, meter on continuity. Check pin 9 of each ROM chip against processor pins 41 to 48 and then 49 to 56. The chip that reaches pins 41 to 48 holds the high bytes (U610).",
-  expect:"Write down which ROM chip (upright or lying down) reaches processor pins 41 to 48."},
+  expect:"Write down which chip: the upright one or the one lying down."},
  {id:"vram-bits",part:"v0",kind:"meter-off",title:"Which video RAM chip holds which bit",
-  why:"The order of the eight video RAM chips is a guess, and there are no printed numbers to go by. TI's own drawing and the redraw agree with each other on this; the board itself is still to be checked.",
+  why:"There are no printed numbers on the eight video RAM chips, so their order along the row had to be found with a meter. Done on Ian's board on 12 Dec 2026: the drawing now shows each chip with its RD line and U number. Repeat this check only if you suspect a chip has been swapped.",
   how:"Console unplugged. Count the chips from the end nearest the 74LS156 (the keyboard column picker): that one is chip 1. On the drawing it is the right-hand chip. Check continuity from pin 14 (data out) of each chip to video chip pins 25 to 32.",
   expect:"For each chip, by its place in the count, write down which video chip pin it reaches."},
  {id:"pwr-order",part:"pwr",kind:"meter-off",title:"Power wire order",
@@ -1027,7 +1063,7 @@ const CHECKS=[
   how:"Console unplugged, meter on continuity. Pick a pin in the tool, read its Joined to list, and check two or three of the joins on the board.",
   expect:"Write down which joins beeped and any that did not."},
  {id:"y600-frequency",part:"x12",kind:"look",title:"Processor crystal frequency",
-  why:window.WIRING&&window.WIRING.parts&&window.WIRING.parts.Y600?"The schematic gives the value of Y600 as "+window.WIRING.parts.Y600.value+". TI and SAMS ComputerFacts both give the can as 48 MHz, and SAMS says to expect 12.00 MHz at pin 1 of the clock driver. None of that is confirmed on this board, so read the can.":"The wiring list is not loaded, so the schematic value of Y600 cannot be shown here.",
+  why:window.WIRING&&window.WIRING.parts&&window.WIRING.parts.Y600?"The schematic gives the value of Y600 as "+window.WIRING.parts.Y600.value+". TI and SAMS ComputerFacts both give the can as 48 MHz, and SAMS says to expect 12.00 MHz at pin 1 of the clock driver. On 12 Dec 2026 you read 12.00 MHz on your can, which is not the 48 MHz TI and SAMS give. TI's Servicing Manual notes that some units use a 12 MHz crystal. Please read the can once more to re-confirm that 12.00 MHz is the marking on the can.":"The wiring list is not loaded, so the schematic value of Y600 cannot be shown here.",
   how:"Read the marking on the crystal can.",
   expect:"Write down the frequency printed."},
  {id:"pin1-ends",part:"s9901",also:["op","til1","til2"],kind:"look",title:"Which end is pin 1 on four chips",
@@ -1043,18 +1079,55 @@ const CHECKS=[
   how:"Console unplugged, meter on continuity. Check processor pin 61 against pin 16 of each scratchpad RAM chip, one at a time.",
   expect:"Write down which of the two RAM chips beep."},
  {id:"snd-pin9-cassette",part:"snd",pins:[9],kind:"meter-off",title:"Sound chip pin 9 and the cassette circuit",
-  why:"TI's own drawing also joins sound chip pin 9 to the cassette circuit (the cassette socket pin 4 side, at resistor R417). The wiring list does not. SAMS ComputerFacts (pages 11 and 13) probably agrees with TI: it joins sound chip pin 9 to R510 and, through a wire labelled SND IN, to the cassette point at R403 and R417. That link rests on matching the label across two pages. Neither drawing is a check of the board.",
+  why:"TI's own drawing also joins sound chip pin 9 to the cassette circuit (the cassette socket pin 4 side, at resistor R417). The wiring list does not. On 12 Dec 2026 you also found that the pad sound chip pin 9 connects to looked to go nowhere when the board was backlit. SAMS ComputerFacts (pages 11 and 13) probably agrees with TI: it joins sound chip pin 9 to R510 and, through a wire labelled SND IN, to the cassette point at R403 and R417. That link rests on matching the label across two pages. Neither drawing is a check of the board.",
   how:"Console unplugged, meter on continuity. A direct beep from sound chip pin 9 to cassette socket pin 4 may not happen, so just note whether sound chip pin 9 reaches anything on the cassette socket.",
   expect:"Write down what it reaches."},
- {id:"joy-resistors",part:"joy",kind:"look",title:"Joystick driver resistors R322 and R324",
-  why:"TI's own drawing takes these two 1.5 k resistors to filtered +5 V. The wiring list takes them to -5 V. SAMS ComputerFacts (page 11) takes both to -5 V (printed as -5.21 V), so it sides with the wiring list against TI. No drawing is a check of the board.",
-  how:"These resistors are not marked on the board, so this cannot be checked yet. Leave it in the list. If you do find them, note which supply their far ends go to.",
-  expect:"Write \"cannot check yet\", or what you found."},
+ {id:"joy-resistors",part:"joy",kind:"meter-off",title:"Joystick driver resistors R322 and R324",
+  why:"TI's own drawing takes these two 1.5 k resistors to filtered +5 V. The wiring list takes them to -5 V. SAMS ComputerFacts (page 11) takes both to -5 V (printed as -5.21 V), so it sides with the wiring list against TI. Where they sit was found on 12 Dec 2026 from SAMS's photo (page 22) and your board photo, but not for certain (?): probably the 2nd and 3rd of three resistors standing upright just right of the two small black transistors beside the joystick socket (R324 ? the middle one, R322 ? the right one). Your close-up of 12 Dec (photo 20867) shows both read brown, green, red, gold (1.5 k), and the left one of the three has different bands, so the pair is right; which one is R322 and which R324 is still not known (?). Their bottom legs share one copper pad.",
+  how:"Console unplugged, meter on continuity. Touch one probe on the top leg of each resistor and the other on processor pin 1 (-5 V), then on processor pin 2 (+5 V). If neither beeps, try the bottom leg.",
+  expect:"Write down which supply each resistor reaches, or that neither beeps."},
  {id:"fg-ukvideo",part:"vdp",pins:[36,37],kind:"meter-on",title:"Video chip pins 36 and 37 on a UK console",
   why:"The Find a fault guide checks the video chip with readings from SAMS and TI, which describe the US chip (TMS9918A). On the UK chip (TMS9929A) pin 36 carries brightness and sync rather than full colour video, and whether pin 37's GROM clock is exactly 447 kHz on a UK console is not in our sources.",
   how:"On a working UK console at the title screen, put the scope on video chip pin 37, then pin 36 (10 microseconds per division). Take care not to bridge two pins.",
-  expect:"Write down the frequency on pin 37, and the height (top to bottom) and a few words on the shape of pin 36."}
+  expect:"Write down the frequency on pin 37, and the height (top to bottom) and a few words on the shape of pin 36."},
+ {id:"plug-volts",part:"pwr",kind:"meter-on",title:"Transformer plug, before it goes in the console",
+  why:"If the transformer lead is broken again, the console gets no -5 V. On 15 Nov 2026 the 8 V side read 3.3 V and jumped between 0 and 9.9 V when the lead was flexed. Your transformer's label (TI AC 9900 N2-UK) says pins 1 and 2 give 16 V and pins 2 and 4 give 8 V. With nothing plugged in it reads above the label: your 16 V side read a steady 19 V. A healthy reading for the 8 V side has not been taken yet (?).",
+  how:"Console end NOT plugged in. Transformer plugged into the wall. Meter on AC volts. On the blue plug the right-hand slot is pin 1 (upper) and pin 2 (lower); the long slot is pin 3 (top, no contact) and pin 4 (bottom). Measure pins 1 to 2, then pins 2 to 4. Gently wiggle the lead while you watch. Keep the probe tips apart.",
+  expect:"Pins 1 to 2: about 19 V. Pins 2 to 4: a steady 8 V or a little more. Any reading that jumps when you wiggle the lead, or 0 V, means the lead is faulty."},
+ {id:"clk-pin17",part:"clk",pins:[17],kind:"meter-off",title:"Clock driver pin 17: what is it for?",
+  why:"Our sources disagree. The pin list we use (Thierry Nouspikel's TI-99/4A Tech Pages) calls clock chip U601 pin 17 OSCIN, a 5 V input for an outside oscillator. TI's Servicing Manual (October 1983) says pin 17 is tied to +5 V through resistor R604 and switches the clock outputs on. On 12 Dec 2026 you measured 5 V on pin 17 of your black-screen console, which fits TI's wording, but does not prove which name is right.",
+  how:"Console unplugged. Meter on continuity or ohms. Put one probe on clock chip pin 17 and follow it to a resistor next to the chip (R604 on TI's drawing). Measure from pin 17 to the +5 V pin (pin 20) of the same chip. Then, if you can, read the full marking on the chip itself.",
+  expect:"Write down the resistance from pin 17 to pin 20, whether it goes through a resistor (and its colour bands or value), and the chip's marking. A resistor to +5 V and nothing else on the pin backs TI's wording."},
+ {id:"small-parts",part:"side",kind:"meter-off",title:"Small parts: where each one sits",
+  why:"The small parts (resistors, capacitors, coils, diodes and transistors) are drawn where SAMS's photo pages put them, matched by eye to your own photo. A solid outline means the pointer line ends on that part; a dashed outline and a ? mean it is not sure which part it is. Many have no place yet. None has been checked with a meter, and what each one joins to comes from the wiring list, which has known errors.",
+  how:"Console unplugged, meter on continuity (beep). Click a small part on the board and read its Check it line. Put one probe on a leg of the part and the other on the chip pin the pop-up names. If the part is in the right place, each leg beeps to the pin listed for it.",
+  expect:"For each part you try, write down whether it sits where the board shows it, and whether each leg beeped to the pin listed. No beep from a leg means the part is the wrong one, or the wiring list is wrong there."}
 ];
+// Results Ian found on his own board (12 December 2026), kept here so they show on any device (his ticks are only in the browser he made them in).
+// id -> {s:"ok"|"diff"|"open", date, found}. "ok" and "diff" count as that status. "open" is a note only: the check stays Not checked.
+const BOARD_RESULTS={
+ "grom-power":{s:"ok",date:"12 Dec 2026",found:"Both beep: GROM 0 pin 9 to processor pin 2 (+5 V), and pin 14 to processor pin 1 (-5 V)."},
+ "clk-12v":{s:"ok",date:"12 Dec 2026",found:"Beeps: clock driver pin 13 to processor pin 27 (+12 V)."},
+ "clk-outputs":{s:"ok",date:"12 Dec 2026",found:"As drawn, each through about 22 ohms: pin 12 to processor pin 8, 11 to 9, 8 to 28, 9 to 25. So phase 3 is pin 8; the 3 on TI's sheet was a misprint."},
+ "vram-bits":{s:"ok",date:"12 Dec 2026",found:"Chips 1 to 8 from the 74LS156 end: RD0, RD5, RD1, RD2, RD3, RD6, RD4, RD7, so U109 down to U102."},
+ "bars-which":{s:"ok",date:"12 Dec 2026",found:"Strips 1 to 6 (as numbered on the printed sheet): +12 V, -5 V, +5 V, ground, +5 V, +5 V. You found this one tricky, so a second look is worth it."},
+ "pwr-order":{s:"ok",date:"12 Dec 2026",found:"Left to right: -5 V, +12 V, ground, +5 V."},
+ "rom-pin13":{s:"ok",date:"12 Dec 2026",found:"Settled from documents, not your meter: TI's own schematic and the redraw both join U610 pin 13 to processor pin 45 (D4), so it is the fourth data output, as shown. You also found the notch end matches."},
+ "rails-live":{s:"ok",date:"12 Dec 2026",found:"You confirmed the three supplies on the running console (+5 V on pin 2, +12 V on pin 27, -5 V on pin 1)."},
+ "fg-ukvideo":{s:"ok",date:"12 Dec 2026",found:"Pin 37: a clean 5 V square wave, about 450 kHz by eye (fits the 10.7 MHz video crystal divided by 24). Pin 36: a flat line with a small dip about every 64 microseconds by eye (one UK picture line), so line timing is there and the picture is plain black. Heights not read reliably; your scope showed signals upside down (a scope setting)."},
+ "logic-refs":{s:"ok",date:"12 Dec 2026",found:"Settled from SAMS's photo of the same board model (page 18), not your meter: each U number's label points at one chip, and your photos show the right chip type there. Left of the processor: U602 and U604 (74LS04), U603 and U606 (74LS00); below it U612 (74LS00). Right side: U509 above U503 (74LS367). Optos: U401 left, U402 right."},
+ "plug-volts":{s:"ok",date:"12 Dec 2026",found:"You checked the plug before plugging it in, and the console's supplies then read correctly. The readings themselves were not written down."},
+ "pin1-ends":{s:"ok",date:"12 Dec 2026",found:"On all four chips the notch or dot is at the bottom-right corner, as drawn."},
+ "snd-pin9-cassette":{s:"ok",date:"12 Dec 2026",found:"Pin 9 does not seem to go anywhere, so on your board it is not joined to the cassette circuit (the wiring list agrees; TI's and SAMS's drawings show a link)."},
+ "ram-selects":{s:"ok",date:"12 Dec 2026",found:"Pins 10 and 13 are tied to +5 V (pin 24), so they are active high. Pins 12, 14 and 15 are tied to ground (pin 1), so they are active low. Pin 11 is tied to neither: it is the select driven by the logic, and it must be active low (worked out from Ian's meter check and the datasheet count). Your note: pin 24 connects to 13 and 10; pin 1 connects to 14, 15 and 12; pin 16 neither; pin 11 neither."},
+ "snd-pin9":{s:"ok",date:"12 Dec 2026",found:"Pin 9 reaches neither ground nor +5 V. It seems unused: looking at the board backlit, the pad it connects to goes nowhere."},
+ "rom-which":{s:"ok",date:"12 Dec 2026",found:"The lying-down chip (marked CD3226A-NL) is U610: pin 9 reaches processor pin 48 (D7). The upright chip is U611: pin 9 reaches pin 56 (D15). As drawn."},
+ "y600-frequency":{s:"diff",date:"12 Dec 2026",found:"The can is marked NYMPH 12.000 NMP120R (your photo), so it is a 12 MHz crystal, not the 48 MHz TI and SAMS give. TI's Servicing Manual says some consoles use a 12 MHz crystal."},
+ "l74-pin1":{s:"ok",date:"12 Dec 2026",found:"Beeps: pin 1 to pin 14 (+5 V). So the wiring list and SAMS were right, and the -5 V on TI's sheet was a print fault."},
+ "write-line":{s:"ok",date:"12 Dec 2026",found:"Both beep: processor pin 61 reaches pin 16 of both scratchpad RAM chips."}
+};
+const boardRes=id=>Object.prototype.hasOwnProperty.call(BOARD_RESULTS,id)?BOARD_RESULTS[id]:null;
+const boardLine=id=>{const b=boardRes(id);return b?"On your board, "+b.date+": "+b.found:"";};
 const CHECK_KINDS={"meter-off":"Unplugged, meter","look":"Look at the board","meter-on":"Running, meter"};
 const CHECK_STATUS=[["none","Not checked"],["ok","Confirmed"],["diff","Different"]];
 const STATUS_NAME=Object.create(null);CHECK_STATUS.forEach(s=>{STATUS_NAME[s[0]]=s[1];});
@@ -1076,7 +1149,13 @@ function saveChecks(){
   try{const o={};Object.keys(CHK).forEach(k=>{if(CHK[k].s!=="none"||CHK[k].n)o[k]=CHK[k];});localStorage.setItem(CHK_KEY,JSON.stringify(o));}catch(e){}
 }
 const chkRec=id=>CHK[id]||(CHK[id]={s:"none",n:""});
-const chkStatus=id=>CHK[id]?CHK[id].s:"none";
+// The status of a check. A record made in this browser wins; with none, a result from Ian's board counts (an "open" board note does not).
+const chkStatus=id=>{
+  if(CHK[id]&&CHK[id].s!=="none")return CHK[id].s;
+  const b=boardRes(id);
+  return b&&(b.s==="ok"||b.s==="diff")?b.s:"none";
+};
+const chkSettled=id=>chkStatus(id)!=="none";           // Confirmed or Different, from this browser or from Ian's board
 const openChecks=partId=>CHECKS.filter(c=>(c.part===partId||(c.also&&c.also.indexOf(partId)>=0))&&chkStatus(c.id)!=="ok");
 const checkedCount=()=>CHECKS.filter(c=>chkStatus(c.id)!=="none").length;
 // Pin number -> titles of the checks still open for it. A pin is unsure if pins.js flags it, or a check lists it and is not yet Confirmed.
@@ -1096,7 +1175,7 @@ function goTo(id){                                   // scroll to a card and mov
 /* ---------- State ---------- */
 // sel is always a real part (the code below relies on that), but nothing counts as chosen, and the pop-up stays shut, until the first click (chosen, open).
 // rect is which of a part'"'"'s chips is picked (the part has several rects when it stands for several chips). legmode is "type" or "live".
-const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false},slid:false,slideFrom:null,glide:null,tab:"tv",breaks:[]};
+const S={sel:"cpu",chosen:false,open:false,pos:null,opener:null,rect:0,hover:null,tabPart:null,dragAt:0,legmode:"type",nets:new Set(),scen:null,step:0,rails:false,pin:null,pinPart:null,wref:null,mux:"SN74LS245",photo:true,see:60,photoOk:true,under:false,badPhoto:{top:false,bottom:false},slid:false,slideFrom:null,glide:null,tab:"tv",breaks:[],small:null};
 const BENCH={on:false,scale:1,fs:false,saved:null,inert:[]};   // bench mode: on or off, the text scale (1 to 1.75), whether the real full screen was entered, the page scroll settings to put back, and the page parts made inert while it is on
 const svg=$("board");
 const pulled=id=>ti.sock[id]===false;
@@ -1160,6 +1239,7 @@ function drawBoard(){
   el("g",{id:"wires"},flip);
   PARTS.forEach(p=>{if(p.id!=="bars")drawPart(p);});
   el("g",{id:"rails","pointer-events":"none"},flip);
+  buildSmall();                                      // the small parts (passives.js), above the chips and below the legs
   buildLegs();                                       // every leg of every chip, above the chips
   el("g",{id:"trace","pointer-events":"none"},flip);   // lines and rings for a picked leg (see drawTrace); above the legs
 }
@@ -1189,7 +1269,7 @@ function drawPart(p){
     if(p.kind==="chip"){
       el("rect",{class:"body",x:x,y:y,width:w,height:h,rx:2,fill:"#16181b",stroke:"#3d434b"},g);
       const thick=Math.min(w,h);
-      const top=p.id[0]==="v"&&p.id.length===2?"bit "+p.id[1]:(p.labels?p.labels[i]:(p.chip||p.part));
+      const top=p.id[0]==="v"&&p.id.length===2?"RD"+(7-p.id[1]):(p.labels?p.labels[i]:(p.chip||p.part));
       if(thick>=32){
         label(g,cx,cy,top,p.id==="cpu"?13:10,"#e8e6df",p.v,-6);
         label(g,cx,cy,p.title.replace("Console ROM, ","ROM ").replace(" (VDP)","").replace(" (CPU)",""),8,"#9aa1a9",p.v,7);
@@ -1581,6 +1661,8 @@ function drawPinout(add,p){
   const w0=wiringOf(p), brRef=BK&&WR?brRefOfLeg(p.id,S.rect)||(w0&&w0.ref)||null:null;   // the reference the Break this pin row works with
   const pb=brRef?add("div","pinbreak"):null;         // "Break this pin": under the pin text, above the "Joined to" block
   if(pb)pb.id="pinbreak";
+  const pl=add("div","pinlog");pl.id="pinlog";   // "Log a reading": Good, Bad or Not sure opens the Repair log (repairlog.js fills it). It sits at the top of the pop-up, under the chip's name, so it shows without scrolling.
+  {const inf=$("info"),pt=inf&&inf.querySelector?inf.querySelector(".part"):null;if(pt&&pt.parentNode===inf)inf.insertBefore(pl,pt.nextSibling);}
   const pj=w0&&w0.ref?add("div","pinjoins"):null;   // "Joined to" block: only when the wiring list is loaded and the chip is known
   if(pj)pj.id="pinjoins";
   const sref=SR&&w0&&w0.ref?w0.ref:null;             // the U number whose SAMS readings to show; none when the chip is not known or sams.js is missing
@@ -1602,6 +1684,7 @@ function drawPinout(add,p){
     Object.keys(groups).forEach(k=>{const on=S.pin===+k;groups[k].classList.toggle("on",on);groups[k].setAttribute("aria-pressed",on?"true":"false");});
     show(cur());
     if(pb)renderBreak(add,pb,p,brRef,byNum);
+    if(pl&&window.RLOG)RLOG.pinRow(pl,p,S.rect,S.pin);
     if(brRef)Object.keys(groups).forEach(k=>groups[k].classList.toggle("broken",!!brAt(brRef,k)));   // a broken leg shows red in the pinout too
     if(pj)renderJoins(add,pj,p,w0);
     drawTrace();
@@ -1774,7 +1857,7 @@ function wjoin(ref,pin){
 // Go to a part and pick a pin there (used by the buttons in the "Joined to" list). The board pans or zooms to the leg; the page itself does not scroll.
 function gotoJoin(ref,pin){
   const id=(REFPARTS[ref]||[])[0];if(!id)return;
-  S.sel=id;S.pinPart=id;S.wref=ref;S.pin=PINCHIP[id]||id==="mux"?+pin:null;
+  S.small=null;S.sel=id;S.pinPart=id;S.wref=ref;S.pin=PINCHIP[id]||id==="mux"?+pin:null;
   if(id==="mux"){const m=MUXCHIPS.find(x=>x[1]===WR.parts[ref].value);if(m)S.mux=m[0];}
   S.rect=rectOfRef(id,ref);S.chosen=true;S.open=true;S.opener="c-"+id;
   render();
@@ -1926,8 +2009,8 @@ const LEGDIR={};
 [["left",["cpu","romh","l32b"]],
  ["bottom",["clk","roml","ram","mux","dec","vdp","v0","v1","v2","v3","v4","v5","v6","v7","g0","g1","g2","snd","l156","l04a","l04b","l32a","l00a","l00b","l00c","l74","l194","l367a","l367b","l03","l04c","l244"]]
 ].forEach(g=>g[1].forEach(id=>{LEGDIR[id]={notch:g[0],sure:true,why:"Read from the owner's photo: the notch is at the "+g[0]+" end of the chip, as the board is drawn here."};}));
-LEGDIR.s9901={notch:"bottom",sure:false,why:"The printed text reads the other way up from the notch slot and the corner dot, so which end is pin 1 is not confirmed. Drawn with the notch at the bottom as a first guess."};
-["op","til1","til2"].forEach(id=>{LEGDIR[id]={notch:"bottom",sure:false,why:"Only a corner dot is visible and no notch can be read, so which end is pin 1 is not confirmed. Drawn with the notch at the bottom as a first guess."};});
+LEGDIR.s9901={notch:"bottom",sure:true,why:"Checked on the owner's board, 12 Dec 2026: the notch slot is at the bottom end and the small dot at the bottom-right corner (the AMI S9901P's printed text reads the other way up, which is why the photo could not settle it)."};
+["op","til1","til2"].forEach(id=>{LEGDIR[id]={notch:"bottom",sure:true,why:"Checked on the owner's board, 12 Dec 2026: the corner dot is at the bottom right, as the board is drawn here."};});
 const INCH=64.43, PITCH=INCH/10;                     // drawing units per inch, and the 0.1 inch gap between legs
 // Distance between the two rows of legs: 0.3 inch up to 20 pins, 0.6 inch for 24 and 40 pins, 0.9 inch for the 64-pin processor
 const rowGap=n=>(n>=64?0.9:n>20?0.6:0.3)*INCH;
@@ -2161,7 +2244,7 @@ function updateReadout(){
 /* ---------- Broken pins ----------
    The reader can lift a leg, or short it to ground or to +5 V (Break this pin, in the pop-up). The list is S.breaks; breaks.js turns it into faults and
    a plain-English line, and ti.setFaults() (core.js) makes the running console obey them. Breaks are kept with the rest of the session (see "Pick up where you left off"); Mend all clears them.
-   A video RAM chip has no known U number, so its legs are known to breaks.js as "v0" to "v7" (the bit). If breaks.js is missing, none of this shows. */
+   Breaks on a video RAM chip are kept under "v0" to "v7" (the emulator's bit, lowest bit 0, so RD0 is v7); the chip also has its real U number (U102 to U109), so Joined to works for it. If breaks.js is missing, none of this shows. */
 const BK=window.BREAKS&&window.BREAKS.plan&&window.BREAKS.explain?window.BREAKS:null;
 const BRK_BTN={open:"Lift the leg",low:"Short to ground",high:"Short to +5 V"};
 const BRK_ROMS=" Load your ROM zip to see the result on the TV.";
@@ -2262,7 +2345,7 @@ function renderBreak(add,box,p,ref,byNum){
 function pickLeg(rec,byKey){
   const p=P[rec.part];
   if(S.pinPart!==rec.part){S.pinPart=rec.part;S.wref=null;S.mux="SN74LS245";}
-  S.sel=rec.part;S.rect=rec.rect;S.pin=rec.pin;
+  S.small=null;S.sel=rec.part;S.rect=rec.rect;S.pin=rec.pin;
   const k=legKind(p);
   if(k==="mux")S.mux=MUXCHIPS[rec.rect][0];
   else if(k==="several")S.wref=wrefsOf(p)[rec.rect];  // a part drawn as two chips: the leg says which of the two
@@ -2273,7 +2356,7 @@ function pickLeg(rec,byKey){
 }
 function openPart(id,opener,byKey){
   if(!byKey&&dragEnded())return;                     // the end of a drag on the board is not a click
-  S.sel=id;S.chosen=true;S.open=true;S.opener=opener||"c-"+id;
+  S.small=null;S.sel=id;S.chosen=true;S.open=true;S.opener=opener||"c-"+id;
   render();
   keepPartClear();
   if(byKey)focusEl("infobox");
@@ -2282,13 +2365,14 @@ function closePanel(){
   if(!S.open)return;
   S.open=false;applyPanel();sesSoon();
   releaseSlide();
+  S.small=null;
   const o=$(S.opener)||$("c-"+S.sel);if(o&&o.focus)o.focus();   // back to where the reader came from
 }
 function applyPanel(){
   const pn=$("infopanel"), wasHidden=pn.hidden;
   pn.hidden=!S.open;
   if(S.open&&wasHidden)placePanel();                 // only when it opens: picking another chip never moves it
-  $("infotitle").textContent=P[S.sel].title;
+  $("infotitle").textContent=S.small?S.small+" "+wkind(S.small):P[S.sel].title;
 }
 /* ---------- Moving the pop-up by hand (wide windows only) ---------- */
 const POS_KEY="ti99.popupPos", POS_KEY_BENCH="ti99.popupPosBench";   // bench mode has its own remembered place, because the window layout is so different
@@ -2465,10 +2549,10 @@ function glide(x,y,done){                            // move the view to x,y at 
 }
 function keepPartClear(again){
   const id=S.sel;
-  if(!S.open||!P[id]||$("infopanel").hidden||!svg.getBoundingClientRect||!$("infobox").getBoundingClientRect)return;
+  if(!S.open||!(S.small||P[id])||$("infopanel").hidden||!svg.getBoundingClientRect||!$("infobox").getBoundingClientRect)return;
   const r=svg.getBoundingClientRect(), q=boardRect(), pr=$("infobox").getBoundingClientRect(), w=winSize();   // r is the whole svg (what is on screen), q is the drawn view inside it (the same thing, except in bench mode)
   const A={l:Math.max(0,r.left),r:Math.min(w.w,r.left+r.width),t:Math.max(0,r.top),b:Math.min(w.h,r.top+r.height)};   // the part of the board that is on screen
-  const d=slideNeeded(partScreenRect(id),A,{l:pr.left,r:pr.right,t:pr.top,b:pr.bottom},8);
+  const d=slideNeeded(S.small?smallScreenRect(S.small):partScreenRect(id),A,{l:pr.left,r:pr.right,t:pr.top,b:pr.bottom},8);
   if(d===false&&!again&&!popupWide()&&!BENCH.on&&window.scrollBy&&r.top>16&&r.height<=pr.top-16){   // phone: the bottom sheet hides the board, so bring the board to the top of the screen, above the sheet
     window.scrollBy(0,r.top-8);keepPartClear(true);return;
   }
@@ -2884,7 +2968,7 @@ function sesCollect(){
   const o={v:SES_VER,under:!!S.under,view:{x:V.x,y:V.y,w:V.w},slid:!!S.slid,bench:!!BENCH.on,bare:!!BARE.on,legmode:S.legmode,rails:!!S.rails,nets:[...S.nets],
     draw:{on:!!DR.on,colour:DR.colour,side:S.under?"under":"top",pts:DR.pts.map(q=>[q[0],q[1]])},
     breaks:S.breaks.map(b=>({ref:b.ref,pin:b.pin,mode:b.mode,part:b.part,rect:b.rect,name:b.name||""}))};
-  if(S.open&&S.chosen)o.open={part:S.sel,rect:S.rect,pin:S.pin==null?null:S.pin};
+  if(S.open&&S.chosen&&!S.small)o.open={part:S.sel,rect:S.rect,pin:S.pin==null?null:S.pin};
   if(S.scen!=null)o.scen={i:S.scen,step:S.step};
   return o;
 }
@@ -2967,7 +3051,8 @@ function snapCaption(){                                // the caption lines
   const d=new Date(), z=n=>String(n).padStart(2,"0");
   const when=d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes());
   const lines=["TI-99/4A board 1039026-5 (UK) · "+(S.under?"Underside":"Top side")+" · zoom "+(Math.round(VB.w/V.w*10)/10)+"x"+(BARE.on?" · Bare board":"")+" · "+when];
-  if(S.open&&S.chosen&&P[S.sel]){const p=P[S.sel];lines.push("Open: "+[p.ref,p.title,p.part].filter(Boolean).join(" "));}
+  if(S.open&&S.small)lines.push("Open: "+S.small+" "+wkind(S.small));
+  else if(S.open&&S.chosen&&P[S.sel]){const p=P[S.sel];lines.push("Open: "+[p.ref,p.title,p.part].filter(Boolean).join(" "));}
   const rd=$("pinreadout");
   if(S.pin!=null&&rd&&!rd.classList.contains("hint")&&rd.textContent)lines.push(rd.textContent);
   return lines;
@@ -3076,12 +3161,13 @@ function render(){
   const act=activeParts();
   PARTS.forEach(p=>{
     const g=$("c-"+p.id);
-    const mine=S.chosen&&S.sel===p.id;               // nothing is highlighted until the first click
+    const mine=S.chosen&&!S.small&&S.sel===p.id;               // nothing is highlighted until the first click
     g.classList.toggle("sel",mine);
     g.classList.toggle("live",act.has(p.id)&&!mine);
     g.classList.toggle("pulled",pulled(p.id));
     g.classList.toggle("nopower",!!p.pull&&!pulled(p.id)&&ti.P[p.id]===false);
   });
+  Object.keys(SM.els).forEach(r=>SM.els[r].classList.toggle("sel",r===S.small));   // the open small part is drawn heavier
   drawWires();
   if(S.legmode==="check")paintLegs();               // the chosen candidate for an unknown U number can change the colours
   const rbtn=$("railbtn");if(rbtn)rbtn.setAttribute("aria-pressed",S.rails?"true":"false");
@@ -3090,6 +3176,7 @@ function render(){
   if(S.pinPart!==S.sel){S.pinPart=S.sel;S.pin=null;S.wref=null;S.mux="SN74LS245";S.rect=0;}   // a different chip: forget the picked pin, the chip choices and the picked chip
   info.textContent="";POUT=null;
   const add=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;(parent||info).appendChild(e);return e;};
+  if(S.small){renderSmall(add);}else{                 // a small part is open: its own pop-up text (see "Small parts")
   add("div","ref",p.ref);add("h3","",p.title);add("div","part",p.part);add("p","",p.what);
   const dl=add("dl");p.facts.forEach(f=>{add("dt","",f[0],dl);add("dd","",f[1],dl);});
   const open=openChecks(p.id);
@@ -3115,6 +3202,7 @@ function render(){
   if(p.dead){const d=add("div","dead");add("b","","With it missing: ",d);d.appendChild(document.createTextNode(p.dead));}
   if(p.pull){const b=add("button",out?"primary":"",out?"Put this chip back":"Pull this chip out");b.id="pullbtn";b.style.marginBottom="10px";b.onclick=()=>{ti.setPresent(p.id,out);render();};}
   const l=add("dl");l.id="livedl";
+  }
   info.scrollTop=keepScroll;
   $("fixall").disabled=!TI99.PARTS.some(pulled)&&RAILS.every(r=>ti.rails[r[0]])&&!S.breaks.length;
   drawRails();
@@ -3585,16 +3673,17 @@ function buildChecklist(){
   const card=$("checkcard");card.textContent="";
   const mk=(tag,cls,txt,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;(parent||card).appendChild(e);return e;};
   mk("h2","","To confirm on a real board");
-  mk("p","intro","Some facts in this tool are not confirmed, so check them on your own console and record what you find here (it is saved in this browser only). Do continuity and resistance checks only with the console unplugged; for voltage checks keep the black lead on ground and take care not to touch two pins at once.");
+  mk("p","intro","Some facts in this tool are not confirmed, so check them on your own console and record what you find here (it is saved in this browser only; results you found on your own board on 12 Dec 2026 are built in and show on any device). Do continuity and resistance checks only with the console unplugged; for voltage checks keep the black lead on ground and take care not to touch two pins at once.");
   const prog=mk("p","");prog.id="chk-progress";prog.setAttribute("aria-live","polite");
   const rows={};
   const paintRow=id=>{const r=rows[id], s=chkStatus(id);r.row.className="chk"+(s==="ok"?" ok":s==="diff"?" diff":"")+(r.open?" open":"");CHECK_STATUS.forEach(x=>{r.radios[x[0]].checked=x[0]===s;});
-    r.state.textContent=STATUS_NAME[s];r.state.className="chk-state "+s;};   // the one-line result at the end of the line
+    const fromBoard=!!boardRes(id)&&s!=="none"&&!(CHK[id]&&CHK[id].s!=="none");   // the status shown comes from Ian's board, not from a tick in this browser
+    r.state.textContent=STATUS_NAME[s]+(fromBoard?" (your board)":"");r.state.className="chk-state "+s;};   // the one-line result at the end of the line
   const setOpen=(id,on)=>{const r=rows[id];r.open=on;r.body.hidden=!on;r.more.setAttribute("aria-expanded",on?"true":"false");paintRow(id);};   // opens or folds one item (what is shown only; nothing saved changes)
   const paintProgress=()=>{prog.textContent=checkedCount()+" of "+CHECKS.length+" checked";};
   const summary=()=>{
     const lines=["TI-99/4A Motherboard Explorer: my checks ("+checkedCount()+" of "+CHECKS.length+" checked)"];
-    CHECKS.forEach(c=>{const r=CHK[c.id];lines.push(c.id+" | "+STATUS_NAME[r?r.s:"none"]+" | "+((r&&r.n)||"(no note)"));});
+    CHECKS.forEach(c=>{const r=CHK[c.id];lines.push(c.id+" | "+STATUS_NAME[chkStatus(c.id)]+" | "+((r&&r.n)||(boardRes(c.id)?boardLine(c.id):"(no note)")));});
     return lines.join("\n");
   };
   const out={ta:null};
@@ -3616,6 +3705,7 @@ function buildChecklist(){
       setOpen(c.id,!rows[c.id].open);
     });
     const body=mk("div","chk-body",null,row);body.id="chk-body-"+c.id;body.hidden=true;   // Why / How / Expect, the choices and the note: folded until asked for
+    if(boardRes(c.id)){const bp=mk("p","chk-board",boardLine(c.id),body);bp.id="chk-board-"+c.id;}   // what Ian found on his own board; a tick made in this browser still wins
     const dl=mk("dl","",null,body);
     [["Why",c.why],["How",c.how],["Expect",c.expect]].forEach(x=>{mk("dt","",x[0],dl);mk("dd","",x[1],dl);});
     const grp=mk("div","chk-opts",null,body);grp.setAttribute("role","radiogroup");grp.setAttribute("aria-label","Result for "+c.title);
@@ -3631,12 +3721,15 @@ function buildChecklist(){
     const ni=mk("input","",null,body);ni.type="text";ni.id="chk-"+c.id+"-note";ni.setAttribute("maxlength",String(NOTE_MAX));ni.setAttribute("autocomplete","off");
     ni.value=CHK[c.id]?CHK[c.id].n:"";
     ni.addEventListener("input",()=>{chkRec(c.id).n=ni.value.slice(0,NOTE_MAX);saveChecks();syncOut();});   // storage only: no redraw while typing
+    const pb=mk("button","","Print this check",body);pb.id="chk-print-"+c.id;pb.addEventListener("click",()=>PRINTCHK.print(c.id,pb));   // print.js: this one sheet
     rows[c.id]={row:row,radios:radios,note:ni,body:body,more:more,state:state,open:false};
     paintRow(c.id);
   });
   paintProgress();
   const bar=mk("div","row");bar.style.marginTop="12px";
   const cp=mk("button","primary","Copy my results",bar);cp.id="chk-copy";
+  const pa=mk("button","","Print all checks",bar);pa.id="chk-printall";pa.addEventListener("click",()=>PRINTCHK.print(null,pa));   // print.js: every sheet
+  const ps=mk("button","","Save sheets for printing",bar);ps.id="chk-savesheets";ps.addEventListener("click",()=>PRINTCHK.save(ps));
   const cl=mk("button","","Clear my results",bar);cl.id="chk-clear";
   const msg=mk("span","note","",bar);msg.id="chk-msg";msg.setAttribute("role","status");msg.style.margin="0";
   const ta=mk("textarea","chk-out");ta.id="chk-out";ta.readOnly=true;ta.hidden=true;ta.setAttribute("readonly","readonly");ta.setAttribute("rows","14");ta.setAttribute("aria-label","My results as plain text, to copy by hand");
@@ -4150,6 +4243,152 @@ function wirePlace(){
   plDrawMarks();
 }
 
+/* ---------- Small parts on the board ----------
+   passives.js (window.PASSIVES) says where each of the 259 small parts (R, C, L, CR, Q, W) sits on the owner's board, found by following SAMS's pointer lines to
+   the owner's photo. 123 are placed, the rest have no place yet. Each placed part is drawn as a thin outline: a capsule along its two legs, or a small circle
+   when it stands on end or has no known ends. Solid = probable or confirmed, dashed = unsure (and a "?" beside its name when zoomed in). Nothing here is checked
+   with a meter. The layer sits above the chips and below the legs, so a leg always gets the click where they overlap. Bare board hides it (CSS).
+   A click opens the usual pop-up with this part's own text (S.small holds the reference). If passives.js is missing, SMD is null and none of this shows.
+   The on/off choice is remembered under its own key, like the photo settings. */
+const SMD=window.PASSIVES&&window.PASSIVES.parts&&typeof window.PASSIVES.parts==="object"?window.PASSIVES:null;
+const SM_KEY="ti99-small-parts";
+const SM={on:true,g:null,els:{}};
+const smRefs=()=>SMD?Object.keys(SMD.parts):[];
+const smPlaced=()=>smRefs().filter(r=>SMD.parts[r].at);
+function smLoad(){try{if(localStorage.getItem(SM_KEY)==="0")SM.on=false;}catch(e){}}
+function smSave(){try{localStorage.setItem(SM_KEY,SM.on?"1":"0");}catch(e){}}
+const smKindWord=ref=>WR?wkind(ref):({R:"resistor",C:"capacitor",L:"coil",CR:"diode",Q:"transistor",W:"link"}[SMD.parts[ref].kind]||"part");
+const smSureWord=c=>c==="confirmed"?"confirmed":c==="probable"?"probable":"unsure";
+function buildSmall(){
+  if(!SMD)return;
+  smLoad();
+  const g=SM.g=el("g",{id:"smallparts"},flip);
+  smPlaced().forEach(ref=>{
+    const d=SMD.parts[ref], at=d.at, e=d.ends, unsure=d.conf!=="probable"&&d.conf!=="confirmed";
+    const word=smKindWord(ref), label=ref+" "+word+(d.value?", "+d.value:"")+", "+smSureWord(d.conf)+(unsure?" (?)":"")+", not checked with a meter";
+    const m=el("g",{id:"sp-"+ref,class:"sp k-"+d.kind+(unsure?" unsure":"")+" "+d.conf,"data-small":ref,role:"button",tabindex:"-1","aria-label":label},g);
+    el("title",{},m,label);
+    let cx=at[0], cy=at[1], lx, ly, anchor="middle", turn=false;
+    if(e&&!d.upright){                               // a capsule along the two legs
+      const dx=e[1][0]-e[0][0], dy=e[1][1]-e[0][1], len=Math.hypot(dx,dy), ang=Math.atan2(dy,dx)*180/Math.PI;
+      cx=(e[0][0]+e[1][0])/2;cy=(e[0][1]+e[1][1])/2;
+      const w=Math.max(len+2.4,4), tf="translate("+cx+" "+cy+") rotate("+ang+")";
+      const mk=(cls,pad)=>el("rect",{class:cls,x:-w/2-pad,y:-1.5-pad,width:w+2*pad,height:3+2*pad,rx:1.5+pad,transform:tf},m);
+      mk("sp-halo",0);mk("sp-body",0);mk("sp-hit",1);
+      if(Math.abs(dy)>Math.abs(dx)){lx=cx+3.4;ly=cy;turn=true;}else{lx=cx;ly=cy-3.1;}   // a standing part: its name beside it, turned to read up the part (neighbours are close); a lying one: above
+    }else{                                           // standing on end, or no known legs: a small circle
+      el("circle",{class:"sp-halo",cx:cx,cy:cy,r:1.5},m);el("circle",{class:"sp-body",cx:cx,cy:cy,r:1.5},m);el("circle",{class:"sp-hit",cx:cx,cy:cy,r:3.2},m);
+      lx=cx+3.2;ly=cy+1.4;anchor="start";
+    }
+    const tx=el("text",{class:"sp-t",x:lx,y:ly,"text-anchor":anchor},m,ref+(unsure?" ?":""));
+    if(turn){tx.setAttribute("transform","rotate(-90 "+lx+" "+ly+")");tx.setAttribute("dy","1");}
+    SM.els[ref]=m;
+  });
+  const of=t=>{for(let n=t;n;n=n.parentNode){const r=n.getAttribute&&n.getAttribute("data-small");if(r)return r;}return null;};
+  g.addEventListener("click",e=>{const r=of(e.target);if(r&&!dragEnded())openSmall(r,false);});
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const r=of(e.target);if(r){e.preventDefault();openSmall(r,true);}}});
+  smApply();
+}
+// Show or hide the layer, and keep the menu button and its small count line in step
+function smApply(){
+  const b=$("smallbtn"), menu=$("smallmenu");
+  if(menu)menu.hidden=!SMD;
+  if(!SMD)return;
+  if(SM.g)SM.g.setAttribute("display",SM.on?"inline":"none");
+  if(b)b.setAttribute("aria-pressed",SM.on?"true":"false");
+  const n=smPlaced().length, all=smRefs().length, note=$("smallnote");
+  if(note)note.textContent=n+" of "+all+" small parts placed; "+(all-n)+" not placed yet. Dashed outline and ? = not sure which part it is.";
+}
+function smSet(on){
+  SM.on=!!on;smSave();smApply();
+  if(!SM.on&&S.small)closePanel();                   // its pop-up goes with it
+}
+function openSmall(ref,byKey){
+  if(!SMD||!SMD.parts[ref])return;
+  if(!byKey&&dragEnded())return;                     // the end of a drag on the board is not a click
+  S.small=ref;S.pin=null;S.chosen=true;S.open=true;S.opener="sp-"+ref;
+  render();
+  keepPartClear();
+  if(byKey)focusEl("infobox");
+}
+function smScreenPoint(x,y){const r=boardRect(),kx=r.width/V.w,ky=r.height/viewH();return [r.left+(x-V.x)*kx,r.top+(vy(y)-V.y)*ky];}
+function smallScreenRect(ref){                       // where the small part is on screen, with a little room round it (so the pop-up can be kept clear of it)
+  const d=SMD.parts[ref], pts=d.ends&&!d.upright?d.ends:[d.at], pad=1.5;
+  const a=pts.map(p=>smScreenPoint(p[0],p[1])), xs=a.map(p=>p[0]), ys=a.map(p=>p[1]);
+  const k=boardRect().width/V.w;
+  return {l:Math.min.apply(null,xs)-pad*k,r:Math.max.apply(null,xs)+pad*k,t:Math.min.apply(null,ys)-pad*k,b:Math.max.apply(null,ys)+pad*k};
+}
+// SAMS's reasons in plain words (the file keeps short notes)
+function smWhy(w){
+  let m;
+  if(w==="agent unsure")return "The person matching the photo was not sure which part this is.";
+  if(w==="no position")return "No place was found for it.";
+  if(w==="no part found at that spot in the photo list")return "Nothing matching was found at the spot SAMS points to.";
+  if((m=/^same part also claimed by (\w+)$/.exec(w)))return "The same part on the photo was also picked for "+m[1]+", so one of the two is wrong.";
+  if((m=/^SAMS line passes (\S+) units away$/.exec(w)))return "SAMS's line passes "+(m[1]==="None"?"some way":"about "+m[1]+" units")+" from this part, not right on it.";
+  if(w==="the SAMS line passes over this part, but its end was not seen")return "SAMS's line passes over this part, but where the line ends was not clear.";
+  if((m=/^photo list calls it (.+)$/.exec(w)))return "SAMS's photo list calls it “"+m[1]+"”, which does not fit.";
+  return w.charAt(0).toUpperCase()+w.slice(1)+(/[.!?]$/.test(w)?"":".");
+}
+const smNorm=s=>String(s||"").toLowerCase().replace(/[\sΩµμ]/g,"").replace(/f$/,"");
+// The "Check it" lines: what each leg should reach, from the wiring list. Returns one line per leg.
+function smCheckLines(ref){
+  const out=[], n=WR.parts[ref]?WR.parts[ref].pins:2;
+  for(let pin=1;pin<=n;pin++){
+    const j=wjoin(ref,String(pin)), pre="Leg "+pin+": ";
+    if(j.st==="nc"){out.push(pre+"shown as not connected, so it may not beep to anything.");continue;}
+    if(j.st==="single"){out.push(pre+"nothing else is joined to it in the wiring list.");continue;}
+    if(j.st==="none"){out.push(pre+"not in the wiring list.");continue;}
+    if(j.power){
+      const c=j.mem.filter(m=>wkind(m[0])==="chip"), r=wrail(j.net), name=r.indexOf("Ground")===0?"ground":r.replace(/ rail$/,"")+" supply";
+      out.push(pre+"the "+name+(c.length?", for example "+wpinText(c[0]):"")+".");continue;
+    }
+    const bits=[], isChip=m=>wkind(m[0])==="chip";
+    const direct=j.direct.filter(isChip).concat(j.direct.filter(m=>!isChip(m))).map(wpinText);   // chip pins first, then other parts
+    if(direct.length)bits.push(direct.slice(0,4).join(", ")+(direct.length>4?" and "+(direct.length-4)+" more":""));
+    j.hops.forEach(h=>{if(h.chips.length)bits.push("through "+h.via+": "+h.chips.slice(0,3).map(wpinText).join(", "));});
+    const nm=wnetLabel(j.net);
+    out.push(pre+(bits.length?bits.join("; "):"nothing else on this wire")+(/^no name/.test(nm)?"":" (wire "+nm+")")+".");
+  }
+  return out;
+}
+// The pop-up text for a small part. "add" is render()'s helper: add(tag, class, text, parent).
+function renderSmall(add){
+  const ref=S.small, d=SMD.parts[ref], q=WR&&WR.parts[ref], word=smKindWord(ref);
+  add("div","ref",ref);
+  add("h3","",ref+" "+word);
+  const wl=q&&q.value?q.value:d.value||"", sams=d.valueSams;
+  add("div","part",(wl?"Value: "+wl+(q&&q.value?" (wiring list)":""):"Value not known")+(sams&&smNorm(sams)!==smNorm(wl)?". SAMS's parts list says: "+sams:"")+".");
+  // How sure
+  add("h4","","How sure");
+  const sure=add("div","sp-sure");
+  if(d.conf==="confirmed")add("p","","Confirmed on the photo: SAMS's pointer line ends on this part and its colour bands agree with the value. Not checked with a meter yet.",sure);
+  else if(d.conf==="probable")add("p","","Probable: SAMS's pointer line ends on this part. Not checked with a meter yet.",sure);
+  else{
+    add("p","","Unsure (?): the place shown is a best guess. Not checked with a meter yet.",sure);
+    if(d.why&&d.why.length){const ul=add("ul","",null,sure);d.why.forEach(w=>add("li","",smWhy(w),ul));}
+  }
+  if(d.bands)add("p","pinsrc","Colour bands read from the photo: "+d.bands+" (a ? means a band could not be read).",sure);
+  add("div","pinsrc","Where it sits comes from SAMS's photo pages matched to your photo. "+(d.byLine?"This one rests only on the line passing over it.":""),sure);
+  if(WR&&!q)add("p","pinsrc",ref+" is not in the wiring list, so nothing is known about what it joins. The value above comes from the small parts file.");
+  if(WR&&q){
+    // Check it: what each leg should reach, from the wiring list
+    const ck=add("div","sp-check");
+    add("b","","Check it",ck);
+    add("p","","Unplugged meter check: each leg should beep to the chip pins below. From the wiring list, not confirmed.",ck);
+    const ul=add("ul","",null,ck);smCheckLines(ref).forEach(t=>add("li","",t,ul));
+    // Joined to: the same block the chips use, once for each leg
+    const keep=S.pin;
+    for(let pin=1;pin<=q.pins;pin++){
+      const sec=add("div","sp-leg");
+      add("b","","Leg "+pin,sec);
+      const pj=add("div","pinjoins",null,sec);
+      S.pin=pin;
+      try{renderJoins(add,pj,{id:"small"},{ref:ref});}finally{S.pin=keep;}
+    }
+  }
+}
+
 /* ---------- Find a fault ----------
    A step-by-step guide for a console that switches on but shows a black screen. The steps are plain data in faults.js (window.FAULTS); this block only shows them.
    One step at a time in the strip above the board (#faultstrip). For the step on show, every pin to probe gets a bright ring on its chip leg (#faultmarks, inside
@@ -4232,6 +4471,7 @@ function fgAnswer(kind){                              // kind: good, bad, yes or
   const s=FGD.steps[fgStepIx(FG.at.slice(2))];if(!s)return;
   const nx=fgNextStep(s.id);
   FG.ans[s.id]={good:"Good",bad:"Bad",yes:"Yes",no:"No"}[kind];
+  if(window.RLOG&&(kind==="good"||kind==="bad"))RLOG.fault(s,kind);   // the Repair log writes the answer down (and replaces an earlier answer to the same step)
   if(kind==="bad"&&s.ifBad)fgGo("r:"+s.ifBad,s.id);
   else if(kind==="yes"&&s.ifYes)fgGo("r:"+s.ifYes,s.id);
   else if(nx)fgGo("s:"+nx.id,s.id);
@@ -4353,6 +4593,7 @@ function build(){
   buildLegLegend();paintLegs();
   loadPhotoPrefs();
   $("photobtn").addEventListener("click",()=>{if(!S.photoOk)return;S.photo=!S.photo;savePhotoPrefs();applyPhoto();});
+  $("smallbtn").addEventListener("click",()=>smSet(!SM.on));
   $("seethru").addEventListener("input",e=>{const v=Math.round(+$("seethru").value);S.see=v>=0&&v<=100?v:60;savePhotoPrefs();applyPhoto();});
   applyPhoto();
   $("sidetop").addEventListener("click",()=>setUnder(false));
@@ -4424,5 +4665,7 @@ function build(){
 }
 build();
 </script>
+<script src="print.js"></script>
+<script src="repairlog.js"></script>
 </body>
 </html>

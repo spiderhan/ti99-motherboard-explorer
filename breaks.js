@@ -125,7 +125,7 @@ function analyse(b, W, P) {
 
   // ---- video RAM: its own legs by name (TMS4116)
   if (vm) {
-    const i = info.vbit, bitSay = "bit " + i;
+    const i = info.vbit, bitSay = "RD" + (7 - i);   // i is the emulator's bit (lowest = 0); TI names the chip's data line RD0 for the top bit
     if (!e) return no(NOT_YET);
     if (name === "D") {
       if (mode === "open") return yes("Nothing reaches this chip's data input, so every write stores a 1 in " + bitSay + " of video memory.", [{ t: "vram", bit: i, what: "inOpen" }], unc);

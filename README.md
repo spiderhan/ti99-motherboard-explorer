@@ -23,6 +23,7 @@ The board is a UK (PAL) console, board number 1039026-5, drawn from photos of th
 - **Bare board and Draw, for tracing tracks.** Press H (or Bare board) to hide every label and badge and see just the photo. Press D (or Draw) to draw straight lines over the photo as you follow a track: click to add points, double-click to finish; points snap to legs. Lines are kept in your browser and show faintly on the other side.
 - **Picks up where you left off.** Close the page and open it again: the side, zoom, Bench mode, Bare board, the pen (even a half-drawn line), the open pop-up and any broken pins come back. "Start fresh" under Key clears them and keeps your drawn lines.
 - **Snapshot.** Press S (or Snapshot) for a picture of exactly the board view you see, with a caption naming the side, zoom, open chip and picked leg, ready to save or paste into a chat.
+- **Repair log.** Press L (or Repair log) for a panel at the left where you write down each check you try: chip and pin, meter or scope setting, what you saw, and Good, Bad or Not sure. Logged pins get green, red or amber rings on the board, Find a fault adds its answers, and you can print the log, save a copy, copy it as text or open a saved copy. It is kept only in your browser and never sent anywhere.
 - **A "To confirm" checklist** of facts that still need checking on a real board.
 
 ## Load your own console ROMs
@@ -77,6 +78,7 @@ Please read this before using it on a real board.
 | `nets.js` | The wiring list, built from Rob Krenicki's KiCad redraw by `tools/kicad-netlist.js`. Do not edit by hand. |
 | `crosscheck.js` | The wiring list compared with TI's own schematic, built from `docs/crosscheck/` by `tools/build-crosscheck.js`. Do not edit by hand. |
 | `sams.js` | What the SAMS Computerfacts manual prints for a working console (logic-probe reading, voltage, scope picture notes) for each chip pin, as text only. Built from `docs/sams/` by `tools/build-sams.js`. Do not edit by hand. |
+| `passives.js` | Where the small parts (resistors, capacitors, coils, diodes, transistors) sit on the owner's board photo, found from SAMS's photo pages, with how sure each place is. Built by `tools/passives/build-passives.js`. Do not edit by hand. |
 | `breaks.js` | Break a chip pin: turns a broken leg into faults for `core.js`, using the wiring list, plus a plain-English line saying what it does |
 | `board-top.jpg`, `board-bottom.jpg` | The board photos, straightened to line up with the drawing |
 | `tests/` | The checks. Run `node tests/run-all.js`. |

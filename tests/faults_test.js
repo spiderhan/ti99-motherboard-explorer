@@ -75,7 +75,8 @@ t(Object.keys(results).every(k=>results[k].t&&results[k].why&&Array.isArray(resu
 {const miss=[];Object.keys(results).forEach(k=>results[k].sus.forEach(r=>{if(!(REFPARTS[r]||[]).length)miss.push(k+":"+r);}));
  t(miss.length===0,"every suspect ref is a drawn part"+(miss.length?" (not drawn: "+miss.join(", ")+")":""));}
 t(fgTargets([{ref:"U999",pin:3},{ref:"U600",pin:99}]).length===0&&fgParts(["U999","Z1"]).length===0,"a ref that is not drawn, or a pin the chip does not have, is skipped without an error");
-{const u=fgTargets([{ref:"U102",pin:14}]);t(u.length===8&&u.every(x=>x.amb),"a video RAM number nobody has matched to a chip marks all eight chips ("+u.length+")");
+{const u=fgTargets([{ref:"U102",pin:14}]);t(u.length===1&&u[0].id==="v0"&&!u[0].amb,"U102 is now one measured chip (RD7, part v0), not all eight ("+u.length+")");
+ const w=fgTargets([{ref:"U109",pin:14}]);t(w.length===1&&w[0].id==="v7"&&!w[0].amb,"U109 is the RD0 chip, part v7");
  const c=fgTargets([{ref:"U600",pin:2}]);t(c.length===1&&c[0].id==="cpu"&&!c[0].amb,"U600 pin 2 is one leg on the processor");}
 
 // ---- 3. the markup
