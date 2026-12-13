@@ -119,10 +119,10 @@ setPower(false);t(S.legmode==="type","and power off back to Signal type");
 
 // ---- the checklist items
 {const id=x=>CHECKS.find(c=>c.id===x);
- t(CHECKS.length===20&&["l74-pin1","write-line","snd-pin9-cassette","joy-resistors"].every(x=>id(x)),"four checklist items added, 20 in all with the Find a fault item");
+ t(CHECKS.length===23&&["l74-pin1","write-line","snd-pin9-cassette","joy-resistors"].every(x=>id(x)),"four checklist items added, 23 in all with the Find a fault, plug and clock pin 17 items");
  t(id("l74-pin1").part==="l74"&&id("write-line").part==="ram"&&id("snd-pin9-cassette").part==="snd"&&id("joy-resistors").part==="joy","each is tied to its part");
  t(/pin 3/.test(id("clk-outputs").why)&&/R602/.test(id("clk-outputs").why),"the clock driver outputs item was extended, not duplicated");
- t(["rom-which","vram-bits","grom-power"].every(x=>/agree with each other on this; the board itself is still to be checked\.$/.test(id(x).why)),"the agreement sentence is on the ROM, video RAM and GROM items");}
+ t(["rom-which","grom-power"].every(x=>/agree with each other on this; the board itself is still to be checked\.$/.test(id(x).why))&&!/still to be checked/.test(id("vram-bits").why),"the agreement sentence is on the ROM and GROM items; the video RAM item is now checked on the board and says so");}
 t(!/confirmed/i.test(xl().map(e=>e.textContent).join("")),"the new lines never say 'confirmed'");
 `;
 const noX=String.raw`

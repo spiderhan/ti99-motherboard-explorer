@@ -14,8 +14,11 @@
 !/crosscheck.js
 !/sams.js
 !/guides.js
+!/passives.js
 !/faults.js
 !/breaks.js
+!/print.js
+!/repairlog.js
 !/board-top.jpg
 !/board-bottom.jpg
 !/tests/
@@ -24,13 +27,30 @@
 /docs/*
 !/docs/crosscheck/
 !/docs/sams/
+# SAMS parts list text (their copyright): kept on this PC only
+/docs/sams/parts-list-ocr.txt
 !/docs/screenshot.jpg
+# Photos: only the ones already published (no location data in them).
+# Later phone photos carry GPS location, so they stay on this PC.
 !/photos/
+/photos/*
+!/photos/19851.jpg
+!/photos/19852.jpg
+!/photos/19853.jpg
+!/photos/19854.jpg
+!/photos/19855.jpg
+!/photos/19856.jpg
+!/photos/19857.jpg
+!/photos/19858.jpg
+!/photos/19859.jpg
+!/photos/19860.jpg
+!/photos/underside-1.png
 
 # Made by the tests each run
 /tests/.page-script.js
 /tests/.parts.json
 /tests/.legs.json
+/tests/.fit.json
 
 # Never publish ROMs or ROM archives, wherever they end up
 *.zip

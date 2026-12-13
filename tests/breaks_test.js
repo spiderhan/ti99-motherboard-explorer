@@ -194,6 +194,13 @@ function mk(){                                        // a small program at >002
   x.setFaults([{t:"vram",bit:7,what:"stuck0"},{t:"vram",bit:6,what:"stuck1"}]);x.vram[0x102]=0xFF;x.vram[0x103]=0;t(x.vr(0x102)===0x7F&&x.vr(0x103)===0x40,"video RAM bits stuck at 0 and at 1 on reads");
   x.setFaults([{t:"vram",bit:4,what:"dead"}]);x.vram[0x104]=0;x.vw(0x104,0xFF);t(x.vram[0x104]===0xEF&&(x.vr(0x104)&0x10)===0x10,"video RAM bit 4 chip dead: reads 1, never written");
   x.setFaults([{t:"vram",bit:5,what:"nowrite"}]);x.vram[0x105]=0;x.vw(0x105,0xFF);t(x.vram[0x105]===0xDF,"video RAM bit 5 write line cut: never written");
+  // pulling a video RAM chip: the chip drawn as RD<k> (id v<7-k>) is the emulator's mask 1<<(7-k), so RD0 (U109) is the top bit 0x80
+  {const MEAS=[["U109",0],["U108",5],["U107",1],["U106",2],["U105",3],["U104",6],["U103",4],["U102",7]];   // U number, RD line (from the meter check of 12 Dec 2026)
+   let ok=true;MEAS.forEach(m=>{const bit=7-m[1];x=mk();x.setPresent("v"+bit,false);x.vram[0x200]=0;x.vram[0x201]=0;x.vw(0x200,0xFF);
+     if(x.vram[0x200]!==(0xFF&~(1<<bit))||x.vr(0x201)!==(1<<bit)){ok=false;console.log("     wrong for "+m[0]+" RD"+m[1]+": stored "+x.vram[0x200].toString(16)+", empty read "+x.vr(0x201).toString(16));}
+     const others=[0,1,2,3,4,5,6,7].filter(b=>b!==bit);if(!others.every(b=>x.P["v"+b]===true))ok=false;});
+   t(ok,"pulling the chip drawn as RD<k> clears exactly bit 7-k: RD0 (U109) is 0x80, RD7 (U102) is 0x01, and no other chip is touched");
+   x=mk();x.setPresent("v7",false);x.vram[0x210]=0;x.vw(0x210,0x80);t(x.vram[0x210]===0,"pulling U109 (RD0, part v7): the top bit of a video byte cannot be stored");}
   // the video chip behind the address bit and data wires
   x=mk();x.setFaults([{t:"dataOpen",bit:12,part:"vdp"}]);t((x.rw(0x8800)&0x1000)===0x1000,"the video chip cut off from a data wire gives a 1 on that bit");
   // faults survive power cycles; unknown records are ignored
@@ -297,7 +304,7 @@ const v3=LEGS.find(r=>r.part==="v3"&&r.name==="D");pickLeg(v3,false);
 t(btns().every(b=>!b.disabled),"video RAM data-in: all three work");
 $e("brk-open").onclick();
 t(S.breaks.some(b=>b.ref==="v3")&&ti.faults.some(f=>f.t==="vram"&&f.bit===3&&f.what==="inOpen"),"video RAM bit 3 breaks under the pseudo-reference v3");
-t(v3.brk===true&&LEGS.filter(r=>r.part==="v4"&&r.brk).length===0&&/Video RAM, bit 3, pin 2 D: leg lifted/.test(txt("brklist")),"only bit 3's chip is marked and named in the menu");
+t(v3.brk===true&&LEGS.filter(r=>r.part==="v4"&&r.brk).length===0&&/Video RAM, RD4 \(U103\), pin 2 D: leg lifted/.test(txt("brklist")),"only bit 3's chip is marked and named in the menu");
 // ---- 8. the Underside view: marks live in the flipped group
 setUnder(true);
 t(v3.g.parent===flip.children.find(c=>c.attrs.id==="legs")&&v3.mark.parent===v3.g&&v3.brk,"Underside: the mark is still on its leg inside the flipped group");

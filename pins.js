@@ -83,7 +83,7 @@ PINS["TIM9904"]={
     [14,"PHI1*","Clock phase 1, inverted, 5 V level","clock"],
     [15,"PHI2*","Clock phase 2, inverted, 5 V level","clock"],
     [16,"OSCOUT","5 V logic copy of the oscillator","clock"],
-    [17,"OSCIN","5 V logic input for an outside oscillator","clock"],
+    [17,"OSCIN","Not settled (?). Our pin source calls it a 5 V logic input for an outside oscillator. TI's Servicing Manual (October 1983) says this pin, tied to +5 V through R604, switches the clock outputs on. See the To confirm list.","clock"],
     [18,"XTAL1","Crystal connection","clock"],
     [19,"XTAL2","Crystal connection","clock"],
     [20,"VCC","+5 V supply","p5"]
@@ -94,7 +94,7 @@ PINS["TIM9904"]={
 PINS["TMS4732"]={
   title:"TMS4732 ROM (4K x 8)",
   pins:24,
-  source:"unige.ch/medecine/nouspikel/ti99/roms.htm (Nouspikel); layout checked against the TI MOS Memory Data Book, 1984 (kuiper.mirrorservice.org/sites/www.bitsavers.org/components/ti/_dataBooks/1984_TI_MOS_Memory_Data_Book.pdf). TI calls the data pins O1 to O8 and the data book's text had no entry for pin 13, so that pin rests on Nouspikel alone.",
+  source:"unige.ch/medecine/nouspikel/ti99/roms.htm (Nouspikel); layout checked against the TI MOS Memory Data Book, 1984 (kuiper.mirrorservice.org/sites/www.bitsavers.org/components/ti/_dataBooks/1984_TI_MOS_Memory_Data_Book.pdf). TI calls the data pins O1 to O8 and the data book's text had no entry for pin 13. Pin 13 as the fourth data output is backed by TI's own console schematic and Krenicki's redraw, which both join U610 pin 13 to processor pin 45 (D4) and U611 pin 13 to pin 53 (D12) (checked 12 December 2026).",
   note:"Two chips share one address. One supplies the top byte of each word and the other the bottom byte.",
   list:[].concat(
     run(1,8,(p)=>["A"+(8-p),"Address line "+(8-p),"addr"]),
@@ -115,12 +115,18 @@ PINS["TMS4732"]={
 PINS["MCM6810"]={
   title:"MCM6810 RAM (128 x 8)",
   pins:24,
-  source:"dtsheet.com/doc/513996/nte-nte6810 (NTE6810, the replacement for this part). A second datasheet text agreed on pins 3 to 8, 16 to 24 but was too scrambled to settle the rest.",
-  note:"Four of the six chip selects are active low and two are active high, but the sources did not say which, so no stars are shown on pins 10 to 15.",
+  source:"dtsheet.com/doc/513996/nte-nte6810 (NTE6810, the replacement for this part). A second datasheet text agreed on pins 3 to 8, 16 to 24 but was too scrambled to settle the rest. Pins 10 to 15 on this console: Ian's meter check on his own board, 12 December 2026 (pins 10 and 13 beeped to +5 V on pin 24; pins 12, 14 and 15 beeped to ground on pin 1; pin 11 beeped to neither).",
+  note:"Four of the six chip selects are active low and two are active high (from the datasheet count). On Ian's board, 12 December 2026: pins 10 and 13 are tied to +5 V (active high), pins 12, 14 and 15 are tied to ground (active low), and pin 11 is the one driven by the logic. Pin 11 is active low worked out from Ian's meter check and the datasheet count, not read from a datasheet.",
   list:[].concat(
     [[1,"VSS","Ground","gnd"]],
     run(2,8,(p)=>["D"+(p-2),"Data bit "+(p-2)+" (two-way)","data"]),
-    run(10,6,(p)=>["CS"+(p-10),"Chip select "+(p-10)+". All six must be right for the chip to answer","ctrl","",true]),
+    // Pins 10 to 15 are settled by Ian's meter check (12 December 2026). A star means active low, as everywhere in this file.
+    [[10,"CS0","Chip select 0, active high. Tied to +5 V on Ian's board, so it is always on","ctrl"],
+     [11,"CS1*","Chip select 1, active low. Tied to neither ground nor +5 V on Ian's board, so the logic drives it. Active low worked out from Ian's meter check and the datasheet count","ctrl"],
+     [12,"CS2*","Chip select 2, active low. Tied to ground on Ian's board, so it is always on","ctrl"],
+     [13,"CS3","Chip select 3, active high. Tied to +5 V on Ian's board, so it is always on","ctrl"],
+     [14,"CS4*","Chip select 4, active low. Tied to ground on Ian's board, so it is always on","ctrl"],
+     [15,"CS5*","Chip select 5, active low. Tied to ground on Ian's board, so it is always on","ctrl"]],
     [[16,"R/W","Read or write control","ctrl"]],
     run(17,7,(p)=>["A"+(23-p),"Address line "+(23-p),"addr"]),
     [[24,"VCC","+5 V supply","p5"]]
@@ -333,7 +339,7 @@ PINS["SN94624"]={
     [6,"CE*","Chip enable: low switches the chip on","ctrl"],
     [7,"AUDIO OUT","Sound output, all channels mixed","io"],
     [8,"GND","Ground","gnd"],
-    [9,"NC","Not connected on the SN76489 family (a test reset on the SN76496)","nc","",true],
+    [9,"NC","Not connected on the SN76489 family (a test reset on the SN76496). On Ian's board (12 December 2026) it reaches neither ground nor +5 V, and the pad it connects to looked to go nowhere when the board was backlit","nc","",true],
     [10,"D7","Data bit 7, the bottom bit","data"],
     [11,"D6","Data bit 6","data"],
     [12,"D5","Data bit 5","data"],

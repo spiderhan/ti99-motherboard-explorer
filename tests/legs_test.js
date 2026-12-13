@@ -71,7 +71,7 @@ t(near(legPos("op",0,1).x-legPos("op",0,8).x,0.3*INCH)&&near(legPos("til1",0,1).
 {const l=legPos("l32b",0,1),m=legPos("l32b",0,14),c=cx("l32b");t(l.x<c[0]&&l.y>c[1]&&m.x<c[0]&&m.y<c[1],"l32b (notch at the left, lying down): pin 1 bottom left, pin 14 top left");}
 t(chips.every(p=>LEGDIR[p.id]&&LEGDIR[p.id].why.length>20&&(LEGDIR[p.id].notch==="left"||LEGDIR[p.id].notch==="bottom")),"every chip has an orientation row with evidence text");
 t(["cpu","romh","l32b"].every(id=>LEGDIR[id].notch==="left")&&chips.filter(p=>!["cpu","romh","l32b"].includes(p.id)).every(p=>LEGDIR[p.id].notch==="bottom"),"notch at the left for cpu, romh and l32b; at the bottom for every other chip");
-t(chips.filter(p=>!LEGDIR[p.id].sure).map(p=>p.id).join()==="s9901,op,til1,til2","exactly s9901, op, til1 and til2 are marked not confirmed");
+t(chips.filter(p=>!LEGDIR[p.id].sure).length===0,"every chip's pin 1 end is now confirmed (s9901, op, til1 and til2 checked on the board 12 Dec)");
 {const specs=allLegSpecs();t(specs.length===chips.reduce((a,p)=>a+p.pins*rr(p).length,0)&&specs.every(s=>near(s.x,legPos(s.id,s.rect,s.pin).x)),"allLegSpecs lists every leg of every chip, from legPos -> "+specs.length);
  const seen=new Set(specs.map(s=>s.id+":"+s.rect+":"+s.pin));t(seen.size===specs.length,"no leg is listed twice");}
 // pads are 4.4 units; look for any two that overlap (information only if some do)
@@ -97,7 +97,7 @@ t(["gnd","clock","addr","data","ctrl","io","nc","sup","p5","p12","m5"].every(k=>
 t(leg("cpu",0,6).className.indexOf("t-ctrl")>=0&&leg("cpu",0,26).className.indexOf("t-gnd")>=0,"signal type mode (the default): a leg takes its type colour class");
 t(document.getElementById("flip").children.indexOf(document.getElementById("legs"))>document.getElementById("flip").children.indexOf(document.getElementById("c-cpu"))&&document.getElementById("flip").children.indexOf(document.getElementById("trace"))>document.getElementById("flip").children.indexOf(document.getElementById("legs")),"layers: chips, then legs, then the trace");
 // unsure orientation
-for(const id of ["s9901","op","til1","til2"]){const g=leg(id,0,1);t(g.classList.contains("unsure")&&/\?/.test(g.attrs["aria-label"])&&g.find(e=>e.tag==="title")[0].textContent.indexOf("?")>=0,id+": legs carry the unsure marking and a '?' in the label and tooltip");}
+for(const id of ["s9901","op","til1","til2"]){const g=leg(id,0,1);t(!g.classList.contains("unsure")&&!/which end/.test(g.attrs["aria-label"]),id+": legs no longer carry the unsure marking (checked on the board)");}
 t(!leg("cpu",0,1).classList.contains("unsure")&&leg("clk",0,1).attrs["aria-label"].indexOf("?")<0,"a chip with a read notch is not marked unsure");
 t(/g\.leg\.unsure \.pad\{[^}]*stroke-dasharray/.test(fs_html),"CSS: unsure legs have the dashed outline");
 
@@ -106,13 +106,13 @@ let ev=leg("clk",0,4).fire("click");
 t(S.sel==="clk"&&S.pin===4&&S.rect===0&&S.open===true&&S.chosen===true&&pn.hidden===false,"clicking a pad selects the part and the pin and opens the pop-up");
 t(document.getElementById("c-clk").classList.contains("sel"),"the chosen part now carries the selected ring");
 t(info.find(e=>e.classList.contains("pinp")&&e.classList.contains("on")).length===1&&info.find(e=>e.classList.contains("pinp")&&e.classList.contains("on"))[0].attrs["aria-label"].startsWith("Pin 4,"),"the pinout in the pop-up shows pin 4 as picked");
-t(["pindetail","pinjoins","tocheck-btn","pullbtn","livedl"].every(id=>document.getElementById(id)&&info.find(e=>e.id===id).length===1),"the pop-up keeps pindetail, pinjoins, tocheck-btn, pullbtn and livedl");
+t(["pindetail","pinjoins","pullbtn","livedl"].every(id=>document.getElementById(id)&&info.find(e=>e.id===id).length===1)&&info.find(e=>e.id==="tocheck-btn").length===1,"the pop-up keeps pindetail, pinjoins, pullbtn and livedl; the clock driver has one thing to confirm again (pin 17, 12 Dec), so a tocheck-btn");
 {const rb=document.getElementById("pinreadout").textContent;
  t(/^U601 pin 4 FFQ/.test(rb)&&/wire: RESET\*/.test(rb)&&/joined to: .*U600 pin 6/.test(rb)&&/\(\? from the schematic\)/.test(rb)&&/type: /.test(rb),"readout for the picked leg -> "+rb);}
 leg("cpu",0,6).fire("mouseover");
 {const rb=document.getElementById("pinreadout").textContent;t(/^U600 pin 6 RESET\*  \|  wire: RESET\*  \|  type: Control  \|  joined to: /.test(rb)&&["U601 pin 4","U300 pin 1","U100 pin 34","U508 pin 3"].every(x=>rb.indexOf(x)>0)&&/\(\? from the schematic\)$/.test(rb),"hovering another leg shows that leg -> "+rb);}
 leg("cpu",0,6).fire("mouseout");t(/^U601 pin 4/.test(document.getElementById("pinreadout").textContent),"leaving the leg goes back to the picked one");
-leg("s9901",0,5).fire("focusin");t(/\? which end is pin 1/.test(document.getElementById("pinreadout").textContent),"keyboard focus feeds the readout too, and an unsure chip says so");
+leg("s9901",0,5).fire("focusin");t(/^U\S* pin 5/.test(document.getElementById("pinreadout").textContent)&&!/which end is pin 1/.test(document.getElementById("pinreadout").textContent),"keyboard focus feeds the readout too; the TMS9901 is no longer unsure -> "+document.getElementById("pinreadout").textContent);
 leg("s9901",0,5).fire("focusout");
 
 // ---- the trace
@@ -135,8 +135,8 @@ leg("cpu",0,26).fire("click");
 // mux: each pad belongs to one converter chip
 leg("mux",2,3).fire("click");t(S.mux==="SN74LS244"&&S.rect===2&&S.pin===3,"a pad on the third converter chip selects the 74LS244");
 leg("mux",0,3).fire("click");t(S.mux==="SN74LS245"&&S.rect===0,"a pad on the first converter chip selects the 74LS245");
-// unknown U number: the chooser logic stays
-leg("l04a",0,3).fire("click");t(S.sel==="l04a"&&S.pin===3&&S.wref===null&&info.find(e=>e.tag==="button"&&/^wref-/.test(e.id||"")).length===2&&traceLines().length===0&&/U number not known/.test(document.getElementById("pinreadout").textContent),"a part whose U number is not known: the chooser stays, no lines until one is picked, the readout says so");
+// the repeated logic chips now have their own U numbers (SAMS page 18, 12 Dec 2026): a pad picks the pin and draws its joins straight away
+leg("l04a",0,3).fire("click");t(S.sel==="l04a"&&S.pin===3&&info.find(e=>e.tag==="button"&&/^wref-/.test(e.id||"")).length===0&&!/U number not known/.test(document.getElementById("pinreadout").textContent)&&/^U602 pin 3/.test(document.getElementById("pinreadout").textContent),"l04a is U602: no chooser, the readout names U602 -> "+document.getElementById("pinreadout").textContent);
 
 // ---- Live mode
 const clsOf=(id,r,n)=>leg(id,r,n).className;
@@ -305,9 +305,9 @@ global.__scrolled=[];fitBoard();S.sel="cpu";S.chosen=true;S.open=true;render();
 
 // ---- the checklist item for the four unsure chips
 {const c=CHECKS.find(x=>x.id==="pin1-ends");t(c&&c.part==="s9901"&&c.also.join()==="op,til1,til2"&&c.kind==="look"&&/notch/.test(c.how)&&/which end/.test(c.expect),"checklist item 'pin1-ends' covers the four chips");
- S.sel="op";render();t(document.getElementById("tocheck-btn")&&/1 thing to confirm/.test(document.getElementById("tocheck-btn").textContent),"each of the four chips shows the 'thing to confirm' line");
- S.sel="clk";render();t(info.find(e=>e.id==="tocheck-btn").length===1,"(clk still has its own items)");}
-S.sel="s9901";render();t(info.find(e=>e.className==="pinsrc").some(e=>/^Pin 1 is drawn at the bottom right/.test(e.textContent)&&/\? Not confirmed\./.test(e.textContent)),"the pinout in the pop-up says where pin 1 is drawn and that the 9901 end is not confirmed");
+ S.sel="op";render();t(info.find(e=>e.id==="tocheck-btn").length===0&&openChecks("op").length===0,"the four chips no longer show a 'thing to confirm' line (pin 1 ends checked on the board, 12 Dec)");
+ S.sel="clk";render();t(info.find(e=>e.id==="tocheck-btn").length===1,"(the clock driver still has its own item: pin 17)");}
+S.sel="s9901";render();t(info.find(e=>e.className==="pinsrc").some(e=>/^Pin 1 is drawn at the bottom right/.test(e.textContent)&&!/Not confirmed/.test(e.textContent)),"the pinout in the pop-up says where pin 1 is drawn, now confirmed for the 9901");
 S.sel="cpu";render();t(info.find(e=>e.className==="pinsrc").some(e=>/^Pin 1 is drawn at the bottom left .* notch at the left end\. Read from the owner's photo/.test(e.textContent)),"the cpu pinout says pin 1 is bottom left, notch at the left");
 // ---- the pop-up pinout is drawn the way the chip sits on the board: pin 1 corner and direction of travel match legPos()
 {const sgn=v=>Math.abs(v)<0.5?0:Math.sign(v);
@@ -325,7 +325,7 @@ S.sel="cpu";render();t(info.find(e=>e.className==="pinsrc").some(e=>/^Pin 1 is d
  }
  S.sel="cpu";S.rect=0;render();const sv=info.find(e=>e.tag==="svg")[0];
  t(sv.style.maxWidth==="100%"&&+sv.attrs.width<760,"cpu drawn sideways fits the pop-up width by scaling (natural "+sv.attrs.width+" wide)");
- S.sel="ram";render();t(info.find(e=>e.tag==="text"&&e.textContent==="?").length>0,"unsure pins keep their ? marks in the new layout");
+ S.sel="til1";S.rect=0;render();t(info.find(e=>e.tag==="text"&&e.textContent==="?").length>0,"unsure pins keep their ? marks in the new layout (TIL119 pins 3 to 6; the video chip, sound pin 9 and every ram pin are now confirmed on Ian's board)");
  S.sel="cpu";S.pin=33;render();const g33=document.getElementById("info").find(e=>e.classList.contains("pinp")&&e.attrs["aria-label"].indexOf("Pin 33")===0);
  g33[0].fire("click");t(S.pin===33,"clicking a leg in the sideways pop-up still picks the pin");
  S.pin=null;}

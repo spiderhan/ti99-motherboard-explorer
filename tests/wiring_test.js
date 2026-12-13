@@ -100,7 +100,7 @@ S.sel="cpu";render();pickPin(57);
 t(/Not in the schematic\./.test(jtext())&&traceLines().length===0&&joins()[0].find(e=>e.tag==="button").length===0,"(e) cpu pin 57 says it is not in the schematic");
 pickPin(58);t(/Not in the schematic\./.test(jtext()),"(e) cpu pin 58 too");
 // not connected
-{const nc=WIRING.nc.find(m=>m[0]==="U604");S.sel="l04a";render();document.getElementById("wref-U604").onclick();pickPin(+nc[1]);
+{const nc=WIRING.nc.find(m=>m[0]==="U604");S.sel="l04b";render();pickPin(+nc[1]);
  t(/Shown as not connected in the schematic \(not confirmed\)\./.test(jtext())&&traceLines().length===0,"a pin listed as not connected says so (U604 pin "+nc[1]+")");}
 
 // (f) the trace goes when the part changes or nothing is picked
@@ -112,20 +112,14 @@ S.sel="cpu";render();t(traceLines().length===0,"(f) no pin picked, no trace");
 S.sel="vdp";render();pickPin(1);
 t(/Caution: the schematic was drawn for the US console's video chip \(TMS9928A\)\. This board has a TMS9929A\./.test(jtext()),"video chip: one-line caution -> "+jtext().slice(0,200));
 
-// (g) ambiguous part
-S.sel="l04a";render();
+// (g) the repeated logic chips now have their own U numbers (from SAMS page 18, 12 Dec 2026): no chooser, joins straight away
 const wb=()=>info.find(e=>e.tag==="button"&&/^wref-/.test(e.id));
-t(wb().length===2&&wb().map(b=>b.id).join()==="wref-U602,wref-U604","(g) l04a shows a chooser with U602 and U604");
-t(info.find(e=>e.id==="wref-note")[0].textContent==="It is not known which of these this chip is. The wiring differs for each, so pick one to see it.","(g) the not-known sentence is shown");
-t(joins().length===0,"(g) no joins block until a candidate is chosen");
-const pn=[1,2,3,4,5,6,7,8,9,10,11,12,13].find(n=>{const a=WIDX.pin["U602."+n],b=WIDX.pin["U604."+n];return a&&b&&!wnetPower(a)&&!wnetPower(b)&&wnetLabel(a)!==wnetLabel(b);});
-t(pn!=null,"(g) test found a pin whose net differs between U602 and U604: "+pn);
-wb()[0].onclick();pickPin(pn);const t602=jtext();
-t(wb()[0].attrs["aria-pressed"]==="true"&&wb()[1].attrs["aria-pressed"]==="false"&&t602.indexOf("Net name: "+wnetLabel(WIDX.pin["U602."+pn]))>0,"(g) choosing U602 shows U602's joins -> "+t602.slice(0,90));
-wb()[1].onclick();const t604=jtext();
-t(S.pin===pn&&t604!==t602&&t604.indexOf("Net name: "+wnetLabel(WIDX.pin["U604."+pn]))>0,"(g) switching to U604 changes the joins -> "+t604.slice(0,90));
-t(document.getElementById("wref-U604").focused===true,"(g) focus returns to the chosen button");
-S.sel="cpu";render();S.sel="l04a";render();t(joins().length===0&&wb()[0].attrs["aria-pressed"]==="false","(g) the choice is forgotten when another part was selected");
+{const pn=[1,2,3,4,5,6,7,8,9,10,11,12,13].find(n=>{const a=WIDX.pin["U602."+n],b=WIDX.pin["U604."+n];return a&&b&&!wnetPower(a)&&!wnetPower(b)&&wnetLabel(a)!==wnetLabel(b);});
+ t(pn!=null,"(g) test found a pin whose net differs between U602 and U604: "+pn);
+ S.sel="l04a";render();t(wb().length===0&&info.find(e=>e.id==="wref-note").length===0,"(g) l04a (U602) has no chooser and no not-known sentence");
+ pickPin(pn);const t602=jtext();t(t602.indexOf("Net name: "+wnetLabel(WIDX.pin["U602."+pn]))>0,"(g) l04a shows U602's joins -> "+t602.slice(0,90));
+ S.sel="l04b";render();pickPin(pn);const t604=jtext();t(t604!==t602&&t604.indexOf("Net name: "+wnetLabel(WIDX.pin["U604."+pn]))>0,"(g) l04b shows U604's joins -> "+t604.slice(0,90));
+ t(["l00a","l00b","l00c","l367a","l367b","til1","til2"].every(id=>!/ or |,/.test(P[id].ref)),"(g) the other repeated chips each have one U number");}
 // an ambiguous chip reached from another part: button goes to a candidate, with a note that the U number is not known
 {S.sel="cpu";render();pickPin(2);   // pin 2 is a rail; use data to find a processor pin that reaches an ambiguous chip
  let found=null;for(let n=1;n<=64&&!found;n++){const net=WIDX.pin["U600."+n];if(!net||wnetPower(net))continue;if(WR.nets[net].some(m=>(REFPARTS[m[0]]||[]).length>1))found=n;}
@@ -136,7 +130,21 @@ S.sel="cpu";render();S.sel="l04a";render();t(joins().length===0&&wb()[0].attrs["
 S.sel="ram";render();
 t(wb().map(b=>b.id).join()==="wref-U608,wref-U609"&&wb()[0].attrs["aria-pressed"]==="true"&&info.find(e=>e.id==="wref-note").length===0,"ram: chooser for U608 and U609, first shown, no 'not known' sentence");
 S.sel="dec";render();t(wb().map(b=>b.id).join()==="wref-U504,wref-U505","dec: chooser for U504 and U505");
-S.sel="v3";render();t(wb().length===8&&info.find(e=>e.id==="wref-note").length===1,"video RAM: eight candidates and the not-known sentence");
+// video RAM: each chip now has its own U number (measured on Ian's board, 12 Dec 2026), so there is no chooser and no not-known sentence
+S.sel="v3";render();t(wb().length===0&&info.find(e=>e.id==="wref-note").length===0,"video RAM: one chip, no chooser and no not-known sentence");
+{ // each drawn position: [x, RD line, U number, video chip pin], leftmost first, as measured
+ const MEAS=[[60.7,7,"U102",25],[96.2,4,"U103",28],[131.5,6,"U104",26],[167.2,3,"U105",29],[202.8,2,"U106",30],[238.2,1,"U107",31],[273.6,5,"U108",27],[309.6,0,"U109",32]];
+ const row=PARTS.filter(p=>/^v[0-7]$/.test(p.id)).sort((a,b)=>a.x-b.x);
+ t(row.length===8&&MEAS.every((m,i)=>Math.abs(row[i].x-m[0])<0.05&&row[i].ref===m[2]&&row[i].title==="Video RAM, RD"+m[1]+" ("+m[2]+")"),"video RAM: every drawn position has the measured RD line, U number and title");
+ t(MEAS.every((m,i)=>row[i].id==="v"+(7-m[1])),"video RAM: part id v<n> is the emulator's bit n, which is RD(7-n)");
+ MEAS.forEach(m=>{
+  const p=P["v"+(7-m[1])];S.sel=p.id;render();pickPin(14);
+  const net=WIDX.pin[m[2]+".14"], other=WIDX.pin["U100."+m[3]];
+  t(joins().length===1&&net&&net===other&&jtext().indexOf("U100")>=0&&new RegExp("pin "+m[3]+"\\b").test(jtext()),"Joined to: "+m[2]+" pin 14 reaches U100 pin "+m[3]+" (RD"+m[1]+")");
+  const rd=PINS.TMS9929A.list.find(e=>e[0]===m[3]);
+  t(rd&&rd[1]==="RD"+m[1],"pins.js names video chip pin "+m[3]+" RD"+m[1]);
+ });
+}
 // mux ties to the existing chip-type chooser
 S.sel="mux";render();
 t(wb().length===0&&info.find(e=>e.tag==="button"&&/^pinchip-/.test(e.id)).length===3,"mux: only the existing chip-type chooser, no second chooser");
@@ -169,7 +177,7 @@ t(/<script src="pins.js"><\/script>\s*<script src="nets.js"><\/script>/.test(fs_
  console.log("     pins that the schematic does not have: "+(lines.join("; ")||"none"));}
 
 // the two new checklist items
-t(CHECKS.length===20&&CHECKS[12].id==="wiring-list"&&CHECKS[13].id==="y600-frequency"&&CHECKS[14].id==="pin1-ends","checklist has the wiring items and then the pin 1 ends item");
+t(CHECKS.length===23&&CHECKS[12].id==="wiring-list"&&CHECKS[13].id==="y600-frequency"&&CHECKS[14].id==="pin1-ends","checklist has the wiring items and then the pin 1 ends item");
 t(CHECKS[12].how==="Console unplugged, meter on continuity. Pick a pin in the tool, read its Joined to list, and check two or three of the joins on the board."&&!CHECKS[12].pins,"wiring item: wording from the brief, tied to no pin");
 t(CHECKS[13].why.indexOf(WIRING.parts.Y600.value)>0&&CHECKS[13].how==="Read the marking on the crystal can."&&CHECKS[13].expect==="Write down the frequency printed.","crystal item uses the value from the data ("+WIRING.parts.Y600.value+")");
 `;
@@ -191,7 +199,7 @@ try{
   t(document.getElementById("trace").find(e=>e.tag==="line").length===0,"(i) no trace lines");
   S.sel="l04a";render();t(info.find(e=>/^wref-/.test(e.id||"")).length===0,"(i) no wiring chooser");
   S.sel="side";render();t(info.find(e=>e.className==="pj-ports").length===0,"(i) no port pin table");
-  t(CHECKS.length===20&&/not loaded/.test(CHECKS[13].why),"(i) the checklist still has 20 items; the crystal item says the wiring list is not loaded");
+  t(CHECKS.length===23&&/not loaded/.test(CHECKS[13].why),"(i) the checklist still has 23 items; the crystal item says the wiring list is not loaded");
   `;
   eval(fs.readFileSync(__dirname+'/.page-script.js','utf8')+"\n;"+test2.replace(/\bt\(/g,"__t("));
 }catch(e){console.log("FAIL EXCEPTION without WIRING",e.stack.split("\n").slice(0,5).join("\n"));bad++;}
